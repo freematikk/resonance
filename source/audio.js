@@ -165,12 +165,36 @@
   // All voices share a gently diffused stereo return. The master comes last
   // so that even the previous room's reflections are silenced by mute.
   let ctx, bus, send, master, left, right, fold, wind
+  let reference, referenceLevel
   const voices = new Map()
   const targets = new WeakMap()
   function smooth(param, value, seconds) {
     if (targets.get(param) === value) return
     targets.set(param, value)
     param.setTargetAtTime(value, ctx.currentTime, seconds)
+  }
+
+  // Finite ramps land exactly on silence or the requested pitch. Interrupt
+  // from the current value when a slider is moving faster than the ramp.
+  function ramp(param, value, seconds) {
+    if (targets.get(param) === value) return
+    targets.set(param, value)
+    const now = ctx.currentTime
+    const current = param.value
+    param.cancelScheduledValues(now)
+    param.setValueAtTime(seconds ? current : value, now)
+    if (seconds) param.linearRampToValueAtTime(value, now + seconds)
+  }
+
+  function tune(tuner) {
+    const pure = tuner?.mode === 'pure'
+    const gain = pure ? 0.14 : tuner?.mode === 'blend' ? 0.055 : 0
+    if (gain) {
+      const hz = Number.isFinite(tuner.hz) ? Math.max(20, Math.min(2000, tuner.hz)) : 963
+      ramp(reference.frequency, hz, referenceLevel.gain.value === 0 ? 0 : 0.035)
+    }
+    ramp(bus.gain, pure ? 0 : 1, 0.065)
+    ramp(referenceLevel.gain, gain, 0.065)
   }
 
   function buildGraph() {
@@ -180,6 +204,15 @@
     master = ctx.createGain()
     master.gain.value = 0
     bus.connect(master)
+    // Every room and effect returns through bus. The reference joins only
+    // at the master, downstream of those effects and upstream of both meters.
+    reference = ctx.createOscillator()
+    reference.type = 'sine'
+    reference.frequency.value = 963
+    referenceLevel = ctx.createGain()
+    referenceLevel.gain.value = 0
+    reference.connect(referenceLevel).connect(master)
+    reference.start()
     master.connect(ctx.destination)
     const split = ctx.createChannelSplitter(2)
     master.connect(split)
@@ -629,6 +662,7 @@
   function update(s, m = describe(s)) {
     if (!master) return
     smooth(master.gain, s.muted || !s.playing ? 0 : s.volume, 0.015)
+    tune(s.tuner)
     for (const v of voices.values()) v.used = false
     perform(s, m)
     Depth.play(s, m, voice)

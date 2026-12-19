@@ -304,6 +304,7 @@ let entryScore = []
 const eye = svg('M2 12Q12 -3 22 12Q12 27 2 12Z', '<circle cx="12" cy="12" r="3.3"/>')
 $('immerse').innerHTML = eye
 $('immerse').onclick = () => {
+  tuner.toggle(false, false)
   const hidden = document.body.classList.toggle('immersive')
   $('immerse').title = hidden ? 'Show controls (I)' : 'Hide controls (I)'
   $('immerse').setAttribute('aria-label', $('immerse').title)
@@ -311,6 +312,7 @@ $('immerse').onclick = () => {
 }
 $('next').onclick = () => enter((s.room % rooms.length) + 1)
 $('help').onclick = () => {
+  tuner.toggle(false, false)
   stop()
   $('guide').showModal()
 }
@@ -339,6 +341,7 @@ $('clock').onclick = () => {
   showClock()
 }
 function enter(room) {
+  tuner.toggle(false, false)
   const from = s.room
   const crossing =
     from !== room &&
@@ -382,9 +385,6 @@ function enter(room) {
   canvas.style.cursor = room === 3 ? 'grab' : room === 1 ? 'ew-resize' : 'move'
   $('dimension').textContent = room >= 4 ? room + 'D · Artistic interpretation' : 'Dimension 0' + room
   $('title').textContent = r.title
-  $('description').textContent = r.desc
-  $('property').textContent = r.label
-  $('unit').textContent = { 4: 's', 6: 'ms', 7: 's', 8: '×', 9: 'cents' }[room] || 'Hz'
   $('hint').innerHTML =
     (room === 1 || room === 4 ? arrow : move) +
     '<span id="instruction">' +
@@ -403,7 +403,7 @@ function enter(room) {
     i + 1 === room ? el.setAttribute('aria-current', 'step') : el.removeAttribute('aria-current'),
   )
   document.body.dataset.room = room
-  if (room === 8 || room >= 11) display(Music.describe(s))
+  display(Music.describe(s))
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     if (!crossing) canvas.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 410 })
     $('heading').animate(
@@ -416,6 +416,7 @@ function enter(room) {
   }
 }
 function audioUI() {
+  tuner.report()
   $('audioText').hidden = s.playing
   $('audio').title = s.playing ? (s.muted ? 'Unmute' : 'Mute') : 'Enable sound'
   $('audio').setAttribute('aria-label', $('audio').title)
@@ -561,7 +562,17 @@ window.addEventListener('keydown', (e) => {
     return
   }
   const k = e.key.toLowerCase()
-  if (e.target === $('volume') && k.startsWith('arrow')) return
+  if (k === 'escape' && !$('tuner').hidden) {
+    tuner.toggle(false)
+    return
+  }
+  if (e.target === $('hz')) return
+  if (k === 't' && !e.repeat) {
+    tuner.toggle()
+    return
+  }
+  if (e.target.type === 'range' && k.startsWith('arrow')) return
+  if ($('tuner').contains(e.target) && k === ' ') return
   if (k === 'e' && !e.repeat) {
     listen()
     if (connected()) connected().action(s)
@@ -647,7 +658,9 @@ function advance(dt) {
   }
 }
 let lastDetail = ''
+const units = { 4: 's', 6: 'ms', 7: 's', 8: '×', 9: 'cents' }
 function display(m) {
+  const pure = s.tuner.mode === 'pure'
   let value = m.hz.toFixed(1)
   if (s.room === 4) value = (s.time * 8).toFixed(2)
   if (s.room === 6) value = Math.round(m.delay * 1000).toString()
@@ -656,7 +669,13 @@ function display(m) {
   if (s.room === 9) value = m.detune.toFixed(1)
   if (s.room === 10) value = m.note.toFixed(1)
   if (s.room === 10 && s.dive >= 0) value = m.phrase[s.dive].toFixed(1)
-  if ($('num').textContent !== value) $('num').textContent = value
+  const unit = units[s.room] || 'Hz'
+  const readout = pure ? tuner.fmt(s.tuner.hz) : value
+  const label = pure ? 'Pure tone' : rooms[s.room - 1].label
+  const suffix = pure ? 'Hz' : unit
+  if ($('num').textContent !== readout) $('num').textContent = readout
+  if ($('property').textContent !== label) $('property').textContent = label
+  if ($('unit').textContent !== suffix) $('unit').textContent = suffix
   let d
   if (s.room === 1) d = sineIcon(m.hz) + (s.harmonic > 1 ? 'Harmonic ' + s.harmonic : 'Sine wave')
   if (s.room === 2) d = 'Blue · ' + m.hz2.toFixed(1) + ' Hz'
@@ -741,18 +760,23 @@ function display(m) {
         : 'Pair ' + s.pair[0] + 'D and ' + s.pair[1] + 'D'
     else if (!g.home) clue = 'Tap empty sky to return'
   }
+  let desc = rooms[s.room - 1].desc
   if (s.room === 12) {
     const joined = s.fusion.joined
-    const desc = joined
+    desc = joined
       ? 'Move right to raise both pitches. Lift for brighter harmonics.'
       : rooms[11].desc
-    if ($('description').textContent !== desc) $('description').textContent = desc
     d = 'Second · ' + m.hz2.toFixed(1) + ' Hz'
     action = joined ? 'Separate' : 'Merge'
     clue = joined ? 'Steer for pitch · Lift for speed' : 'Pull together or tap Merge'
   }
   if ((s.room === 6 || s.room === 9) && s.refraction.latched)
     clue = 'Arrow keys to explore · E to exit'
+  if (pure) {
+    desc = 'Move the light. The pitch stays locked.'
+    d = s.muted ? 'Muted' : unit === 'Hz' ? 'Sine wave · Locked' : rooms[s.room - 1].label + ' · ' + value + ' ' + unit
+  }
+  if ($('description').textContent !== desc) $('description').textContent = desc
   if ($('special').textContent !== action) $('special').textContent = action
   if ($('instruction').textContent !== clue) $('instruction').textContent = clue
   if (d !== lastDetail) {
@@ -797,7 +821,8 @@ function frame(ms) {
     display(m)
     background(c, w, h, elapsed)
     c.save()
-    rooms[s.room - 1].draw(c, w, h, s, m, elapsed, dt, eco)
+    const visual = s.room === 1 && s.tuner.mode === 'pure' ? { hz: s.tuner.hz } : m
+    rooms[s.room - 1].draw(c, w, h, s, visual, elapsed, dt, eco)
     c.restore()
     if (transition) {
       transition.age += dt
@@ -812,7 +837,9 @@ function frame(ms) {
   requestAnimationFrame(frame)
 }
 window.addEventListener('resize', resize)
+const tuner = createTuner(s, listen, stop)
 resize()
 enter(1)
 audioUI()
+if (tuner.cue !== null) tuner.toggle(true)
 requestAnimationFrame(frame)

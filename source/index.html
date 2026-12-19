@@ -33,6 +33,13 @@
     <header>
       <div id="brand"><svg viewBox="0 0 44 44" id="logo" aria-hidden="true"></svg>Resonance</div>
       <div id="tools">
+        <button id="tune" aria-label="Precision tuner" aria-controls="tuner" aria-expanded="false" title="Precision tuner (T)">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M7 2v8a5 5 0 0 0 10 0V2M12 15v5" />
+            <circle cx="12" cy="21" r="1.15" />
+          </svg>
+          <span id="tuneName">Tuner</span>
+        </button>
         <div id="soundbox">
           <button id="audio" aria-label="Enable sound">
             <span id="speaker"></span><span id="audioText">Enable sound</span>
@@ -73,6 +80,46 @@
         <span id="nextName"></span><span id="nextIcon"></span>
       </button>
     </footer>
+    <section id="tuner" hidden aria-labelledby="tuneTitle">
+      <div class="tuneHead">
+        <h2 class="eyebrow" id="tuneTitle">Precision tuner</h2>
+        <button id="tuneClose" aria-label="Close tuner" title="Close tuner (Esc)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg>
+        </button>
+      </div>
+      <div class="pitchEntry">
+        <button id="tuneDown" aria-label="Decrease by 0.01 Hz" title="−0.01 Hz">−</button>
+        <label>
+          <input id="hz" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"
+            aria-label="Frequency in hertz" aria-describedby="tuneStatus" spellcheck="false" value="963" />
+          <span>Hz</span>
+        </label>
+        <button id="tuneUp" aria-label="Increase by 0.01 Hz" title="+0.01 Hz">+</button>
+      </div>
+      <svg id="toneWave" aria-hidden="true" viewBox="0 0 336 44" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="waveInk">
+            <stop stop-color="#85d4ff"/><stop offset=".38" stop-color="#d6b8ff"/>
+            <stop offset=".7" stop-color="#ffca96"/><stop offset="1" stop-color="#ffe3aa"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 22H336" stroke="#c8c0ff40" stroke-dasharray="1 5"/>
+        <path id="toneTrace" stroke="url(#waveInk)"/>
+      </svg>
+      <input type="range" id="tuneSlider" min="0" max="10000" step="1" value="8413" aria-label="Sweep frequency" />
+      <div class="tuneScale" aria-hidden="true"><span>20 Hz</span><span>200</span><span>2,000 Hz</span></div>
+      <div id="tonePresets" role="group" aria-label="Frequency presets in hertz"></div>
+      <div class="tuneModes" role="group" aria-label="Tuner playback">
+        <button id="tunePure" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12C5 1 9 1 12 12S19 23 22 12"/></svg>Pure tone
+        </button>
+        <button id="tuneBlend" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9Q7 0 12 9T22 9M2 15Q7 6 12 15T22 15"/></svg>Blend
+        </button>
+        <button id="tuneOff" aria-pressed="true">Off</button>
+      </div>
+      <div id="tuneStatus" role="status"></div>
+    </section>
     <dialog id="guide">
       <button id="close" aria-label="Close guide"></button>
       <div class="eyebrow">Resonance</div>
@@ -80,6 +127,12 @@
       <p>
         Explore at your own pace. Enable sound or touch the artwork to listen. A hertz (Hz) is one
         vibration per second. More vibrations mean a higher pitch.
+      </p>
+      <p class="tunerGuide">
+        <strong>Precision tuner (T)</strong> · Tap 963 for a steady 963 Hz sine wave. Choose a
+        preset or enter 20–2,000 Hz and press Enter. The small wave shows eight milliseconds of
+        the selected tone. Pure tone plays it alone. Blend adds it to the room. Close the tuner
+        to keep listening across rooms. Off restores the room’s sound.
       </p>
       <div id="lessons"></div>
       <p>

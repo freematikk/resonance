@@ -18,14 +18,15 @@ def write_page(dest, html):
     print(dest, dest.stat().st_size)
 
 page = read('index.html')
-styles = read('style.css').replace('@SERIF@', font('NotoSerifDisplay-Regular.woff2'))
+styles = read('style.css') + '\n' + read('tuner.css')
+styles = styles.replace('@SERIF@', font('NotoSerifDisplay-Regular.woff2'))
 styles = styles.replace('@SANS@', font('NotoSans-Regular.woff2'))
 licenses = (project / 'LICENSE').read_text(encoding='utf-8') + '\n\nFonts\n' + read('OFL.txt')
 page = page.replace('/*STYLES*/', styles).replace('<!--LICENSE-->', '<!--\n'+licenses+'\n-->')
 files = [
     'audio', 'art', 'plane', 'space', 'time', 'branches', 'fold', 'orbits',
     'flight', 'warp', 'prism', 'cosmos', 'inside', 'waves', 'passage',
-    'refraction', 'depth', 'worlds', 'observatory', 'confluence', 'main',
+    'refraction', 'depth', 'worlds', 'observatory', 'confluence', 'tuner', 'main',
 ]
 page = page.replace('/*SCRIPTS*/', '\n;\n'.join(read(f+'.js') for f in files))
 write_page(project / 'Resonance.html', page)

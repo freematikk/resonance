@@ -1160,6 +1160,404 @@ body[data-room='12'] #special:hover {
   }
 }
 
+/* The tuner floats above the room. The field outside it remains playable. */
+#tune {
+  gap: 6px;
+  padding: 0 11px;
+  margin-right: 5px;
+  font-size: 14px;
+  border: 1px solid #c4cdea54;
+  border-radius: 28px;
+  background: #0a0e1a70;
+  font-variant-numeric: tabular-nums;
+}
+#tune svg {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+}
+#tune:hover,
+#tune[aria-expanded='true'],
+body[data-tone] #tune {
+  border-color: #ffda9b8c;
+  color: #ffdfaa;
+  background: #2a2130c9;
+}
+body[data-tone] #tune svg {
+  filter: drop-shadow(0 0 4px #ffb459cc);
+}
+.immersive #tune {
+  visibility: hidden;
+}
+body[data-tone='pure'] #property {
+  color: var(--gold);
+}
+#tuner {
+  position: fixed;
+  z-index: 5;
+  right: max(var(--pad), env(safe-area-inset-right));
+  top: calc(max(var(--space), env(safe-area-inset-top)) + 60px);
+  width: min(374px, 94vw);
+  max-height: calc(100dvh - max(var(--space), env(safe-area-inset-top)) - 78px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 10px 21px 17px;
+  border-radius: 22px;
+  border: 1px solid #ced4ff36;
+  background:
+    radial-gradient(ellipse at 40% -30%, #45364d66, transparent 69%),
+    linear-gradient(160deg, #101528f5, #090d1aef);
+  box-shadow:
+    0 20px 70px #01030db0,
+    inset 0 1px #ffffff0a;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #f7f3ed;
+}
+.tuneHead,
+.pitchEntry,
+.tuneScale,
+.tuneModes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#tuneTitle {
+  font-size: 10px;
+  margin: 0;
+  letter-spacing: 0.2em;
+}
+#tuneClose {
+  margin-right: -10px;
+  color: #c8cbdc;
+}
+#tuneClose svg {
+  width: 19px;
+}
+#tuner button:focus-visible,
+#tuner input:focus-visible {
+  outline-offset: 1px;
+}
+.pitchEntry button {
+  background: #c0c3ff09;
+  color: var(--gold);
+  border: 1px solid #c5c5ef45;
+  font-size: 23px;
+  border-radius: 50%;
+  width: 42px;
+  min-height: 42px;
+}
+.pitchEntry label {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  color: var(--gold);
+  font:
+    24px Display,
+    serif;
+}
+#hz {
+  pointer-events: auto;
+  background: transparent;
+  color: #fff9ef;
+  font:
+    48px/1.2 Display,
+    serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  text-align: center;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #ffda9b55;
+  width: 4ch;
+  min-width: 3ch;
+  max-width: 172px;
+  padding: 0 1px;
+  caret-color: var(--gold);
+  cursor: text;
+  touch-action: manipulation;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#hz:focus {
+  outline: none !important;
+  border-color: var(--gold);
+}
+#hz[aria-invalid='true'] {
+  border-color: #ffafaa;
+}
+#toneWave {
+  width: 100%;
+  height: 42px;
+  margin-top: 13px;
+  pointer-events: none;
+}
+#toneTrace {
+  filter: drop-shadow(0 0 4px #efb1da8c);
+}
+#tuneSlider {
+  --fill: linear-gradient(
+    90deg,
+    #91ceff,
+    #d7b6e6 calc(var(--t) * 0.55),
+    #ffd59d var(--t),
+    #9fa7ca44 var(--t)
+  );
+  background: transparent;
+  width: 100%;
+  margin: 0;
+  display: block;
+  height: 32px;
+  appearance: none;
+  accent-color: var(--gold);
+  touch-action: pan-y;
+}
+#tuneSlider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--fill);
+}
+#tuneSlider::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #ffda9b;
+  box-shadow: 0 0 11px #ffbb7888;
+}
+#tuneSlider::-moz-range-track {
+  background: var(--fill);
+  height: 3px;
+}
+#tuneSlider::-moz-range-thumb {
+  border: none;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.tuneScale {
+  margin-top: -3px;
+  color: #bbc3d6;
+  font-size: 11px;
+}
+.tuneScale span {
+  flex: 1;
+}
+.tuneScale span:nth-child(2) {
+  text-align: center;
+}
+.tuneScale span:last-child {
+  text-align: right;
+}
+#tonePresets {
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+#tonePresets button {
+  border-radius: 9px;
+  border: 1px solid #b6c3f224;
+  background: #a4abe309;
+  color: #dce2ef;
+  min-width: 0;
+  min-height: 37px;
+}
+#tonePresets button[aria-pressed='true'],
+#tuner button:hover {
+  background: #ffcf9621;
+  border-color: #ffda9b99;
+  color: var(--gold);
+}
+.tuneModes {
+  padding: 4px;
+  border: 1px solid #bdc6ef36;
+  background: #03061280;
+  border-radius: 27px;
+}
+.tuneModes button {
+  gap: 7px;
+  color: #d2d9e7;
+  flex: 1;
+  min-height: 38px;
+  border-radius: 22px;
+  white-space: nowrap;
+}
+.tuneModes svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+}
+#tunePure {
+  flex: 1.32;
+}
+#tuneOff {
+  flex: 0.67;
+}
+#tuner .tuneModes [aria-pressed='true'] {
+  color: #221924;
+  background: #f6d39e;
+}
+#tuner #tuneOff[aria-pressed='true'] {
+  color: #eaeef6;
+  background: #292c42;
+}
+#tuneStatus {
+  text-align: center;
+  color: #c0c6d9;
+  font-size: 12px;
+  margin-top: 11px;
+  line-height: 1.4;
+}
+#tuneStatus.error {
+  color: #ffbdb1;
+}
+.tunerGuide {
+  margin-top: 14px;
+}
+.tunerGuide strong {
+  color: var(--gold);
+  font-weight: normal;
+}
+@media (max-width: 780px), (max-height: 550px) {
+  #tune {
+    min-height: 38px;
+    gap: 3px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 780px) {
+  #tuneName {
+    display: none;
+  }
+  #tune::after {
+    content: 'Tuner';
+  }
+  body[data-tone='blend'] #tune::after {
+    content: attr(data-pitch);
+  }
+}
+@media (max-width: 620px) {
+  #tune {
+    padding: 0 6px;
+    margin-right: 4px;
+    min-width: 38px;
+  }
+  #tune svg {
+    width: 16px;
+  }
+  #brand {
+    font-size: clamp(15px, 4.6vw, 21px);
+    gap: 4px;
+  }
+  #tuner {
+    right: 50%;
+    transform: translateX(50%);
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 24px);
+    padding-inline: 17px;
+  }
+  #tonePresets button {
+    min-height: 40px;
+  }
+  #volume {
+    width: clamp(44px, 14vw, 60px);
+    margin-right: 8px;
+  }
+  #tune svg {
+    display: none;
+  }
+  body[data-tone='blend'] #tune {
+    font-size: 11px;
+    color: #ffda9b;
+  }
+  body[data-tone='pure'] #value {
+    font-size: clamp(19px, 5.5vw, 28px);
+  }
+}
+@media (max-width: 380px) {
+  #tuner {
+    padding-inline: 14px;
+  }
+  #tonePresets {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #hz {
+    font-size: 36px;
+    max-width: 132px;
+  }
+  .pitchEntry label {
+    gap: 4px;
+    font-size: 18px;
+  }
+  .tuneModes button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #logo {
+    display: none;
+  }
+  #tune {
+    padding: 0 5px;
+  }
+  body[data-tone='blend'] #brand {
+    font-size: 14px;
+  }
+  body[data-tone='blend'] #tune {
+    font-size: 10px;
+  }
+}
+@media (max-height: 550px) {
+  #tuner {
+    top: max(49px, calc(env(safe-area-inset-top) + 45px));
+    bottom: auto;
+    max-height: calc(100dvh - max(55px, calc(env(safe-area-inset-top) + 51px)));
+    padding-block: 2px 10px;
+  }
+  #toneWave {
+    height: 25px;
+    margin-top: 6px;
+  }
+  #hz {
+    font-size: 31px;
+  }
+  #tonePresets {
+    margin: 7px 0;
+  }
+  #tonePresets button {
+    min-height: 32px;
+  }
+  #tuneStatus {
+    margin-top: 6px;
+  }
+}
+@media (max-height: 385px) {
+  #toneWave {
+    display: none;
+  }
+  #tuner {
+    padding-bottom: 6px;
+  }
+  #tuneClose,
+  .pitchEntry button {
+    min-height: 34px;
+    min-width: 34px;
+    width: 34px;
+  }
+}
+@media (max-width: 620px) and (max-height: 635px) {
+  body:has(#tuner:not([hidden])) :is(#description, #detail) {
+    visibility: hidden;
+  }
+}
+
     </style>
   </head>
   <body>
@@ -1172,6 +1570,13 @@ body[data-room='12'] #special:hover {
     <header>
       <div id="brand"><svg viewBox="0 0 44 44" id="logo" aria-hidden="true"></svg>Resonance</div>
       <div id="tools">
+        <button id="tune" aria-label="Precision tuner" aria-controls="tuner" aria-expanded="false" title="Precision tuner (T)">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M7 2v8a5 5 0 0 0 10 0V2M12 15v5" />
+            <circle cx="12" cy="21" r="1.15" />
+          </svg>
+          <span id="tuneName">Tuner</span>
+        </button>
         <div id="soundbox">
           <button id="audio" aria-label="Enable sound">
             <span id="speaker"></span><span id="audioText">Enable sound</span>
@@ -1212,6 +1617,46 @@ body[data-room='12'] #special:hover {
         <span id="nextName"></span><span id="nextIcon"></span>
       </button>
     </footer>
+    <section id="tuner" hidden aria-labelledby="tuneTitle">
+      <div class="tuneHead">
+        <h2 class="eyebrow" id="tuneTitle">Precision tuner</h2>
+        <button id="tuneClose" aria-label="Close tuner" title="Close tuner (Esc)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg>
+        </button>
+      </div>
+      <div class="pitchEntry">
+        <button id="tuneDown" aria-label="Decrease by 0.01 Hz" title="−0.01 Hz">−</button>
+        <label>
+          <input id="hz" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"
+            aria-label="Frequency in hertz" aria-describedby="tuneStatus" spellcheck="false" value="963" />
+          <span>Hz</span>
+        </label>
+        <button id="tuneUp" aria-label="Increase by 0.01 Hz" title="+0.01 Hz">+</button>
+      </div>
+      <svg id="toneWave" aria-hidden="true" viewBox="0 0 336 44" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="waveInk">
+            <stop stop-color="#85d4ff"/><stop offset=".38" stop-color="#d6b8ff"/>
+            <stop offset=".7" stop-color="#ffca96"/><stop offset="1" stop-color="#ffe3aa"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 22H336" stroke="#c8c0ff40" stroke-dasharray="1 5"/>
+        <path id="toneTrace" stroke="url(#waveInk)"/>
+      </svg>
+      <input type="range" id="tuneSlider" min="0" max="10000" step="1" value="8413" aria-label="Sweep frequency" />
+      <div class="tuneScale" aria-hidden="true"><span>20 Hz</span><span>200</span><span>2,000 Hz</span></div>
+      <div id="tonePresets" role="group" aria-label="Frequency presets in hertz"></div>
+      <div class="tuneModes" role="group" aria-label="Tuner playback">
+        <button id="tunePure" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12C5 1 9 1 12 12S19 23 22 12"/></svg>Pure tone
+        </button>
+        <button id="tuneBlend" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9Q7 0 12 9T22 9M2 15Q7 6 12 15T22 15"/></svg>Blend
+        </button>
+        <button id="tuneOff" aria-pressed="true">Off</button>
+      </div>
+      <div id="tuneStatus" role="status"></div>
+    </section>
     <dialog id="guide">
       <button id="close" aria-label="Close guide"></button>
       <div class="eyebrow">Resonance</div>
@@ -1219,6 +1664,12 @@ body[data-room='12'] #special:hover {
       <p>
         Explore at your own pace. Enable sound or touch the artwork to listen. A hertz (Hz) is one
         vibration per second. More vibrations mean a higher pitch.
+      </p>
+      <p class="tunerGuide">
+        <strong>Precision tuner (T)</strong> · Tap 963 for a steady 963 Hz sine wave. Choose a
+        preset or enter 20–2,000 Hz and press Enter. The small wave shows eight milliseconds of
+        the selected tone. Pure tone plays it alone. Blend adds it to the room. Close the tuner
+        to keep listening across rooms. Off restores the room’s sound.
       </p>
       <div id="lessons"></div>
       <p>
@@ -1522,12 +1973,36 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // All voices share a gently diffused stereo return. The master comes last
   // so that even the previous room's reflections are silenced by mute.
   let ctx, bus, send, master, left, right, fold, wind
+  let reference, referenceLevel
   const voices = new Map()
   const targets = new WeakMap()
   function smooth(param, value, seconds) {
     if (targets.get(param) === value) return
     targets.set(param, value)
     param.setTargetAtTime(value, ctx.currentTime, seconds)
+  }
+
+  // Finite ramps land exactly on silence or the requested pitch. Interrupt
+  // from the current value when a slider is moving faster than the ramp.
+  function ramp(param, value, seconds) {
+    if (targets.get(param) === value) return
+    targets.set(param, value)
+    const now = ctx.currentTime
+    const current = param.value
+    param.cancelScheduledValues(now)
+    param.setValueAtTime(seconds ? current : value, now)
+    if (seconds) param.linearRampToValueAtTime(value, now + seconds)
+  }
+
+  function tune(tuner) {
+    const pure = tuner?.mode === 'pure'
+    const gain = pure ? 0.14 : tuner?.mode === 'blend' ? 0.055 : 0
+    if (gain) {
+      const hz = Number.isFinite(tuner.hz) ? Math.max(20, Math.min(2000, tuner.hz)) : 963
+      ramp(reference.frequency, hz, referenceLevel.gain.value === 0 ? 0 : 0.035)
+    }
+    ramp(bus.gain, pure ? 0 : 1, 0.065)
+    ramp(referenceLevel.gain, gain, 0.065)
   }
 
   function buildGraph() {
@@ -1537,6 +2012,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     master = ctx.createGain()
     master.gain.value = 0
     bus.connect(master)
+    // Every room and effect returns through bus. The reference joins only
+    // at the master, downstream of those effects and upstream of both meters.
+    reference = ctx.createOscillator()
+    reference.type = 'sine'
+    reference.frequency.value = 963
+    referenceLevel = ctx.createGain()
+    referenceLevel.gain.value = 0
+    reference.connect(referenceLevel).connect(master)
+    reference.start()
     master.connect(ctx.destination)
     const split = ctx.createChannelSplitter(2)
     master.connect(split)
@@ -1986,6 +2470,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function update(s, m = describe(s)) {
     if (!master) return
     smooth(master.gain, s.muted || !s.playing ? 0 : s.volume, 0.015)
+    tune(s.tuner)
     for (const v of voices.values()) v.used = false
     perform(s, m)
     Depth.play(s, m, voice)
@@ -7344,6 +7829,184 @@ const Confluence = (() => {
 window.Confluence = Confluence
 
 ;
+// One reference pitch follows the listener across the museum. Editing the field
+// only previews a pitch. Enter, a preset, a nudge or a mode button commits it.
+function createTuner(s, listen, stop) {
+  const field = $('hz')
+  const panel = $('tuner')
+  const trigger = $('tune')
+  const slider = $('tuneSlider')
+  const status = $('tuneStatus')
+  const presets = [174, 285, 396, 417, 432, 440, 528, 639, 741, 852, 963, 1000]
+  const modes = { pure: $('tunePure'), blend: $('tuneBlend'), off: $('tuneOff') }
+  const state = (s.tuner = { mode: 'off', hz: 963 })
+  const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2))
+  const valid = (raw) => {
+    const str = raw.trim().replace(',', '.')
+    return /^\d+(\.\d{1,2})?$/.test(str) && +str >= 20 && +str <= 2000 ? +str : null
+  }
+  const round = (n) => Math.round(clamp(n, 20, 2000) * 100) / 100
+
+  function message(text, error = false) {
+    status.classList.toggle('error', error)
+    status.textContent = text
+  }
+  function report() {
+    const hz = fmt(state.hz) + ' Hz'
+    const label = state.mode === 'pure' ? 'Pure tone' : 'Blend'
+    const active = state.mode !== 'off'
+    const name = active ? label + ' · ' + hz : 'Tuner'
+    $('tuneName').textContent = name
+    trigger.dataset.pitch = hz
+    trigger.title = 'Precision tuner (T)' + (active ? ' · ' + name : '')
+    trigger.setAttribute('aria-label', 'Precision tuner' + (active ? ', ' + name : ''))
+    if (active) document.body.dataset.tone = state.mode
+    else delete document.body.dataset.tone
+    for (const [key, button] of Object.entries(modes))
+      button.setAttribute('aria-pressed', state.mode === key)
+    if (field.getAttribute('aria-invalid') === 'true') return
+    if (active && s.muted) message('Muted · Use the speaker to hear ' + hz + '.')
+    else if (state.mode === 'pure') message(hz + ' alone · Blend to hear the room too.')
+    else if (state.mode === 'blend') message(hz + ' with the room · Off removes the tone.')
+    else message('Tap a preset or choose Pure tone to listen.')
+  }
+
+  // A fixed 8 ms window displays 7.704 cycles at 963 Hz. The slider gives
+  // every octave equal travel, while the field and buttons work in hertz.
+  function preview(hz) {
+    const u = Math.log10(hz / 20) / 2
+    slider.value = Math.round(u * 10000)
+    slider.style.setProperty('--t', u * 100 + '%')
+    slider.setAttribute('aria-valuetext', fmt(hz) + ' Hz')
+    const trace = []
+    for (let i = 0; i <= 336; i++) {
+      const y = 22 - 17 * Math.sin(TAU * hz * 0.008 * (i / 336 - 0.5))
+      trace.push(i + ',' + y.toFixed(2))
+    }
+    $('toneTrace').setAttribute('d', 'M' + trace.join(' L'))
+    for (const button of $('tonePresets').children)
+      button.setAttribute('aria-pressed', +button.dataset.hz === hz)
+    field.setAttribute('aria-invalid', 'false')
+  }
+  function resizeField() {
+    field.style.width = clamp(field.value.length + 0.35, 3.1, 7.35) + 'ch'
+  }
+  function showPitch() {
+    field.value = fmt(state.hz)
+    resizeField()
+    preview(state.hz)
+    report()
+  }
+  function invalid() {
+    field.setAttribute('aria-invalid', 'true')
+    message('Enter 20–2,000 Hz with up to two decimals.', true)
+  }
+  function play(hz, mode = state.mode === 'off' ? 'pure' : state.mode) {
+    if (hz === null) {
+      invalid()
+      field.focus()
+      return
+    }
+    state.hz = hz
+    state.mode = mode
+    if (document.activeElement === field) field.blur()
+    showPitch()
+    if (mode !== 'off') listen()
+  }
+  function nudge(delta) {
+    const before = valid(field.value)
+    play(before === null ? null : round(before + delta))
+  }
+  for (const hz of presets) {
+    const button = document.createElement('button')
+    button.textContent = String(hz)
+    button.dataset.hz = hz
+    button.setAttribute('aria-label', hz + ' Hz')
+    button.onclick = () => play(hz)
+    $('tonePresets').append(button)
+  }
+  field.onfocus = () => field.select()
+  field.oninput = () => {
+    resizeField()
+    const hz = valid(field.value)
+    if (hz === null) return invalid()
+    preview(hz)
+    message('Press Enter or choose a mode to set ' + fmt(hz) + ' Hz.')
+  }
+  field.onkeydown = (e) => {
+    if (e.isComposing) return
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      play(valid(field.value))
+    }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      nudge((e.key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 1 : 0.01))
+      field.focus()
+    }
+  }
+  slider.oninput = () => play(round(20 * 100 ** (slider.value / 10000)))
+  $('tuneDown').onclick = () => nudge(-0.01)
+  $('tuneUp').onclick = () => nudge(0.01)
+  modes.pure.onclick = () => play(valid(field.value), 'pure')
+  modes.blend.onclick = () => play(valid(field.value), 'blend')
+  modes.off.onclick = () => play(state.hz, 'off')
+
+  function toggle(show = panel.hidden, restore = true) {
+    if (show === !panel.hidden) return
+    if (show) {
+      stop()
+      if (document.body.classList.contains('immersive')) $('immerse').click()
+      showPitch()
+    }
+    panel.hidden = !show
+    trigger.setAttribute('aria-expanded', show)
+    if (show) {
+      panel.scrollTop = 0
+      modes.pure.focus({ preventScroll: true })
+    } else if (restore) trigger.focus({ preventScroll: true })
+    else if (panel.contains(document.activeElement)) document.activeElement.blur()
+  }
+  trigger.onclick = () => toggle()
+  $('tuneClose').onclick = () => toggle(false)
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (
+        !panel.hidden &&
+        !panel.contains(e.target) &&
+        !trigger.contains(e.target) &&
+        !$('soundbox').contains(e.target)
+      )
+        toggle(false, false)
+    },
+    true,
+  )
+  // Keep the editor above the on-screen keyboard, including browsers in
+  // which the visual viewport shrinks but the layout viewport stays tall.
+  function placeEditor() {
+    const view = window.visualViewport
+    const inset = view && view.scale === 1 ? innerHeight - view.height - view.offsetTop : 0
+    if (inset > 90 && !panel.hidden && document.activeElement === field) {
+      panel.style.top = 'auto'
+      panel.style.bottom = inset + 6 + 'px'
+      panel.style.maxHeight = Math.max(120, view.height - 12) + 'px'
+      panel.scrollTop = 0
+    } else {
+      panel.style.top = panel.style.bottom = panel.style.maxHeight = ''
+    }
+  }
+  window.visualViewport?.addEventListener('resize', placeEditor)
+  field.addEventListener('blur', placeEditor)
+
+  // An optional link can cue the tuner, never start audio on page load.
+  const cue = valid(new URLSearchParams(location.search).get('hz') || '')
+  if (cue !== null) state.hz = cue
+  showPitch()
+  return { toggle, report, fmt, cue }
+}
+
+;
 const $ = (id) => document.getElementById(id)
 const canvas = $('world'),
   c = canvas.getContext('2d', { alpha: false })
@@ -7650,6 +8313,7 @@ let entryScore = []
 const eye = svg('M2 12Q12 -3 22 12Q12 27 2 12Z', '<circle cx="12" cy="12" r="3.3"/>')
 $('immerse').innerHTML = eye
 $('immerse').onclick = () => {
+  tuner.toggle(false, false)
   const hidden = document.body.classList.toggle('immersive')
   $('immerse').title = hidden ? 'Show controls (I)' : 'Hide controls (I)'
   $('immerse').setAttribute('aria-label', $('immerse').title)
@@ -7657,6 +8321,7 @@ $('immerse').onclick = () => {
 }
 $('next').onclick = () => enter((s.room % rooms.length) + 1)
 $('help').onclick = () => {
+  tuner.toggle(false, false)
   stop()
   $('guide').showModal()
 }
@@ -7685,6 +8350,7 @@ $('clock').onclick = () => {
   showClock()
 }
 function enter(room) {
+  tuner.toggle(false, false)
   const from = s.room
   const crossing =
     from !== room &&
@@ -7728,9 +8394,6 @@ function enter(room) {
   canvas.style.cursor = room === 3 ? 'grab' : room === 1 ? 'ew-resize' : 'move'
   $('dimension').textContent = room >= 4 ? room + 'D · Artistic interpretation' : 'Dimension 0' + room
   $('title').textContent = r.title
-  $('description').textContent = r.desc
-  $('property').textContent = r.label
-  $('unit').textContent = { 4: 's', 6: 'ms', 7: 's', 8: '×', 9: 'cents' }[room] || 'Hz'
   $('hint').innerHTML =
     (room === 1 || room === 4 ? arrow : move) +
     '<span id="instruction">' +
@@ -7749,7 +8412,7 @@ function enter(room) {
     i + 1 === room ? el.setAttribute('aria-current', 'step') : el.removeAttribute('aria-current'),
   )
   document.body.dataset.room = room
-  if (room === 8 || room >= 11) display(Music.describe(s))
+  display(Music.describe(s))
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     if (!crossing) canvas.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 410 })
     $('heading').animate(
@@ -7762,6 +8425,7 @@ function enter(room) {
   }
 }
 function audioUI() {
+  tuner.report()
   $('audioText').hidden = s.playing
   $('audio').title = s.playing ? (s.muted ? 'Unmute' : 'Mute') : 'Enable sound'
   $('audio').setAttribute('aria-label', $('audio').title)
@@ -7907,7 +8571,17 @@ window.addEventListener('keydown', (e) => {
     return
   }
   const k = e.key.toLowerCase()
-  if (e.target === $('volume') && k.startsWith('arrow')) return
+  if (k === 'escape' && !$('tuner').hidden) {
+    tuner.toggle(false)
+    return
+  }
+  if (e.target === $('hz')) return
+  if (k === 't' && !e.repeat) {
+    tuner.toggle()
+    return
+  }
+  if (e.target.type === 'range' && k.startsWith('arrow')) return
+  if ($('tuner').contains(e.target) && k === ' ') return
   if (k === 'e' && !e.repeat) {
     listen()
     if (connected()) connected().action(s)
@@ -7993,7 +8667,9 @@ function advance(dt) {
   }
 }
 let lastDetail = ''
+const units = { 4: 's', 6: 'ms', 7: 's', 8: '×', 9: 'cents' }
 function display(m) {
+  const pure = s.tuner.mode === 'pure'
   let value = m.hz.toFixed(1)
   if (s.room === 4) value = (s.time * 8).toFixed(2)
   if (s.room === 6) value = Math.round(m.delay * 1000).toString()
@@ -8002,7 +8678,13 @@ function display(m) {
   if (s.room === 9) value = m.detune.toFixed(1)
   if (s.room === 10) value = m.note.toFixed(1)
   if (s.room === 10 && s.dive >= 0) value = m.phrase[s.dive].toFixed(1)
-  if ($('num').textContent !== value) $('num').textContent = value
+  const unit = units[s.room] || 'Hz'
+  const readout = pure ? tuner.fmt(s.tuner.hz) : value
+  const label = pure ? 'Pure tone' : rooms[s.room - 1].label
+  const suffix = pure ? 'Hz' : unit
+  if ($('num').textContent !== readout) $('num').textContent = readout
+  if ($('property').textContent !== label) $('property').textContent = label
+  if ($('unit').textContent !== suffix) $('unit').textContent = suffix
   let d
   if (s.room === 1) d = sineIcon(m.hz) + (s.harmonic > 1 ? 'Harmonic ' + s.harmonic : 'Sine wave')
   if (s.room === 2) d = 'Blue · ' + m.hz2.toFixed(1) + ' Hz'
@@ -8087,18 +8769,23 @@ function display(m) {
         : 'Pair ' + s.pair[0] + 'D and ' + s.pair[1] + 'D'
     else if (!g.home) clue = 'Tap empty sky to return'
   }
+  let desc = rooms[s.room - 1].desc
   if (s.room === 12) {
     const joined = s.fusion.joined
-    const desc = joined
+    desc = joined
       ? 'Move right to raise both pitches. Lift for brighter harmonics.'
       : rooms[11].desc
-    if ($('description').textContent !== desc) $('description').textContent = desc
     d = 'Second · ' + m.hz2.toFixed(1) + ' Hz'
     action = joined ? 'Separate' : 'Merge'
     clue = joined ? 'Steer for pitch · Lift for speed' : 'Pull together or tap Merge'
   }
   if ((s.room === 6 || s.room === 9) && s.refraction.latched)
     clue = 'Arrow keys to explore · E to exit'
+  if (pure) {
+    desc = 'Move the light. The pitch stays locked.'
+    d = s.muted ? 'Muted' : unit === 'Hz' ? 'Sine wave · Locked' : rooms[s.room - 1].label + ' · ' + value + ' ' + unit
+  }
+  if ($('description').textContent !== desc) $('description').textContent = desc
   if ($('special').textContent !== action) $('special').textContent = action
   if ($('instruction').textContent !== clue) $('instruction').textContent = clue
   if (d !== lastDetail) {
@@ -8143,7 +8830,8 @@ function frame(ms) {
     display(m)
     background(c, w, h, elapsed)
     c.save()
-    rooms[s.room - 1].draw(c, w, h, s, m, elapsed, dt, eco)
+    const visual = s.room === 1 && s.tuner.mode === 'pure' ? { hz: s.tuner.hz } : m
+    rooms[s.room - 1].draw(c, w, h, s, visual, elapsed, dt, eco)
     c.restore()
     if (transition) {
       transition.age += dt
@@ -8158,9 +8846,11 @@ function frame(ms) {
   requestAnimationFrame(frame)
 }
 window.addEventListener('resize', resize)
+const tuner = createTuner(s, listen, stop)
 resize()
 enter(1)
 audioUI()
+if (tuner.cue !== null) tuner.toggle(true)
 requestAnimationFrame(frame)
 
     </script>

@@ -1,6 +1,6 @@
 # Resonance
 
-[Play Resonance on a phone or computer](https://freematikk.github.io/resonance/) · [Download the offline HTML](https://github.com/freematikk/resonance/raw/refs/heads/main/Resonance.html)
+[Play Resonance](https://freematikk.github.io/resonance/) · [Open the 963 Hz tuner](https://freematikk.github.io/resonance/?hz=963) · [Download the offline HTML](https://github.com/freematikk/resonance/raw/refs/heads/main/Resonance.html)
 
 Play a wave, walk through a chord and fly between twelve musical worlds. Resonance is a free interactive sound museum built with JavaScript, Canvas and Web Audio. Every sound is made in the browser. There is no score, time limit or unlock order.
 
@@ -11,6 +11,22 @@ Play a wave, walk through a chord and fly between twelve musical worlds. Resonan
 Follow the play link in a modern browser. To play offline, download **Resonance.html** and open the saved file in your browser. The file contains the whole experience, including the typefaces. It makes no network requests and needs no installer, account, microphone, camera or other sensor. Speakers work, and stereo headphones can make the third room easier to explore.
 
 Press **Enable sound** or drag on the artwork. Start with your device volume low. The sound icon becomes the mute button, with a volume slider alongside it. Moving while muted keeps the room silent. The **ⓘ** button opens the guide. Use the eye to hide the interface. Tap the small corner icon to restore it.
+
+## Hold a frequency across all twelve rooms
+
+Open **Tuner** next to the volume control or press **T**. The first setting is **963 Hz**. Tap **Pure tone** to hear a continuous sine wave. Close the panel and try moving in the Line, flying in Flight or merging two worlds in Confluence. The pitch stays fixed through movement, room changes and room resets.
+
+| Control | What you hear |
+| --- | --- |
+| **Pure tone** | Only the selected frequency. The sound of the room and its echoes fade out. |
+| **Blend** | A quieter reference tone plays alongside the room. Move to change the room’s sound while the reference stays steady. |
+| **Off** | The room continues on its own. Use the speaker or **M** to mute everything. |
+
+Tap any of the 12 presets to play it. Drag the slider to sweep from 20 to 2,000 Hz. For an exact pitch, tap the large number, type up to two decimal places and press **Enter** or tap a playback mode. The **−** and **+** buttons adjust by 0.01 Hz. The small wave shows eight milliseconds of the chosen sine. Higher frequencies fit more cycles into that same span.
+
+To share a frequency, change the number in [this 963 Hz link](https://freematikk.github.io/resonance/?hz=963). It opens the tuner silently. The listener starts playback. Opening the regular link or refreshing the offline file restores normal room sound with the tuner off.
+
+[![Precision tuner holding 963 Hz in the Line](docs/tuner.jpg)](https://freematikk.github.io/resonance/?hz=963)
 
 ## Combine two worlds
 
@@ -58,6 +74,7 @@ Hz means vibrations per second. The displayed pitches come from the same musical
 - **E** in 6D and 9D holds the opening while you explore with the arrows. Press **E** again to exit. In 7D, **E** catches or releases the next planet and arrows adjust the beats. In 8D, **E** switches between full warp and cruising speed. Press **Space** to hold your speed. In 10D, **E** enters the sounding star or returns to the galaxy.
 - In 11D, **E** pins a world. Choose another, then press **E** again to take both to 12D. In 12D, **E** merges or separates the pair.
 - **Space** in 4D freezes or resumes time.
+- **T** opens or closes the tuner. **Esc** closes it without stopping the tone. While editing the number, **↑** and **↓** adjust by 0.01 Hz, or 1 Hz with **Shift**. Press **Enter** to finish editing.
 - **R** resets the room. **M** starts, mutes or restores audio. **H** opens the guide. **Esc** closes it.
 - **I** hides or restores the controls. **F** toggles fullscreen where the browser allows it.
 
@@ -79,6 +96,7 @@ The build also writes an identical **docs/index.html** when the **docs** directo
 - `source/index.html` and `style.css` contain the layout, controls and responsive styles. The HTML here is a build template.
 - `main.js` handles input, navigation, time, readouts and rendering quality. The drawing functions use CSS pixels and a shared state object.
 - `audio.js` defines the score in `Music.describe` and synthesizes it in `Music.update`. Post-master left and right analysers allow signal checks.
+- `tuner.js` and `tuner.css` handle frequency entry, sharing and the waveform. A separate sine oscillator in `audio.js` bypasses room effects and shares the master volume and mute.
 - `art.js` contains shared drawing functions and 1D. The other rooms live in `plane.js`, `space.js`, `time.js`, `branches.js`, `fold.js`, `orbits.js`, `flight.js`, `prism.js` and `cosmos.js`.
 - `depth.js` routes gestures and provides the second clock, duets, planet controls and star playback. `waves.js` drives the plucks and planted notes. `passage.js` handles the sculpture interiors and flight paths. `refraction.js` controls the mirrors and prism. `inside.js` renders the world within a star.
 - `warp.js` extends Flight’s throttle to 100× and renders each route’s currents, star trails and central aperture. The audio model uses the same speed and a slower pulse clock.
@@ -99,9 +117,13 @@ node source/checks/depth.cjs Resonance.html mobile
 node source/checks/warp.cjs
 node source/checks/warp.cjs mobile
 node source/checks/connections.cjs
+node source/checks/tuner.cjs
+node source/checks/tuner.cjs mobile
 ```
 
 The first opens the offline file with network disabled, drives the controls and writes signal measurements to `source/checks/signal.json`. The second measures audio and interaction in rooms six through ten. The third emulates touch gestures and saves screenshots in `source/checks/captures`. The two depth tests exercise the deeper interactions with keyboard and mouse, then with touch events on an emulated phone. The Flight tests sample the acceleration curve, verify its duration, compare the visual readout, musical model and distance traveled in each route, then measure both audio channels. The connections test checks navigation, stereo movement, pairing, merged sound and mute on desktop and emulated mobile. The browser output is muted during testing. Signal checks read the Web Audio stream after the volume control and before it reaches the device speakers.
+
+The tuner tests measure the sine on both channels in every room, check the blend against the room’s own pitch, and exercise touch, keyboard, range limits, validation and mute. To check a hosted build, pass its URL before the optional `mobile` argument.
 
 ## License
 
