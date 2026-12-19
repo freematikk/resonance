@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#060812" />
+    <title>Resonance · A sound museum</title>
+    <meta property="og:title" content="Resonance · A sound museum" />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content="Play a wave, walk through a chord and fly between twelve musical worlds. Works on phones and computers." />
+    <meta property="og:image" content="https://freematikk.github.io/resonance/preview.jpg" />
+    <meta property="og:image:alt" content="Ten musical worlds suspended in the star field of the Observatory." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="description"
+      content="Play a wave, walk through a chord and fly between twelve musical worlds. A free sound museum for touch, mouse and keyboard."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23060712'/%3E%3Cpath d='M6 32 Q19 1 32 32 T58 32 M6 32 Q19 63 32 32 T58 32' stroke='%23ffdf9f' stroke-width='3' fill='none'/%3E%3C/svg%3E"
+    />
+    <style>
+      /*STYLES*/
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="Interactive sound field"
+      aria-describedby="description hint"
+      tabindex="0"
+    ></canvas>
+    <header>
+      <div id="brand"><svg viewBox="0 0 44 44" id="logo" aria-hidden="true"></svg>Resonance</div>
+      <div id="tools">
+        <div id="soundbox">
+          <button id="audio" aria-label="Enable sound">
+            <span id="speaker"></span><span id="audioText">Enable sound</span>
+          </button>
+          <input id="volume" type="range" min="0" max="100" value="32" aria-label="Volume" hidden />
+        </div>
+        <span class="divide"></span>
+        <button id="immerse" aria-label="Hide controls" title="Hide controls (I)"></button>
+        <button id="help" title="Guide (H)" aria-label="Open guide"></button>
+        <button id="full" title="Fullscreen (F)" aria-label="Fullscreen"></button>
+      </div>
+    </header>
+    <main>
+      <div id="heading" aria-live="polite">
+        <div class="eyebrow" id="dimension"></div>
+        <h1 id="title"></h1>
+        <p id="description"></p>
+      </div>
+      <div id="meter">
+        <div class="eyebrow" id="property"></div>
+        <div id="value"><span id="num"></span> <span id="unit">Hz</span></div>
+        <div id="detail"></div>
+      </div>
+    </main>
+    <div id="paths" role="group" hidden aria-label="Choose a variation"></div>
+    <div id="action">
+      <button id="clock" hidden></button><span id="hint"></span
+      ><select aria-label="First world" id="pairA" hidden></select
+      ><button id="special" hidden></button
+      ><select aria-label="Second world" id="pairB" hidden></select>
+    </div>
+    <footer>
+      <button id="reset" title="Reset this room (R)" aria-label="Reset room">
+        <span id="resetIcon"></span><span>Reset</span>
+      </button>
+      <nav aria-label="Dimensions"></nav>
+      <button id="next" title="Next dimension (])" aria-label="Next dimension">
+        <span id="nextName"></span><span id="nextIcon"></span>
+      </button>
+    </footer>
+    <dialog id="guide">
+      <button id="close" aria-label="Close guide"></button>
+      <div class="eyebrow">Resonance</div>
+      <h2>A sound museum</h2>
+      <p>
+        Explore at your own pace. Enable sound or touch the artwork to listen. A hertz (Hz) is one
+        vibration per second. More vibrations mean a higher pitch.
+      </p>
+      <div id="lessons"></div>
+      <p>
+        Rooms 4D through 12D are artistic interpretations. The light patterns illustrate sound at a
+        visible scale.
+      </p>
+      <div class="keys">
+        [ ] &nbsp; Previous / next &nbsp; · &nbsp; E &nbsp; Room action &nbsp; · &nbsp; 1–9 and 0
+        &nbsp; Rooms 1–10 &nbsp; · &nbsp; − and = &nbsp; Rooms 11 and 12 &nbsp; · &nbsp; I &nbsp; Hide
+        controls &nbsp; · &nbsp; R &nbsp; Reset &nbsp; · &nbsp; M &nbsp; Mute &nbsp; · &nbsp; Esc
+        &nbsp; Close
+      </div>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <!--LICENSE-->
+    <script>
+      'use strict'
+      /*SCRIPTS*/
+    </script>
+  </body>
+</html>

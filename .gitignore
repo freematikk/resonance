@@ -1,0 +1,5 @@
+source/checks/captures/
+source/checks/*.json
+node_modules/
+__pycache__/
+*.tmp
