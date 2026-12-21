@@ -114,12 +114,12 @@ async function run(browser, mobile) {
   await tap('#audio')
   await open(10)
   await room(10)
-  for (const n of [11, 12, 1]) {
+  for (const n of [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 1]) {
     await tap('#next')
     await room(n)
   }
   if (!mobile)
-    for (const n of [12, 11, 10]) {
+    for (const n of [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10]) {
       await key('[')
       await room(n)
     }

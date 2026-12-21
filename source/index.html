@@ -7,13 +7,13 @@
     <title>Resonance · A sound museum</title>
     <meta property="og:title" content="Resonance · A sound museum" />
     <meta property="og:type" content="website" />
-    <meta property="og:description" content="Play a wave, walk through a chord and fly between twelve musical worlds. Works on phones and computers." />
+    <meta property="og:description" content="Play a wave, weave a choir and walk through a city of your own music in twenty worlds. Works on phones and computers." />
     <meta property="og:image" content="https://freematikk.github.io/resonance/preview.jpg" />
     <meta property="og:image:alt" content="Ten musical worlds suspended in the star field of the Observatory." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="description"
-      content="Play a wave, walk through a chord and fly between twelve musical worlds. A free sound museum for touch, mouse and keyboard."
+      content="Play a wave, weave a choir and walk through a city of your own music in twenty worlds. A free sound museum for touch, mouse and keyboard."
     />
     <link
       rel="icon"
@@ -31,7 +31,7 @@
       tabindex="0"
     ></canvas>
     <header>
-      <div id="brand"><svg viewBox="0 0 44 44" id="logo" aria-hidden="true"></svg>Resonance</div>
+      <label id="brand" title="Jump to dimension"><svg viewBox="0 0 44 44" id="logo" aria-hidden="true"></svg>Resonance<svg id="jumpArrow" aria-hidden="true" viewBox="0 0 14 10"><path d="m2 2 5 5 5-5"/></svg><select id="roomPicker" aria-label="Jump to dimension"></select></label>
       <div id="tools">
         <button id="tune" aria-label="Precision tuner" aria-controls="tuner" aria-expanded="false" title="Precision tuner (T)">
           <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -134,14 +134,15 @@
         the selected tone. Pure tone plays it alone. Blend adds it to the room. Close the tuner
         to keep listening across rooms. Off restores the room’s sound.
       </p>
+      <p class="tunerGuide">Tap Resonance in the top left to jump anywhere. Choose two worlds in 12D, then carry their sound and your 10D melody all the way Home. The journey stays in this tab until you refresh.</p>
       <div id="lessons"></div>
       <p>
-        Rooms 4D through 12D are artistic interpretations. The light patterns illustrate sound at a
+        Rooms 4D through 20D are artistic interpretations. The light patterns illustrate sound at a
         visible scale.
       </p>
       <div class="keys">
         [ ] &nbsp; Previous / next &nbsp; · &nbsp; E &nbsp; Room action &nbsp; · &nbsp; 1–9 and 0
-        &nbsp; Rooms 1–10 &nbsp; · &nbsp; − and = &nbsp; Rooms 11 and 12 &nbsp; · &nbsp; I &nbsp; Hide
+        &nbsp; Rooms 1–10 &nbsp; · &nbsp; − and = &nbsp; Rooms 11 and 12 &nbsp; · &nbsp; Shift + 1–8 &nbsp; Rooms 13–20 &nbsp; · &nbsp; I &nbsp; Hide
         controls &nbsp; · &nbsp; R &nbsp; Reset &nbsp; · &nbsp; M &nbsp; Mute &nbsp; · &nbsp; Esc
         &nbsp; Close
       </div>

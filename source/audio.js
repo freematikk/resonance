@@ -82,6 +82,7 @@
 
   function describe(s) {
     const { room, x, y, z, yaw, time, branch } = s
+    if (room >= 13) return JourneyScore.describe(s, galleryScore, memoryPitch)
     if (room === 11 || room === 12) return galleryScore(s)
     if (room === 1) return { hz: pitch(x) }
     if (room === 2) return { hz: pitch(x), hz2: pitch(1 - y) }
@@ -329,7 +330,7 @@
     return { noise, filter, output }
   }
 
-  function playGallery(s, m) {
+  function playGallery(s, m, emit = voice) {
     const { root, brightness, mix, phase, beat } = m
     const t = s.travel
     const swing = sin(2 * PI * s.time)
@@ -343,7 +344,7 @@
       const level = gain * (1 - mix * (0.48 - 0.45 * accent))
       function tone(name, ratio, amp, offset = 0, attack = 0.052, wet = 0.56) {
         const position = pan + offset * (1 - Math.abs(pan))
-        voice(key + name, hz * ratio, amp * level, position, wet, 0.045, attack)
+        emit(key + name, hz * ratio, amp * level, position, wet, 0.045, attack)
       }
       switch (id) {
         case 1:
@@ -444,9 +445,9 @@
     const step = [2, 3, 2.5, 3, 10 / 3, 2.5, 3, 2.25][Math.floor(beat) % 8]
     const ring = exp(-2.9 * phase)
     const pan = (slot ? 0.67 : -0.67) + 0.19 * swing
-    voice('joined-bass', root / 2, 0.082 * strength, 0, 0.63, 0.055, 0.14)
-    voice('joined-fifth', root * 1.5, 0.046 * strength, -0.53 * swing, 0.85, 0.062, 0.12)
-    voice(
+    emit('joined-bass', root / 2, 0.082 * strength, 0, 0.63, 0.055, 0.14)
+    emit('joined-fifth', root * 1.5, 0.046 * strength, -0.53 * swing, 0.85, 0.062, 0.12)
+    emit(
       'joined-bell' + slot,
       root * step,
       strength * ring * (0.05 + 0.047 * shine),
@@ -455,7 +456,7 @@
       0.03,
       0.016,
     )
-    voice(
+    emit(
       'joined-spark' + slot,
       root * step * 2.002,
       strength * ring ** 2 * 0.039 * shine,
@@ -474,6 +475,10 @@
       wind.noise.stop(ctx.currentTime + 0.4)
       wind = undefined
     }
+    // The traveling score shares the original master, mute and pure tone
+    // crossfade. Its delay lines and grain queue are local to one room.
+    if (s.room >= 13) return JourneyScore.perform(s, m, ctx, bus, playGallery)
+    window.JourneyScore?.leave()
     switch (s.room) {
       case 11:
       case 12:

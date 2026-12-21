@@ -7,13 +7,13 @@
     <title>Resonance · A sound museum</title>
     <meta property="og:title" content="Resonance · A sound museum" />
     <meta property="og:type" content="website" />
-    <meta property="og:description" content="Play a wave, walk through a chord and fly between twelve musical worlds. Works on phones and computers." />
+    <meta property="og:description" content="Play a wave, weave a choir and walk through a city of your own music in twenty worlds. Works on phones and computers." />
     <meta property="og:image" content="https://freematikk.github.io/resonance/preview.jpg" />
     <meta property="og:image:alt" content="Ten musical worlds suspended in the star field of the Observatory." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="description"
-      content="Play a wave, walk through a chord and fly between twelve musical worlds. A free sound museum for touch, mouse and keyboard."
+      content="Play a wave, weave a choir and walk through a city of your own music in twenty worlds. A free sound museum for touch, mouse and keyboard."
     />
     <link
       rel="icon"
@@ -1558,6 +1558,297 @@ body[data-tone='pure'] #property {
   }
 }
 
+/* Keep the room picker in the header, clear of the Flight throttle. */
+#brand {
+  position: relative;
+  pointer-events: auto;
+}
+#brand:focus-within {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+#jumpArrow {
+  width: 11px;
+  height: 10px;
+  color: var(--gold);
+}
+@media (max-width: 430px) {
+  #jumpArrow {
+    width: 8px;
+  }
+}
+#roomPicker {
+  position: absolute;
+  inset: -4px 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  color-scheme: dark;
+  font:
+    15px Text,
+    sans-serif;
+}
+#lessons button b {
+  display: block;
+  font-weight: normal;
+  color: var(--gold);
+  margin: 0 0 2px;
+}
+#lessons strong {
+  min-width: 32px;
+}
+#close {
+  position: sticky;
+  float: right;
+  top: 0;
+  right: 0;
+  border: 1px solid #fff2;
+  border-radius: 50%;
+  background: #0b0f1e;
+}
+nav {
+  --slot: clamp(39px, calc(4.54vw - 16px), 76px);
+  --coin: clamp(31px, 2.67vw, 50px);
+  display: flex;
+  width: min(calc(var(--slot) * 20), calc(100% - 320px));
+  bottom: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  pointer-events: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 10px 0 2px;
+  touch-action: pan-x;
+}
+nav::-webkit-scrollbar {
+  display: none;
+}
+nav button {
+  flex: 0 0 5%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  font-size: clamp(10px, 0.8vw, 13px);
+  letter-spacing: 0.04em;
+  position: relative;
+}
+nav button:focus-visible {
+  outline-offset: -2px;
+  border-radius: 11px;
+}
+nav b {
+  display: none;
+}
+nav button:not(:first-of-type)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--coin) / 2);
+  right: calc(50% + var(--coin) / 2 + 2px);
+  width: calc(100% - var(--coin) - 4px);
+  background: #cbd3e036;
+  height: 1px;
+}
+nav i,
+nav button[aria-current] i {
+  height: var(--coin);
+  width: var(--coin);
+  border: 1px solid #a8bfee40;
+  background: #0c1122b3;
+}
+nav button[aria-current] i,
+nav button:hover i {
+  border-color: #edc88c;
+  background: #352836;
+  box-shadow:
+    0 0 16px #ffa64230,
+    inset 0 0 9px #ffc7880f;
+}
+nav svg {
+  width: calc(var(--coin) * 0.53);
+  height: auto;
+}
+nav button,
+footer > button {
+  text-shadow:
+    0 1px 3px #030512,
+    0 0 6px #030512;
+}
+@media (max-width: 1230px) {
+  #reset span + span,
+  #nextName {
+    display: none;
+  }
+  nav {
+    width: calc(100% - 112px);
+    --coin: clamp(30px, 3.2vw, 40px);
+  }
+}
+@media (max-width: 940px) {
+  nav {
+    --coin: 33px;
+    scroll-snap-type: x proximity;
+    width: calc(100% - 88px);
+  }
+  nav button {
+    flex: 0 0 45px;
+    scroll-snap-align: center;
+  }
+}
+@media (max-width: 620px) {
+  footer {
+    height: 58px;
+    bottom: max(2.5vh, env(safe-area-inset-bottom));
+  }
+  nav {
+    width: calc(100% - 80px);
+    --coin: 34px;
+  }
+  nav button {
+    flex-basis: clamp(39px, 11.55vw, 49px);
+    font-size: 10px;
+  }
+  #dimension {
+    font-size: clamp(7px, 2vw, 9px);
+  }
+}
+@media (max-height: 510px) {
+  nav {
+    --coin: 24px;
+    bottom: -2px;
+  }
+  nav button {
+    font-size: 9px;
+    gap: 2px;
+    min-height: 34px;
+  }
+  footer {
+    height: 40px;
+    bottom: max(2vh, env(safe-area-inset-bottom));
+  }
+}
+.journey :is(main, header, footer, #hint) {
+  text-shadow:
+    0 1px 4px #030413,
+    0 0 14px #030413,
+    0 1px 7px #030413;
+}
+.journey main {
+  top: 13%;
+}
+.journey h1 {
+  font-size: clamp(37px, min(4.7vw, 7.8vh), 92px);
+}
+.journey #description {
+  color: #e5e7f2;
+  max-width: min(43vw, 490px);
+}
+.journey #detail {
+  color: #e5e7f2;
+}
+.journey #hint {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at center, #050619a6, transparent 77%);
+}
+.journey #action {
+  gap: 5px;
+}
+.journey #special {
+  min-width: 92px;
+}
+.journey :is(main, header, footer, #action) {
+  transition: opacity 0.3s;
+}
+.journey:not(.immersive)::after {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(#0305115e, transparent 37%, transparent 71%, #03041999);
+}
+@media (max-width: 620px) {
+  .journey main {
+    top: 13%;
+  }
+  .journey h1 {
+    font-size: clamp(23px, 7.95vw, 43px);
+  }
+  .journey #description {
+    max-width: 55vw;
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  .journey #detail {
+    max-width: 33vw;
+    text-wrap: balance;
+  }
+  .journey #property {
+    letter-spacing: 0.085em;
+  }
+  .journey #hint {
+    padding: 3px;
+  }
+  .journey #action {
+    top: 80%;
+  }
+  .journey #special {
+    min-width: 76px;
+    min-height: 38px;
+  }
+}
+@media (max-height: 630px) {
+  .journey main {
+    top: 15%;
+  }
+  .journey h1 {
+    font-size: clamp(23px, 6vh, 34px);
+  }
+  .journey #action {
+    top: 76%;
+  }
+  .journey #special {
+    min-height: 32px;
+    font-size: 11px;
+  }
+}
+@media (max-height: 490px) {
+  .journey #description {
+    display: none;
+  }
+  .journey #value {
+    font-size: 22px;
+  }
+  .journey #detail {
+    font-size: 10px;
+  }
+  .journey #action {
+    top: 75%;
+  }
+}
+@media (max-width: 365px) {
+  body[data-room='13'] h1 {
+    font-size: 7vw;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 620px) {
+  #reset,
+  #next {
+    min-width: 42px;
+  }
+  nav {
+    width: calc(100% - 88px);
+  }
+}
+@media (max-width: 405px) {
+  #audioText {
+    font-size: 0;
+  }
+  #audioText::after {
+    content: 'Sound';
+    font-size: 11px;
+  }
+}
+
     </style>
   </head>
   <body>
@@ -1568,7 +1859,7 @@ body[data-tone='pure'] #property {
       tabindex="0"
     ></canvas>
     <header>
-      <div id="brand"><svg viewBox="0 0 44 44" id="logo" aria-hidden="true"></svg>Resonance</div>
+      <label id="brand" title="Jump to dimension"><svg viewBox="0 0 44 44" id="logo" aria-hidden="true"></svg>Resonance<svg id="jumpArrow" aria-hidden="true" viewBox="0 0 14 10"><path d="m2 2 5 5 5-5"/></svg><select id="roomPicker" aria-label="Jump to dimension"></select></label>
       <div id="tools">
         <button id="tune" aria-label="Precision tuner" aria-controls="tuner" aria-expanded="false" title="Precision tuner (T)">
           <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -1671,14 +1962,15 @@ body[data-tone='pure'] #property {
         the selected tone. Pure tone plays it alone. Blend adds it to the room. Close the tuner
         to keep listening across rooms. Off restores the room’s sound.
       </p>
+      <p class="tunerGuide">Tap Resonance in the top left to jump anywhere. Choose two worlds in 12D, then carry their sound and your 10D melody all the way Home. The journey stays in this tab until you refresh.</p>
       <div id="lessons"></div>
       <p>
-        Rooms 4D through 12D are artistic interpretations. The light patterns illustrate sound at a
+        Rooms 4D through 20D are artistic interpretations. The light patterns illustrate sound at a
         visible scale.
       </p>
       <div class="keys">
         [ ] &nbsp; Previous / next &nbsp; · &nbsp; E &nbsp; Room action &nbsp; · &nbsp; 1–9 and 0
-        &nbsp; Rooms 1–10 &nbsp; · &nbsp; − and = &nbsp; Rooms 11 and 12 &nbsp; · &nbsp; I &nbsp; Hide
+        &nbsp; Rooms 1–10 &nbsp; · &nbsp; − and = &nbsp; Rooms 11 and 12 &nbsp; · &nbsp; Shift + 1–8 &nbsp; Rooms 13–20 &nbsp; · &nbsp; I &nbsp; Hide
         controls &nbsp; · &nbsp; R &nbsp; Reset &nbsp; · &nbsp; M &nbsp; Mute &nbsp; · &nbsp; Esc
         &nbsp; Close
       </div>
@@ -1890,6 +2182,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function describe(s) {
     const { room, x, y, z, yaw, time, branch } = s
+    if (room >= 13) return JourneyScore.describe(s, galleryScore, memoryPitch)
     if (room === 11 || room === 12) return galleryScore(s)
     if (room === 1) return { hz: pitch(x) }
     if (room === 2) return { hz: pitch(x), hz2: pitch(1 - y) }
@@ -2137,7 +2430,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return { noise, filter, output }
   }
 
-  function playGallery(s, m) {
+  function playGallery(s, m, emit = voice) {
     const { root, brightness, mix, phase, beat } = m
     const t = s.travel
     const swing = sin(2 * PI * s.time)
@@ -2151,7 +2444,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const level = gain * (1 - mix * (0.48 - 0.45 * accent))
       function tone(name, ratio, amp, offset = 0, attack = 0.052, wet = 0.56) {
         const position = pan + offset * (1 - Math.abs(pan))
-        voice(key + name, hz * ratio, amp * level, position, wet, 0.045, attack)
+        emit(key + name, hz * ratio, amp * level, position, wet, 0.045, attack)
       }
       switch (id) {
         case 1:
@@ -2252,9 +2545,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const step = [2, 3, 2.5, 3, 10 / 3, 2.5, 3, 2.25][Math.floor(beat) % 8]
     const ring = exp(-2.9 * phase)
     const pan = (slot ? 0.67 : -0.67) + 0.19 * swing
-    voice('joined-bass', root / 2, 0.082 * strength, 0, 0.63, 0.055, 0.14)
-    voice('joined-fifth', root * 1.5, 0.046 * strength, -0.53 * swing, 0.85, 0.062, 0.12)
-    voice(
+    emit('joined-bass', root / 2, 0.082 * strength, 0, 0.63, 0.055, 0.14)
+    emit('joined-fifth', root * 1.5, 0.046 * strength, -0.53 * swing, 0.85, 0.062, 0.12)
+    emit(
       'joined-bell' + slot,
       root * step,
       strength * ring * (0.05 + 0.047 * shine),
@@ -2263,7 +2556,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       0.03,
       0.016,
     )
-    voice(
+    emit(
       'joined-spark' + slot,
       root * step * 2.002,
       strength * ring ** 2 * 0.039 * shine,
@@ -2282,6 +2575,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       wind.noise.stop(ctx.currentTime + 0.4)
       wind = undefined
     }
+    // The traveling score shares the original master, mute and pure tone
+    // crossfade. Its delay lines and grain queue are local to one room.
+    if (s.room >= 13) return JourneyScore.perform(s, m, ctx, bus, playGallery)
+    window.JourneyScore?.leave()
     switch (s.room) {
       case 11:
       case 12:
@@ -8007,6 +8304,3395 @@ function createTuner(s, listen, stop) {
 }
 
 ;
+// 19D · The City
+// The 16 blocks are the player's remembered notes. The four crossings are
+// spatial sound sources. World x runs east, z runs south; yaw 0 faces north.
+const City = (() => {
+  const { max, min, abs, sin, cos, sqrt, atan2, hypot, floor, PI } = Math
+  const gold = '255,184,85',
+    ice = '88,194,255',
+    white = '255,241,201'
+  const districts = [
+    { name: 'Echo', x: 0, z: 12, color: gold },
+    { name: 'Veil', x: -12, z: 0, color: '155,117,255' },
+    { name: 'Stardust', x: 12, z: 0, color: '63,238,220' },
+    { name: 'Choir', x: 0, z: -12, color: '255,118,164' },
+  ]
+  const rgba = (rgb, a) => 'rgba(' + rgb + ',' + a + ')'
+  const cell = 12,
+    half = 3.42,
+    boundary = 24
+  const lots = []
+  for (let i = 0; i < 16; i++)
+    lots.push({ x: ((i % 4) - 1.5) * cell, z: (floor(i / 4) - 1.5) * cell, n: i })
+
+  function mixAt(g) {
+    let loud = 0
+    for (let i = 0; i < 4; i++) {
+      const src = districts[i],
+        layer = g.layers[i]
+      const dx = src.x - g.x,
+        dz = src.z - g.z
+      const r = hypot(dx, dz)
+      layer.gain = 1 / (1 + (r / 7.8) ** 2.55)
+      layer.pan = clamp((dx * cos(g.yaw) + dz * sin(g.yaw)) / hypot(r, 1.85), -1, 1)
+      if (layer.gain > loud) {
+        g.zone = i
+        loud = layer.gain
+      }
+    }
+  }
+  function create() {
+    const g = {
+      x: 0,
+      z: 23,
+      yaw: 0,
+      zone: 0,
+      travel: 0,
+      moving: 0,
+      layers: districts.map(({ name }) => ({ name, gain: 0, pan: 0 })),
+    }
+    mixAt(g)
+    return g
+  }
+  const free = (x, z) => !lots.some((p) => abs(x - p.x) < half + 0.41 && abs(z - p.z) < half + 0.41)
+  function tick(s, dt, turn = 0, walk = 0, strafe = 0) {
+    const g = s.journey.city
+    g.yaw += turn
+    const stride = (5.55 * dt) / max(1, hypot(walk, strafe))
+    const dx = (sin(g.yaw) * walk + cos(g.yaw) * strafe) * stride
+    const dz = (-cos(g.yaw) * walk + sin(g.yaw) * strafe) * stride
+    const startX = g.x,
+      startZ = g.z,
+      steps = max(1, Math.ceil(hypot(dx, dz) / 0.26))
+    // Resolve axes separately so a diagonal stride slides along a wall.
+    for (let i = 0; i < steps; i++) {
+      const x = clamp(g.x + dx / steps, -boundary, boundary)
+      if (free(x, g.z)) g.x = x
+      const z = clamp(g.z + dz / steps, -boundary, boundary)
+      if (free(g.x, z)) g.z = z
+    }
+    const dist = hypot(g.x - startX, g.z - startZ)
+    g.travel += dist
+    g.moving += (min(1, dist / (stride + 0.0001)) - g.moving) * (1 - Math.exp(-dt * 9))
+    mixAt(g)
+  }
+
+  // A distant panorama, separate from the traversable, fully projected
+  // city. Only the far skyline and star cloud are baked to a texture.
+  let vista, moon
+  function skyMap() {
+    const image = document.createElement('canvas')
+    image.width = 2530
+    image.height = 478
+    const c = image.getContext('2d'),
+      R = randomSeed(7135)
+    c.scale(0.5, 0.5)
+    c.globalCompositeOperation = 'lighter'
+    for (let i = 0; i < 360; i++) {
+      const x = R() * 5060,
+        y = 662 + 125 * sin(x * 0.0062) + 72 * cos(x * 0.0031) + 109 * (R() - 0.5)
+      const r = 15 + 145 * R() ** 2
+      glow(c, x, y, r * 1.6, r, i % 4 === 1 ? '130,68,215' : ice, 0.026 * R() + 0.025)
+    }
+    for (let i = 0; i < 12000; i++) {
+      const x = R() * 5060
+      const y =
+        i % 3 ? R() * 950 : 660 + 126 * sin(x * 0.0062) + 71 * cos(x * 0.0031) + (R() - 0.5) * 310
+      const r = 0.55 + R() ** 8 * 1.46
+      c.fillStyle = rgba(i % 4 ? white : ice, 0.19 + R() * 0.75)
+      c.fillRect(x, y, r, r)
+      if (r > 1.32) glow(c, x, y, 7, 7, ice, 0.38)
+    }
+    c.globalCompositeOperation = 'source-over'
+    for (let j = 0; j < 4; j++) {
+      let x = -12
+      while (x < 5060) {
+        const w = 5 + R() * 21
+        const h = 18 + (R() ** 2 * 177 + 35 * sin(x * 0.015)) * (1 - j * 0.205)
+        const top = 956 - h
+        const color = ['#3b68ac', '#264888', '#172f67', '#102050'][j]
+        c.fillStyle = color
+        c.fillRect(x, top, w, h)
+        if (R() > 0.49) c.fillRect(x + w * 0.22, top - w * 0.3, w * 0.56, w * 0.42)
+        if (R() > 0.72) {
+          c.fillRect(x + w * 0.52, top - 34, 1, 38)
+          glow(c, x + w * 0.52, top - 34, 7, 7, gold, 0.84)
+        }
+        c.fillStyle = rgba(R() > 0.64 ? gold : ice, 0.31 + R() * 0.61)
+        for (let u = 2; u < w - 2; u += 3)
+          for (let v = 4; v < h; v += 4)
+            if (R() > 0.56) c.fillRect(x + u, top + v, 1 + R() * 1.7, 1.2)
+        x += w + R() * 4
+      }
+    }
+    return image
+  }
+
+  function satellite() {
+    const image = document.createElement('canvas')
+    image.width = image.height = 416
+    const c = image.getContext('2d'),
+      R = randomSeed(835)
+    c.translate(208, 208)
+    c.beginPath()
+    c.arc(0, 0, 198, 0, TAU)
+    c.clip()
+    const body = c.createRadialGradient(-76, 69, 15, 0, 0, 198)
+    for (const [f, col] of [
+      [0, '#080e2f'],
+      [0.68, '#102357'],
+      [0.95, '#3462ae'],
+      [1, '#9ddeff'],
+    ])
+      body.addColorStop(f, col)
+    c.fillStyle = body
+    c.fillRect(-208, -208, 416, 416)
+    c.rotate(-0.43)
+    for (let i = 0; i < 900; i++) {
+      const y = R() * 414 - 207
+      c.strokeStyle = rgba(i % 3 ? ice : white, 0.009 + 0.089 * R())
+      c.lineWidth = 0.3 + R() * 2
+      c.beginPath()
+      c.moveTo(-205, y)
+      c.quadraticCurveTo(0, y + 56, 205, y)
+      c.stroke()
+    }
+    const night = gradient(c, -160, 142, 152, -159, [
+      '#040728ed',
+      '#070f31cb',
+      '#14225263',
+      '#62c4ff5a',
+      '#dffbffab',
+    ])
+    c.fillStyle = night
+    c.fillRect(-305, -305, 610, 610)
+    return image
+  }
+
+  // Keep pixel cost predictable on dense phone displays. Project in CSS
+  // pixels so changing the resolution never changes street perspective.
+  let buffer
+  function draw(c, w, h, s, m, t, dt, eco) {
+    const scale = sqrt((eco ? 624000 : 1240000) / (w * h))
+    if (scale >= c.getTransform().a) return render(c, w, h, s, m, t, dt, eco)
+    buffer ||= document.createElement('canvas')
+    const width = Math.round(w * scale),
+      height = Math.round(h * scale)
+    if (buffer.width !== width || buffer.height !== height) {
+      buffer.width = width
+      buffer.height = height
+    }
+    const b = buffer.getContext('2d', { alpha: false })
+    b.setTransform(width / w, 0, 0, height / h, 0, 0)
+    b.save()
+    render(b, w, h, s, m, t, dt, eco)
+    b.restore()
+    c.drawImage(buffer, 0, 0, w, h)
+  }
+  function render(c, w, h, s, m, t, dt, eco) {
+    const j = s.journey,
+      g = j.city,
+      memories = s.memories
+    const phase = j.beat,
+      pulse = 0.5 + 0.5 * cos(TAU * phase)
+    const pitch = clamp(m.hz / 660)
+    const f = min(w * 0.82, h * 0.855)
+    const eye = 2.28 + 0.036 * g.moving * sin(g.travel * 3.16)
+    const mid = w * 0.5,
+      horizon = h * 0.588,
+      cy = cos(g.yaw),
+      sy = sin(g.yaw)
+    const view = (x, z) => (x - g.x) * cy + (z - g.z) * sy
+    const depth = (x, z) => (x - g.x) * sy - (z - g.z) * cy
+    const unit = min(w, h),
+      limit = mid / f
+    const air = clamp((j.gap - 40) / 200),
+      luminous = 0.8 + 0.25 * j.light
+    function point(x, y, z) {
+      const d = depth(x, z),
+        p = f / max(0.2, d)
+      return { x: mid + view(x, z) * p, y: horizon + (eye - y) * p, p, d }
+    }
+    // Clip a horizontal or inclined segment against the near and side
+    // planes before projection. u and v carry the original texture span.
+    function span(x, z, X, Z) {
+      const a = view(x, z),
+        b = depth(x, z),
+        A = view(X, Z),
+        B = depth(X, Z)
+      let u = 0,
+        v = 1
+      const edge = limit + 0.04
+      function clip(l, r) {
+        if (l < 0 && r < 0) return false
+        if (l < 0) u = max(u, l / (l - r))
+        if (r < 0) v = min(v, l / (l - r))
+        return u < v
+      }
+      if (
+        !clip(b - 0.22, B - 0.22) ||
+        !clip(a + edge * b, A + edge * B) ||
+        !clip(edge * b - a, edge * B - A)
+      )
+        return null
+      const p = f / (b + u * (B - b)),
+        q = f / (b + v * (B - b))
+      return { x: mid + (a + u * (A - a)) * p, X: mid + (a + v * (A - a)) * q, p, q, u, v }
+    }
+    function line3(x, y, z, X, Y, Z, col, width = 1) {
+      const o = span(x, z, X, Z)
+      if (!o) return
+      const near = horizon + (eye - y + (y - Y) * o.u) * o.p,
+        far = horizon + (eye - y + (y - Y) * o.v) * o.q
+      if ((near < 0 && far < 0) || (near > h && far > h)) return
+      stroke(c, o.x, near, o.X, far, col, width)
+    }
+    function gleam(color, x, y, r, a, star = false) {
+      if (x + r < 0 || x - r > w || y + r < 0 || y - r > h || r < 0.3) return
+      glow(c, x, y, r, r, color, a)
+      if (star) {
+        glow(c, x, y, r * 1.68, r * 0.066, color, 0.63 * a)
+        disc(c, x, y, clamp(r * 0.084, 0.8, 3.2), rgba(white, a))
+      }
+    }
+    c.fillStyle = gradient(c, 0, 0, 0, horizon, [
+      '#020519',
+      '#081843',
+      '#183472',
+      '#405aa5',
+      '#72b5ee',
+    ])
+    c.fillRect(0, 0, w, horizon + 1)
+    vista ||= skyMap()
+    moon ||= satellite()
+    const turn = atan2(sy, cy)
+    const panoWidth = f * TAU,
+      panoHeight = (panoWidth * vista.height) / vista.width
+    const offset = mid - (turn / TAU + 0.5) * panoWidth - g.x * 0.006 * f
+    for (let k = -1; k <= 1; k++) {
+      const x = offset + k * panoWidth
+      if (x < w && x + panoWidth > 0)
+        c.drawImage(vista, x, horizon - panoHeight, panoWidth + 1, panoHeight)
+    }
+    c.globalCompositeOperation = 'lighter'
+    glow(c, mid, horizon, w * 0.89, h * 0.29, '92,142,245', 0.22 + 0.12 * air)
+    const skyX = mid + f * (0.067 - turn) - g.x * f * 0.002,
+      skyY = horizon - f * 0.417
+    const moonR = unit * (0.085 + 0.019 * j.light)
+    if (skyX > -4 * moonR && skyX < w + 4 * moonR) {
+      c.save()
+      c.translate(skyX, skyY)
+      c.rotate(-0.24)
+      glow(c, 0, 0, moonR * 3.46, moonR * 3.46, ice, 0.49)
+      const ring = (k, front) => {
+        c.strokeStyle = rgba(k % 3 ? ice : white, 0.13 + 0.3 * (k % 5 === 0))
+        c.lineWidth = k % 6 ? 0.6 : 1.5
+        c.beginPath()
+        c.ellipse(
+          0,
+          0,
+          moonR * (1.47 + k * 0.062),
+          moonR * (0.19 + k * 0.009),
+          0,
+          front ? 0 : PI,
+          front ? PI : TAU,
+        )
+        c.stroke()
+      }
+      for (let k = 0; k < 19; k++) ring(k, false)
+      c.globalCompositeOperation = 'source-over'
+      c.drawImage(moon, -moonR, -moonR, 2 * moonR, 2 * moonR)
+      c.globalCompositeOperation = 'lighter'
+      for (let k = 0; k < 19; k++) ring(k, true)
+      gleam(white, moonR * 0.75, -moonR * 0.58, moonR * 0.4, 0.61, true)
+      c.restore()
+    }
+    // Wavefronts in the ionosphere curve with the painted melody.
+    const north = (turn * 0.66 + j.blend) * 2
+    for (let j2 = 0; j2 < (eco ? 7 : 15); j2++) {
+      const v = j2 / 15
+      c.beginPath()
+      for (let n = 0; n <= 90; n++) {
+        const x = n / 90
+        const y =
+          horizon -
+          f *
+            (0.294 +
+              0.114 * sin(x * 5.67 + north + t * 0.13 + v * 0.9) +
+              0.051 * cos(x * 10 + north * 0.37) -
+              v * 0.091)
+        c.lineTo(w * x, y)
+      }
+      c.strokeStyle = rgba(
+        j2 % 4 ? '98,207,255' : '212,137,249',
+        (0.071 + 0.044 * j.veil + 0.03 * pitch) * (eco ? 1.5 : 1),
+      )
+      c.lineWidth = 0.75
+      c.stroke()
+    }
+    c.globalCompositeOperation = 'source-over'
+    c.fillStyle = gradient(c, 0, horizon, 0, h, ['#285899', '#0b2351', '#060e27', '#020617'])
+    c.fillRect(0, horizon, w, h - horizon)
+    // The paving follows the same street grid as the collision model.
+    for (let n = -26; n <= 26; n += eco ? 2 : 1) {
+      const col = n % 6 ? '#8bc2ff52' : '#a6ceff80'
+      line3(n, 0, -28, n, 0, 28, col, 0.75)
+      line3(-28, 0, n, 28, 0, n, col, 0.75)
+    }
+    for (let lane = -24; lane <= 24; lane += 12)
+      for (const side of [-1, 1]) {
+        const x = lane + side * 1.82
+        for (const v of [0, 0.08]) {
+          const col = v ? '#85dbff96' : '#f9bb6cd5'
+          line3(x + v, 0.01, -26, x + v, 0.01, 26, col, v ? 0.82 : 1.18)
+          line3(-26, 0.01, x + v, 26, 0.01, x + v, col, v ? 0.82 : 1.18)
+        }
+      }
+    c.globalCompositeOperation = 'lighter'
+    for (let n = 0; n < (eco ? 400 : 920); n++) {
+      const [u, v, a, b] = dust[n]
+      const d = 2.4 + a * 32,
+        q = f / d
+      const X = mid + (u - 0.5) * w
+      const y = horizon + q * (eye - 0.02) + 0.45 * sin(t + n)
+      if (y < h) {
+        c.fillStyle = rgba(n % 3 ? ice : gold, 0.05 + 0.23 * b)
+        c.fillRect(X, y, 0.5 + q * v * 0.16, 0.55 + b * 0.5)
+      }
+    }
+    for (const k of districts) {
+      const o = point(k.x, 0, k.z)
+      if (o.d > 1) {
+        glow(c, o.x, o.y, o.p * 2.74, o.p * 1.6, k.color, 0.33)
+        for (let n = 0; n < 9; n++) {
+          const r = 0.31 + 0.2 * ((n + phase) % 9)
+          c.strokeStyle = rgba(k.color, 0.48 * (1 - r / 2.16))
+          c.lineWidth = n % 3 ? 0.73 : 1.4
+          c.beginPath()
+          c.ellipse(o.x, o.y, o.p * r, o.p * r * min(0.7, eye / o.d), 0, 0, TAU)
+          c.stroke()
+        }
+      }
+    }
+    c.globalCompositeOperation = 'source-over'
+
+    function facade(side, x, z, X, Z, bottom, top, id, color, accent, detail) {
+      const face = span(x, z, X, Z)
+      if (!face) return
+      const { x: a, X: b, p, q, u, v } = face
+      const aw = abs(a - b)
+      if (aw < 0.32) return
+      const ta = horizon + (eye - top) * p,
+        tb = horizon + (eye - top) * q
+      const ba = horizon + (eye - bottom) * p,
+        bb = horizon + (eye - bottom) * q
+      if (min(ta, tb) > h || max(ba, bb) < 0) return
+      const lit = side === 0 || side === 3
+      const distance = f / max(p, q),
+        mist = clamp((distance - 7) / 38)
+      const shade = !detail
+        ? distance > 28
+          ? lit
+            ? '#214278'
+            : '#183663'
+          : lit
+            ? '#112650'
+            : '#0c1837'
+        : gradient(
+            c,
+            0,
+            min(ta, tb),
+            0,
+            max(ba, bb),
+            lit
+              ? ['#142957', '#0c1a3d', '#101d3d', '#162341']
+              : ['#0e1941', '#050a22', '#080d25', '#060b20'],
+          )
+      c.beginPath()
+      c.moveTo(a, ta)
+      c.lineTo(b, tb)
+      c.lineTo(b, bb)
+      c.lineTo(a, ba)
+      c.closePath()
+      c.fillStyle = shade
+      c.fill()
+      if (detail && mist > 0.01) {
+        c.fillStyle = rgba('58,105,168', mist * 0.67)
+        c.fill()
+      }
+      c.strokeStyle = rgba(color, 0.34)
+      c.lineWidth = 0.7
+      c.stroke()
+
+      const width = hypot(X - x, Z - z)
+      function pos(frac) {
+        const s0 = (frac - u) / (v - u)
+        const k = (s0 * p) / (q + (p - q) * s0)
+        return [a + (b - a) * k, p + (q - p) * k]
+      }
+      // Horizontal setbacks outline the glass, and the taller fins carry
+      // a level meter whose active floor follows the remembered note.
+      const rows = min(detail ? 32 : 9, max(1, floor((top - bottom) / 0.48)))
+      const cols = min(detail ? 14 : 5, max(2, floor(width / 0.46)))
+      const step = (top - bottom) / rows
+      if (aw > 5)
+        for (let row = 0; row <= rows; row++) {
+          const y = eye - bottom - row * step,
+            ya = horizon + y * p,
+            yb = horizon + y * q
+          if (min(ya, yb) > h || max(ya, yb) < 0) continue
+          if (!detail && row % 3) continue
+          const bright = (row + id) % 7 === 0
+          stroke(
+            c,
+            a,
+            ya,
+            b,
+            yb,
+            rgba(bright ? color : ice, bright ? 0.61 : 0.13),
+            bright ? 1.13 : 0.56,
+          )
+        }
+      if (aw > 4)
+        for (let col = 0; col < cols; col++) {
+          const cut = (col + 0.5) / cols
+          if (cut < u || cut > v) continue
+          const [xx, magnify] = pos(cut)
+          const spacing = min(aw, abs(pos((col + 0.76) / cols)[0] - xx) * 3.8)
+          const dy = step * magnify
+          const brightness = 0.3 + 0.35 * sin(id + col * 0.93 + phase * 0.31) + 0.23 * pulse
+          const rib = (id + col) % 4 === 0
+          const y0 = horizon + (eye - bottom) * magnify,
+            y1 = horizon + (eye - top) * magnify
+          if (rib || detail) {
+            c.fillStyle = rgba(rib ? accent : color, rib ? 0.3 : 0.123)
+            c.fillRect(xx - spacing * 0.39, y1, min(2, spacing * 0.14), y0 - y1)
+            if (rib) {
+              c.fillStyle = rgba(accent, 0.23)
+              c.fillRect(
+                xx - spacing * 0.41,
+                y1,
+                max(1, spacing * 0.12),
+                (y0 - y1) * clamp(brightness),
+              )
+            }
+          }
+          for (let row = 0; row < rows; row++) {
+            const y = y0 - (row + 0.74) * dy
+            if (y > h || y + dy < 0) continue
+            const n = (id * 227 + side * 853 + col * 167 + row * 43) % 4900
+            const [a0, b0, u0] = dust[n]
+            if (a0 < 0.31 || (!detail && row % 2 === 0)) continue
+            const bright = b0 > 0.8
+            const lamp = bright ? white : rib ? color : b0 > 0.52 ? accent : ice
+            const alpha = (0.19 + 0.66 * u0) * luminous * (1 - 0.32 * j.shadow) * (lit ? 1 : 0.78)
+            const length = max(1, spacing * (0.51 + 0.23 * b0))
+            c.fillStyle = rgba(lamp, alpha)
+            c.fillRect(xx - length * 0.5, y, length, max(0.85, dy * (detail ? 0.19 : 0.18)))
+            if (bright && detail && spacing > 10) {
+              c.fillStyle = rgba(lamp, 0.18)
+              c.fillRect(xx - length * 0.5, y + dy * 0.25, length, dy * 0.17)
+            }
+          }
+        }
+      if (detail && aw > 28 && min(p, q) > 5 && top - bottom > 3.4) {
+        // A section of the melody drawn in light across the facade.
+        c.save()
+        c.globalCompositeOperation = 'lighter'
+        for (let band = 0; band < 4; band++) {
+          const frac = band * 0.24,
+            count = min(64, Math.ceil(aw * 0.5))
+          c.beginPath()
+          for (let k = 0; k <= count; k++) {
+            const t0 = u + ((v - u) * k) / count
+            const [xx, scale] = pos(t0)
+            const freq = 1.42 + memories[id % 16].x + 0.04 * j.pair[1]
+            const wave = sin(t0 * TAU * freq + id + frac + phase * 0.43) * cos(t0 * 2.9 + frac)
+            const high = bottom + (top - bottom) * (0.43 + wave * 0.16 + frac * 0.06)
+            c.lineTo(xx, horizon + (eye - high) * scale)
+          }
+          c.strokeStyle = rgba(accent, band === 0 ? 0.84 : 0.4)
+          c.lineWidth = 0.8
+          c.stroke()
+          if (band === 0) {
+            c.strokeStyle = rgba(accent, 0.153)
+            c.lineWidth = 4
+            c.stroke()
+          }
+        }
+        c.restore()
+      }
+      for (const y of detail ? [top, top - 0.086, bottom + 0.051] : [top])
+        stroke(c, a, horizon + (eye - y) * p, b, horizon + (eye - y) * q, rgba(accent, 0.49), 0.9)
+      if (!detail) return
+      if (u === 0) stroke(c, a, ta, a, ba, rgba(color, 0.69), 1.22)
+      if (v === 1) stroke(c, b, tb, b, bb, rgba(color, 0.69), 1.22)
+    }
+
+    function tower(x, z, r, bottom, top, id, color, accent, detail) {
+      if (g.x < x - r) facade(0, x - r, z - r, x - r, z + r, bottom, top, id, color, accent, detail)
+      if (g.x > x + r) facade(1, x + r, z + r, x + r, z - r, bottom, top, id, color, accent, detail)
+      if (g.z < z - r) facade(2, x + r, z - r, x - r, z - r, bottom, top, id, color, accent, detail)
+      if (g.z > z + r) facade(3, x - r, z + r, x + r, z + r, bottom, top, id, color, accent, detail)
+      if (top < eye) {
+        const vertices = [
+          [x - r, z - r],
+          [x + r, z - r],
+          [x + r, z + r],
+          [x - r, z + r],
+        ]
+        const roof = vertices.map(([a, b]) => point(a, top, b))
+        if (roof.every((o) => o.d > 0.2)) {
+          c.fillStyle = '#23335a'
+          c.beginPath()
+          roof.forEach((o) => c.lineTo(o.x, o.y))
+          c.closePath()
+          c.fill()
+          c.strokeStyle = rgba(accent, 0.76)
+          c.stroke()
+        }
+      }
+    }
+    const queue = []
+    function schedule(x, z, r, render) {
+      const d = depth(x, z)
+      if (d + r < 0.2 || abs(view(x, z)) > d * limit + r * (1 + limit)) return
+      queue.push({ d, render })
+    }
+    function reflection(o, color, size, intensity) {
+      if (o.d < 0.5 || o.y > h || o.d > 27) return
+      c.save()
+      c.globalCompositeOperation = 'lighter'
+      const dy = h - o.y
+      glow(c, o.x, o.y + dy * 0.12, size * 1.13, dy * 0.91, color, intensity * 0.42)
+      for (let n = 0; n < (eco ? 31 : 72); n++) {
+        const [u, v, r, b] = dust[n + 3000]
+        const x = o.x + (u - 0.5) * size * (0.5 + v)
+        const len = 1 + b * size * 0.13
+        c.fillStyle = rgba(n % 3 ? color : white, intensity * (1 - v) * (0.087 + 0.21 * r))
+        c.fillRect(x, o.y + dy * (v * v), len, 0.69 + v)
+      }
+      c.restore()
+    }
+    // The outer belt closes the view from the edge of the playable streets.
+    for (let side = 0; side < 4; side++)
+      for (let k = -3; k <= 3; k++) {
+        const id = 64 + side * 14 + k
+        const [u, v, a, b] = dust[id]
+        const x = side % 2 ? (side === 1 ? 1 : -1) * (29 + 2 * b) : k * 8.3 + sin(k) * 0.8
+        const z = side % 2 ? k * 8.3 + sin(k) * 0.8 : (side === 0 ? -1 : 1) * (29 + 2 * b)
+        schedule(x, z, 3.5, () => {
+          const high = 6 + u * 13,
+            shade = a > 0.48 ? ice : '128,136,254'
+          const col = v > 0.67 ? gold : shade
+          tower(x, z, 2.86, 0, high, id, shade, col, false)
+
+          const o = point(x, high + 2, z)
+          line3(x, high, z, x, high + 5 * a, z, rgba(col, 0.88), 1)
+          if (o.d > 0) gleam(col, o.x, o.y, 13, 0.59, true)
+        })
+      }
+
+    for (const lot of lots) {
+      const { x, z, n } = lot,
+        item = memories[n]
+      const sector = x < 0 ? (z > 0 ? 0 : 1) : z < 0 ? 2 : 3
+      const accent = districts[sector].color
+      const color = (n + j.pair[0]) % 3 ? ice : gold
+      const note = item.x * 0.75 + item.y * 0.25
+      const high = (7.3 + note * 9.5) * clamp(j.transpose, 0.82, 1.18)
+      const garden = z === 18 && abs(x) === 6
+      const towerX = x + Math.sign(x) * 0.77
+      const height = garden ? 4.4 : high * (abs(x) === 6 && z === 6 ? 0.655 : 1)
+      schedule(x, z, half * 1.55, () => {
+        const detail = depth(x, z) < (eco ? 21 : 27)
+        const o = point(x, 0, z)
+        reflection(o, accent, o.p * 5, 0.7)
+        tower(x, z, half, 0, garden ? 0.94 : 2.7, n, color, accent, detail)
+        const base = garden ? 0.94 : 2.7
+        const r = garden ? 1.52 : 2.17
+        tower(towerX, z, r, base, height, n, color, accent, detail)
+        for (let layer = 0; layer < (detail ? 3 : 1); layer++) {
+          const size = (0.68 - layer * 0.2) * r
+          const y = height + layer * 0.83
+          tower(towerX, z, size, y, y + (detail ? 0.83 : 1.8), n, accent, gold, false)
+        }
+        const tip = height + 3.2 + item.y * 2.23
+        line3(towerX, height, z, towerX, tip, z, rgba(gold, 0.99), 1.25)
+        const beacon = point(towerX, tip, z)
+        if (beacon.d > 0.3)
+          gleam(gold, beacon.x, beacon.y, min(42, beacon.p * 0.42 + 6), 0.87, true)
+        // Travelling spectrum bars on the four main roofs.
+        if (garden) {
+          // The two low entrance blocks are instrument gardens. Their
+          // uprights form the envelope of the last two remembered notes.
+          const side = Math.sign(x)
+          c.save()
+          c.globalCompositeOperation = 'lighter'
+          for (let k = 0; k < (eco ? 22 : 36); k++) {
+            const [u, v, b, q] = dust[76 + k]
+            const az = z + 2.6 - u * 5.54
+            const ax = x - side * (1.5 + 0.94 * v)
+            const rise = 0.33 + 1.51 * (0.51 + 0.49 * sin(TAU * u + phase * 0.43 + side)) * q
+            const o = point(ax, 0.94 + rise, az)
+            if (o.d < 1 || o.x < 0 || o.x > w || o.y > h) continue
+            const col = k % 3 === 0 ? accent : gold
+            line3(ax, 0.97, az, ax, 0.94 + rise, az, rgba(col, 0.68), 1.12)
+            gleam(col, o.x, o.y, 8 + 12 * q, 0.77, true)
+            const r = point(ax, 0.97, az)
+            glow(c, o.x, r.y, 12, 61, col, 0.12)
+          }
+          c.restore()
+        }
+        if (!garden && detail) {
+          for (let k = -4; k <= 4; k++) {
+            const u = k * 0.39
+            const H = height + 1.32 + 0.65 * cos(k * 0.69 + phase * 0.51 + n) + 0.46 * pulse
+            line3(
+              towerX + u,
+              height,
+              z,
+              towerX + u,
+              H,
+              z,
+              rgba(accent, 0.91),
+              max(1, min(5, o.p * 0.048)),
+            )
+          }
+        }
+      })
+    }
+    // Elevated tram. Each support and each luminous car shares the same
+    // camera and painter order as the nearby architecture.
+    for (let n = -5; n <= 5; n++) {
+      const x = n * 6
+      schedule(x, 0, 3.2, () => {
+        for (const y of [4.42, 4.55, 4.81, 4.88])
+          line3(
+            x - 3,
+            y,
+            0,
+            x + 3,
+            y,
+            0,
+            rgba(y === 4.88 ? gold : ice, 0.76),
+            y === 4.81 ? 2 : 0.96,
+          )
+        for (let i = 0; i < 8; i++) {
+          const start = x - 3 + i * 0.75
+          line3(start, 4.51, 0, start + 0.37, 4.82, 0, '#8bcfff85', 0.9)
+          line3(start + 0.37, 4.82, 0, start + 0.75, 4.51, 0, '#8bcfff85', 0.9)
+        }
+        if (n % 2) {
+          for (const a of [-1, 1]) {
+            line3(x + a * 0.14, 0, 0, x + a * 0.14, 4.42, 0, '#71c3ffd6', 1.6)
+            line3(x, 3.13, 0, x + a * 1.73, 4.47, 0, '#8eb3f7bd', 1.8)
+          }
+        }
+      })
+    }
+    const train = ((t * (2.9 + j.speed * 0.03) + 34) % 75) - 32
+    for (let k = 0; k < 7; k++) {
+      const x = train - k * 1.93
+      schedule(x, 0, 1.1, () => {
+        const o = point(x, 5.17, 0)
+        if (o.d < 0.35) return
+        line3(x - 0.89, 5.21, 0, x + 0.89, 5.21, 0, '#0f1a39', o.p * 0.54)
+        for (const y of [4.94, 5.49]) line3(x - 0.89, y, 0, x + 0.89, y, 0, '#ffbe73', 1.4)
+        for (let n = -3; n <= 3; n++)
+          line3(
+            x + n * 0.227 - 0.083,
+            5.24,
+            0,
+            x + n * 0.227 + 0.083,
+            5.24,
+            0,
+            rgba(n % 3 ? gold : white, 0.94),
+            o.p * 0.184,
+          )
+        glow(c, o.x, o.y, o.p * 1.2, o.p * 0.52, gold, 0.34)
+        if (!k) gleam(white, o.x + o.p * 0.87, o.y, o.p * 0.65, 0.89, true)
+      })
+    }
+
+    for (let id = 0; id < 4; id++) {
+      const { x, z, color } = districts[id]
+      schedule(x, z, 1.9, () => {
+        const o = point(x, id === 0 ? 3.27 : 3.94, z)
+        if (o.d < 1.1) return
+        const r = o.p * (1.27 + 0.13 * j.light),
+          power = clamp((o.d - 1.1) / 2.3) * clamp((25 - o.d) / 16)
+        reflection(point(x, 0, z), color, r, 1)
+        c.save()
+        c.globalCompositeOperation = 'lighter'
+        c.globalAlpha = power
+        glow(c, o.x, o.y, r * 2.44, r * 2.4, color, 0.22)
+        glow(c, o.x, o.y + r * 0.62, r * 0.15, r * 2.2, color, 0.38)
+        const center = point(x, 0, z)
+        stroke(c, o.x, o.y, center.x, center.y, rgba(color, 0.45), 0.74)
+        const bands = eco ? 12 : 21
+        for (let k = 0; k < bands; k++) {
+          const v = k / bands,
+            b = TAU * v
+          c.beginPath()
+          for (let n = 0; n <= 90; n++) {
+            const a = (TAU * n) / 90
+            const wave = sin(a * (id + 2) + b + phase * 0.31)
+            const radius = r * (0.73 + 0.183 * wave + 0.047 * sin(phase + b))
+            const X = cos(a + b * 0.1) * radius
+            const Y =
+              sin(a + b * 0.1) * radius * (0.55 + 0.41 * cos(b)) +
+              0.24 * r * cos((4 + id) * a + t + b)
+            const tiltAngle = 0.45 * sin(t * 0.33 + b * 0.17 + id)
+            c.lineTo(
+              o.x + X * cos(tiltAngle) - Y * sin(tiltAngle),
+              o.y + Y * cos(tiltAngle) + X * sin(tiltAngle),
+            )
+          }
+          c.strokeStyle = rgba(k % 6 === 0 ? white : color, 0.33 + 0.11 * sin(b + phase))
+          c.lineWidth = 0.84
+          c.stroke()
+        }
+        gleam(color, o.x, o.y, r * 0.47, 0.89, true)
+        glow(c, o.x, o.y, r * 1.64, r * 0.031, white, 0.64)
+        c.restore()
+      })
+    }
+    // Amber waylights on the promenade edges, with reflected light
+    // pooling on the paving below the fixture.
+    for (let k = -21; k <= 21; k += 6)
+      for (const side of [-1, 1])
+        for (let road = -1; road <= 1; road++) {
+          const x = road === 0 ? side * 2.15 : k
+          const az = road === 0 ? k : (road < 0 ? -12 : 12) + side * 2.15
+          schedule(x, az, 0.28, () => {
+            const base = point(x, 0, az),
+              tip = point(x, 0.81, az)
+            if (base.d < 0.61 || tip.y > h) return
+            const r = clamp(tip.p * 0.079, 1, 22)
+            const col = road ? districts[road < 0 ? 3 : 0].color : az > 0 ? gold : ice
+            c.fillStyle = '#071029'
+            c.fillRect(tip.x - r, tip.y, r * 2, base.y - tip.y)
+            c.fillStyle = rgba(col, 0.93)
+            c.fillRect(tip.x - r, tip.y, r * 2, r * 1.23)
+            c.globalCompositeOperation = 'lighter'
+            stroke(c, tip.x, tip.y, base.x, base.y, rgba(col, 0.89), 1.33)
+            glow(c, base.x, base.y, r * 7, r * 2.9, col, 0.29)
+            glow(c, base.x, base.y + r * 3, r * 1.59, r * 10, col, 0.41)
+            gleam(col, tip.x, tip.y, 4.7 * r, 0.77, true)
+            c.globalCompositeOperation = 'source-over'
+          })
+        }
+    queue.sort((a, b) => b.d - a.d).forEach((o) => o.render())
+    // A localized veil of light around each active source gathers near
+    // the ground. Its height and falloff follow the listener's approach.
+    c.globalCompositeOperation = 'lighter'
+    for (let id = 0; id < 4; id++) {
+      const src = districts[id]
+      const o = point(src.x, 0.12, src.z)
+      if (o.d < 3 || o.d > 18 || o.x < 0 || o.x > w) continue
+      const a = clamp(1 - abs(view(src.x, src.z)) / 3)
+      glow(c, o.x, o.y, o.p * 2.14, o.p * 0.72, src.color, 0.28 * a)
+      glow(c, o.x, o.y, o.p * 0.93, o.p * 0.14, src.color, 0.46 * a)
+      if (a > 0.03)
+        for (let k = 0; k < 86; k++) {
+          const [u, v, q] = dust[k + 140]
+          c.fillStyle = rgba(src.color, a * (1 - v) * q * 0.62)
+          c.fillRect(o.x + (u - 0.5) * o.p * 1.73, o.y + v * o.p * 1.7, q * o.p * 0.129, 0.88)
+        }
+    }
+    c.globalCompositeOperation = 'source-over'
+    // At the central intersection, glass signposts indicate which way
+    // to turn. Rotate the compass ribbon along with the listener.
+    const nearCenter = clamp((6.3 - hypot(g.x, g.z)) / 3.1)
+    if (nearCenter > 0.01) {
+      c.save()
+      const fs = clamp(w * 0.011, 11, 14)
+      const tagY = h * 0.69
+      c.font = '500 ' + fs + 'px Text, sans-serif'
+      c.textAlign = 'center'
+      c.textBaseline = 'middle'
+      c.globalAlpha = nearCenter
+      const north = Math.round(g.yaw / (PI / 2))
+      for (const index of [-1, 0, 1]) {
+        const district = districts[[3, 2, 0, 1][(((north + index) % 4) + 4) % 4]]
+        const X = mid + index * min(w * 0.294, 190)
+        const name = (index === -1 ? '‹  ' : '') + district.name + (index === 1 ? '  ›' : '')
+        c.lineWidth = 4
+        c.strokeStyle = '#03081bd1'
+        c.strokeText(name, X, tagY)
+        c.fillStyle = index ? '#e4ecff' : rgba(district.color, 1)
+        c.fillText(name, X, tagY)
+      }
+      c.restore()
+    }
+    c.globalCompositeOperation = 'lighter'
+    for (let k = 0; k < (eco ? 245 : 460) * (1 + j.scatter * 0.68); k++) {
+      const [u, v, q, b] = dust[3700 + k]
+      const o = point((u - 0.5) * 49, 0.39 + 8 * q + 0.3 * sin(t * 0.51 + b * TAU), (v - 0.5) * 49)
+      if (o.d < 1 || o.x < 0 || o.x > w || o.y > h || o.y < 0) continue
+      const size = min(2.5, o.p * 0.026 + 0.45)
+      c.fillStyle = rgba(k % 4 ? gold : ice, 0.43 + 0.33 * sin(phase * 0.45 + k))
+      c.fillRect(o.x, o.y, size, size)
+      if (b > 0.74) glow(c, o.x, o.y, size * 6, size * 6, gold, 0.48)
+    }
+    c.globalCompositeOperation = 'source-over'
+    c.fillStyle = gradient(c, 0, 0, 0, h, [
+      '#020419e8',
+      '#02031395',
+      '#02021a50',
+      '#02091a00',
+      '#01041505',
+      '#03061671',
+      '#020416de',
+    ])
+    c.fillRect(0, 0, w, h)
+  }
+  return { create, tick, draw }
+})()
+
+;
+// Rooms 13–20. Each copy of the traveling score owns its filters and scheduled
+// sources. Closing a door silences future echoes as well as the current notes.
+;(() => {
+  'use strict'
+  const { PI, sin, cos, floor, log2, abs, max, min } = Math
+  const clip = (x) => max(0, min(1, x))
+  const pan = (x) => max(-1, min(1, x))
+  const mix = (a, b, t) => a + (b - a) * t
+  const mod = (x, n) => ((x % n) + n) % n
+  const ease = (a, b, t) => {
+    const x = clip((t - a) / (b - a))
+    return x * x * (3 - 2 * x)
+  }
+  // Harmonic fingerprints for small excerpts of the ten original worlds.
+  // The first world is a pure sine. The last is the lyre from Genesis.
+  const colors = [
+    [],
+    [1],
+    [1, 0.13],
+    [1, 0.21, 0.1],
+    [1, 0.43, 0.25, 0, 0.13, 0, 0.06],
+    [1, 0.29, 0, 0.16],
+    [1, 0.33, 0.21],
+    [1, 0.36],
+    [1, 0.18, 0.31],
+    [1, 0.51, 0.28, 0, 0.19],
+    [1, 0.48, 0.18],
+  ]
+  const names = ['Echo', 'Veil', 'Stardust', 'Choir', 'Flyby']
+  const chapters = ['Canyon', 'Passage', 'Stardust', 'Choir', 'Eclipse', 'City', 'Home']
+  const stages = [0, 4, 8, 12, 20, 24, 28]
+
+  // Home follows the same arrangement each time. Anchoring its clock to
+  // release keeps the melody, eclipse and grain sequence independent of
+  // how long the listener stayed in a previous gallery.
+  function describe(s, galleryScore, memoryPitch) {
+    const j = s.journey
+    const home = s.room === 20,
+      age = home ? j.home.age : -1
+    const playing = home && age >= 0
+    const beat = playing ? age * 2 - 24 : j.beat
+    const phase = beat - floor(beat),
+      step = mod(floor(beat), 16)
+    const time = mod(beat, 16) / 16
+    const pair = j.pair,
+      light = j.light,
+      blend = j.blend
+    const pitches = s.memories.map((p) => memoryPitch(p.x) * j.transpose)
+    // Reserve an audible share for the source under the veil or in transit.
+    const balance = s.room === 14 || s.room === 15 ? min(0.76, blend) : blend
+    const links = pair.map((id, i) => ({
+      id,
+      pan: i ? 0.52 : -0.52,
+      gain: i ? balance : 1 - balance,
+    }))
+    const song = {
+      room: 12,
+      pair,
+      links,
+      memories: s.memories,
+      time,
+      travel: time * 8,
+      x: 0.5 + log2(j.transpose),
+      y: 1 - light,
+      fusion: { mix: j.merge },
+    }
+    const gallery = galleryScore(song)
+    const portrait =
+      balance > 0.76 && (home || s.room === 19)
+        ? galleryScore({ ...song, links: links.map((v, i) => ({ ...v, gain: i ? 0.76 : 0.24 })) })
+        : gallery
+    const [first, second] = gallery.parts
+    // A weighted pitch center, using each star's intensity and each partner's
+    // place in the scale. It holds steady when the phrase wraps.
+    let sum = 0,
+      weight = 0
+    pitches.forEach((hz, i) => {
+      const w = 1.5 - s.memories[i].y
+      sum += log2(hz) * w
+      weight += w
+    })
+    const profile = mix(pair[0], pair[1], blend)
+    const homeHz = 2 ** (sum / weight + (profile - 5.5) / 36 + (j.merge - 0.5) / 12)
+    const category = playing ? stages.filter((t) => t <= age).length - 1 : 6
+    const singers = j.singers.map((v, i) => {
+      const n = mod(step - i * j.lag, 16)
+      // Inside Home the entire round is introduced first, then the
+      // listener's saved eclipse occludes its voices in succession.
+      const shade = playing ? ease(20 + i * 0.46, 21 + i * 0.46, age) : 1
+      const level = mix(1, v.level, shade)
+      const path =
+        playing && j.path?.length ? j.path[floor(((n + phase) / 16) * (j.path.length - 1))] : v
+      return {
+        step: n,
+        hz: pitches[n],
+        pan: pan(1.85 * (path.x - 0.5)),
+        level,
+        accent: 1 - s.memories[n].y,
+        height: path.y,
+      }
+    })
+    const leader = singers.reduce((a, b) => (b.level > a.level ? b : a))
+    const delay = (2 * j.gap) / 343
+    let veil = j.veil,
+      scatter = j.scatter,
+      fly = j.fly
+    if (playing) {
+      const pass = clip((age - 4) / 4)
+      const dir = j.lastDirection || j.fly.dir || 1
+      const x = (pass * 2 - 1) * 1.12 * dir
+      const speed = (j.speed * dir * x) / Math.hypot(x, j.fly.y)
+      fly = { x, y: j.fly.y, ratio: 343 / (343 + speed) }
+      if (age < 9) veil = mix(0.6 + 0.4 * j.veil, 0, ease(4, 7, age))
+      if (age < 13) scatter = (0.78 + 0.22 * j.scatter) * ease(7.5, 10, age)
+    }
+    const cutoff = Math.round(16000 * (124 / 16000) ** veil)
+    const movingHz = first.hz * fly.ratio
+    const foreground = blend > 0.5 ? second.hz : first.hz
+    const lead = [foreground, first.hz, foreground, leader.hz, movingHz]
+    let hz =
+      s.room === 15 ? movingHz : s.room === 14 ? first.hz : s.room >= 17 ? leader.hz : foreground
+    const layers = j.city.layers || []
+    const district = layers.reduce((best, a, i) => (a.gain > layers[best].gain ? i : best), 0)
+    if (s.room === 19) hz = lead[district]
+    if (home)
+      hz = [
+        foreground,
+        age > 5.2 ? movingHz : first.hz,
+        foreground,
+        leader.hz,
+        leader.hz,
+        lead[district],
+        homeHz,
+      ][category]
+    return {
+      hz,
+      hz2: second.hz,
+      baseHz: first.hz,
+      movingHz,
+      delay,
+      cutoff,
+      scatter,
+      fly,
+      phase,
+      step,
+      beat,
+      phrase: pitches,
+      singers,
+      homeHz,
+      section: chapters[category],
+      song,
+      gallery,
+      portrait,
+      age,
+      playing,
+      light,
+      blend,
+    }
+  }
+
+  // A short looping recording of one modeled oscillator. Real buffer slices
+  // with independent windows, start points and playback rates make the dust.
+  const tables = new Map()
+  function table(ctx, id) {
+    if (!tables.has(id)) {
+      const n = 512,
+        b = ctx.createBuffer(1, n, ctx.sampleRate)
+      const data = b.getChannelData(0),
+        coefficients = colors[id]
+      const norm = coefficients.reduce((a, b) => a + b, 0)
+      for (let k = 0; k < n; k++)
+        for (let h = 0; h < coefficients.length; h++) {
+          data[k] += (coefficients[h] * sin((2 * PI * (h + 1) * k) / n)) / norm
+        }
+      tables.set(id, b)
+    }
+    return tables.get(id)
+  }
+  const windowCurve = Float32Array.from({ length: 65 }, (_, i) => sin((PI * i) / 64) ** 2)
+  // Deterministic pitch and pan scatter; resetting Home replays the same dust.
+  function random(k) {
+    let n = Math.imul(k + 43287, 0x45d9f3b)
+    n = Math.imul(n ^ (n >>> 16), 0x45d9f3b)
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967296
+  }
+
+  class Instrument {
+    constructor(ctx, bus, s, m) {
+      this.ctx = ctx
+      this.start = ctx.currentTime
+      this.levels = []
+      this.positions = []
+      this.room = s.room
+      this.reset = s.journey.reset
+      this.tones = new Map()
+      this.clips = new Set()
+      this.seen = new WeakSet()
+      this.nextGrain = null
+      this.nextEcho = null
+      this.output = ctx.createGain()
+      this.output.gain.value = 0
+      this.output.connect(bus)
+      this.output.gain.setTargetAtTime(1, ctx.currentTime, 0.008)
+      this.routes = names.map(() => {
+        const gain = ctx.createGain(),
+          stereo = ctx.createStereoPanner()
+        gain.gain.value = 0
+        gain.connect(stereo).connect(this.output)
+        return { gain, stereo }
+      })
+      this.filter = ctx.createBiquadFilter()
+      this.filter.type = 'lowpass'
+      this.filter.frequency.value = m.cutoff
+      this.filter.Q.value = -3
+      this.filter.connect(this.routes[1].gain)
+    }
+    close() {
+      const now = this.ctx.currentTime
+      this.output.gain.setTargetAtTime(0, now, 0.008)
+      for (const { osc } of this.tones.values()) osc.stop(now + 0.09)
+      for (const source of this.clips) source.stop(now + 0.09)
+      // No self-sustaining feedback loops. All sources have finite lifetimes.
+      const sink = this.output
+      setTimeout(() => sink.disconnect(), 160)
+    }
+    // Sustained portions share anti-click envelopes. A singer gets two
+    // slots so its previous vowel releases while the next note begins.
+    tone(id, target, hz, amp, position, attack = 0.035, glide = 0.027) {
+      const ctx = this.ctx,
+        now = ctx.currentTime
+      let v = this.tones.get(id)
+      if (!v) {
+        const osc = ctx.createOscillator(),
+          env = ctx.createGain(),
+          stereo = ctx.createStereoPanner()
+        osc.frequency.value = hz
+        env.gain.value = 0
+        stereo.pan.value = pan(position)
+        osc.connect(env).connect(stereo).connect(target)
+        osc.start()
+        this.tones.set(id, (v = { osc, env, stereo }))
+      }
+      if (v.pitch !== hz) {
+        v.osc.frequency.setTargetAtTime(
+          hz,
+          now,
+          v.release != null && now - v.release > 0.1 ? 0.002 : glide,
+        )
+        v.pitch = hz
+      }
+      if (v.amp !== amp || v.release != null) {
+        v.env.gain.setTargetAtTime(amp, now, attack)
+        v.amp = amp
+      }
+      if (v.pan !== position) v.stereo.pan.setTargetAtTime(pan(position), now, 0.023)
+      v.pan = position
+      v.release = null
+      v.used = true
+    }
+    clip(target, id, when, hz, level, position, duration, offset = 0, grain = false) {
+      const c = this.ctx
+      const src = c.createBufferSource(),
+        gain = c.createGain(),
+        stereo = c.createStereoPanner()
+      src.buffer = table(c, id)
+      src.loop = true
+      src.playbackRate.value = hz * src.buffer.duration
+      stereo.pan.value = pan(position)
+      const shape = c.createGain()
+      gain.gain.value = level
+      shape.gain.value = 0
+      if (grain) shape.gain.setValueCurveAtTime(windowCurve, when, duration)
+      else {
+        shape.gain.setValueAtTime(0, when)
+        shape.gain.linearRampToValueAtTime(1, when + 0.008)
+        shape.gain.exponentialRampToValueAtTime(0.0001, when + duration)
+      }
+      src.connect(shape).connect(gain).connect(stereo).connect(target)
+      this.clips.add(src)
+      src.onended = () => {
+        this.clips.delete(src)
+        src.disconnect()
+        shape.disconnect()
+        gain.disconnect()
+        stereo.disconnect()
+      }
+      src.start(when, offset * src.buffer.duration)
+      src.stop(when + duration + 0.002)
+    }
+    echo(m, when, delay, power) {
+      // Both starts use one Web Audio timestamp. Neither the display frame
+      // rate nor a later change of cliff distance can move a scheduled return.
+      const target = this.routes[0].gain
+      m.gallery.parts.forEach(({ id, hz, gain }, i) => {
+        if (!gain) return
+        const side = i ? 0.28 : -0.28
+        this.clip(target, id, when, hz, power * gain, side, 0.185)
+        this.clip(target, id, when + delay, hz, power * gain * 0.66, -side * 2.45, 0.185)
+      })
+    }
+    grains(s, m, time) {
+      const j = s.journey,
+        amount = m.scatter
+      if (amount < 0.01) {
+        this.nextGrain = null
+        return
+      }
+      const c = this.ctx,
+        rate = 36
+      if (this.nextGrain == null || this.nextGrain < time * rate - 2)
+        this.nextGrain = Math.ceil(time * rate)
+      while (this.nextGrain < rate * (time + 0.1)) {
+        const k = this.nextGrain++
+        const onset = c.currentTime + 0.012 + max(0, k / rate - time)
+        const part = m.gallery.parts[random(7 * k) < m.blend ? 1 : 0]
+        const spread = (random(7 * k + 1) - 0.5) * 1.66
+        const pitch = random(7 * k + 2)
+        const ratio = pitch < 0.49 ? 1 : pitch < 0.68 ? 1.5 : pitch < 0.88 ? 2 : 0.5
+        const cents = amount * ((random(7 * k + 3) - 0.5) * 58 + (0.5 - j.focus.y) * 84)
+        const hz = part.hz * ratio * 2 ** (cents / 1200)
+        const duration = 0.05 + 0.062 * random(7 * k + 4)
+        const level =
+          0.16 *
+          amount *
+          (0.52 + 0.48 * random(7 * k + 5)) *
+          (ratio > 1 ? 0.54 + 0.46 * m.light : 1)
+        const position = (j.focus.x - 0.5) * 1.35 + spread * amount
+        this.clip(
+          this.routes[2].gain,
+          part.id,
+          onset,
+          hz,
+          level,
+          position,
+          duration,
+          random(7 * k + 6),
+          true,
+        )
+      }
+    }
+    choir(s, m) {
+      const j = s.journey
+      const dest = this.routes[3].gain
+      for (const [i, v] of m.singers.entries()) {
+        if (!v.level) continue
+        const key = 'choir' + i + '-' + (v.step % 2) + '-'
+        const p = i % 2 ? m.blend : 1 - m.blend
+        const color = colors[j.pair[i % 2]]
+        const intensity = (0.67 + 0.33 * v.accent) * (0.69 + 0.31 * p)
+        const env = 0.63 + 0.37 * sin(PI * (m.phase + 0.22)) ** 2
+        const amp = 0.109 * v.level * intensity * env
+        const bright = (0.21 + 0.79 * m.light) * (0.45 + 0.55 * (1 - v.height))
+        this.tone(key + 'vowel', dest, v.hz, amp, v.pan, 0.023)
+        this.tone(
+          key + 'formant',
+          dest,
+          v.hz * 2,
+          amp * bright * (0.19 + (color[1] || 0)),
+          v.pan,
+          0.047,
+        )
+        this.tone(
+          key + 'air',
+          dest,
+          v.hz * 3,
+          amp * bright * (0.13 + 0.17 * j.merge + (color[2] || 0)),
+          v.pan,
+          0.034,
+        )
+      }
+    }
+    portraits(m, index, playGallery) {
+      const fly = index === 4
+      const { x, y, ratio } = m.fly
+      const crossing = pan(x * 0.96)
+      const distance = Math.hypot(x, y)
+      const presence = fly ? 0.55 + 0.62 / (1 + distance * distance * 4) : 1
+      const route = this.routes[index].gain
+      const first = fly ? route : this.filter
+      if (!fly && this.lastCutoff !== m.cutoff) {
+        this.filter.frequency.setTargetAtTime(m.cutoff, this.ctx.currentTime, 0.019)
+        this.lastCutoff = m.cutoff
+      }
+      // Use the actual Observatory portraits. In Flyby the approaching
+      // instrument moves as a unit, including each of its partials.
+      playGallery(m.song, m.portrait, (id, hz, amp, position, wet, glide, attack) => {
+        if (id.startsWith('joined-')) return
+        const moving = id.includes('-0:')
+        const out = moving ? first : route
+        if (moving && fly) {
+          position = crossing + 0.21 * (position + 0.52) * (1 - abs(crossing))
+          hz *= ratio
+          glide = 0.012
+        }
+        this.tone(index + id, out, hz, amp * (moving ? presence : 0.78), position, attack, glide)
+      })
+      // A thin bright rim on the first source makes the action of the
+      // lowpass audible even for a world whose portrait is a single sine.
+      const a = m.portrait.parts[0]
+      const envelope = (0.4 + 0.6 * m.light) * (0.7 + 0.3 * cos((m.beat * PI) / 2))
+      const hz = fly ? m.movingHz : a.hz,
+        location = fly ? crossing : a.pan
+      const lift = 0.05 * a.gain * presence * envelope
+      this.tone(index + '-rim', first, 3 * hz, lift, location, 0.026, fly ? 0.012 : 0.028)
+      this.tone(index + '-halo', first, 5 * hz, lift * 0.52, location, 0.036, fly ? 0.012 : 0.028)
+    }
+    canyon(s, m, time) {
+      const now = this.ctx.currentTime
+      const j = s.journey,
+        manual = s.room === 13
+      const target = this.routes[0].gain
+      for (const [i, a] of m.gallery.parts.entries()) {
+        // Quiet sustained glass beneath the sharply separated transients.
+        const gain = (manual ? 0.031 : 0.071) * a.gain * (0.86 + 0.14 * cos((m.beat * PI) / 4 + i))
+        this.tone('wall' + i, target, a.hz, gain, a.pan)
+        this.tone('wall-h' + i, target, a.hz * 2.002, gain * m.light * 0.44, -a.pan)
+      }
+      if (manual) {
+        for (const pulse of j.pulses)
+          if (!this.seen.has(pulse)) {
+            this.seen.add(pulse)
+            pulse.audioAt = now + 0.012
+            this.echo(m, pulse.audioAt, (2 * pulse.gap) / 343, 0.29)
+          }
+      } else {
+        // The City sounds its own call every four beats of the Home score.
+        if (this.nextEcho == null || this.nextEcho < time - 0.15)
+          this.nextEcho = Math.ceil((time - 0.1) / 2) * 2
+        if (this.nextEcho <= time + 0.11 && (!m.playing || this.nextEcho !== 4)) {
+          this.echo(m, now + 0.012 + max(0, this.nextEcho - time), m.delay, 0.24)
+          this.nextEcho += 2
+        }
+      }
+    }
+    dust(s, m, time) {
+      const { focus } = s.journey
+      for (const [i, a] of m.gallery.parts.entries()) {
+        const dest = this.routes[2].gain
+        // At the centre the stronger partner sings one clear pitch.
+        // Its companion comes into focus in the cloud as the hand moves.
+        const lead = i === (m.blend > 0.5 ? 1 : 0)
+        const strength = mix(lead ? 1 : 0, a.gain, ease(0, 0.38, m.scatter))
+        const level = 0.212 * strength * (1 - m.scatter)
+        const location = 1.48 * (focus.x - 0.5) + 0.28 * a.pan * m.scatter
+        this.tone('focus' + i, dest, a.hz, level, location)
+        this.tone(
+          'focus-h' + i,
+          dest,
+          a.hz * 2,
+          level * m.light * (colors[a.id][1] || 0.04),
+          location,
+        )
+      }
+      this.grains(s, m, time)
+    }
+    resolve(s, m) {
+      const charge = s.journey.home.charge
+      const age = m.age
+      const tail = m.playing ? ease(27.65, 30.65, age) : 1
+      const glow = m.playing ? ease(25.5, 28, age) * (1 - tail) : charge
+      const base = m.homeHz
+      this.tone('home', this.output, base, 0.186 * tail, 0, 0.072)
+      if (glow > 0) {
+        const sweep = sin(PI * glow) * 0.43
+        this.tone('home-low', this.output, base / 2, 0.076 * glow, -sweep, 0.11)
+        this.tone('home-left', this.output, base * 1.5, 0.047 * glow, sweep, 0.08)
+        this.tone('home-high', this.output, base * 2, 0.033 * glow * m.light, -0.67, 0.13)
+        this.tone('home-right', this.output, base * 3.002, 0.023 * glow, 0.67, 0.09)
+      }
+    }
+    play(s, m, playGallery) {
+      const j = s.journey,
+        now = this.ctx.currentTime
+      const time = m.playing ? m.age : now - this.start
+      // Crossfade between the same four instruments that can be approached
+      // individually in the City. Only the last pass uses the saved street mix.
+      const gains = [0, 0, 0, 0, 0]
+      const pans = [0, 0, 0, 0, 0]
+      let city = 0
+      if (s.room === 20) {
+        this.resolve(s, m)
+        if (m.playing) {
+          const veil = ease(3.35, 4.65, time)
+          const fly = ease(4.65, 5.78, time)
+          const dust = ease(7.55, 8.64, time)
+          const choir = ease(11.52, 12.42, time)
+          const street = ease(23.4, 24.6, time)
+          gains[0] = 1 - veil
+          gains[1] = veil * (1 - fly)
+          gains[4] = fly * (1 - dust)
+          gains[2] = dust * (1 - choir)
+          gains[3] = choir * (1 - street)
+          city = street * (1 - ease(27.62, 29.75, time))
+        }
+      } else if (s.room === 19) city = 1
+      else gains[[0, 1, 4, 2, 3, 3][s.room - 13]] = 1
+      if (city > 0) {
+        const layers = j.city.layers
+        const total = layers.reduce((sum, a) => sum + a.gain, 0)
+        const weight = city / max(0.88, total * 0.84)
+        layers.forEach(({ gain, pan }, i) => {
+          gains[i] += gain * weight
+          pans[i] = pan * city
+        })
+      }
+      this.routes.forEach(({ gain, stereo }, i) => {
+        if (this.levels[i] !== gains[i])
+          gain.gain.setTargetAtTime(gains[i], now, this.levels[i] == null ? 0.004 : 0.035)
+        if (this.positions[i] !== pans[i]) stereo.pan.setTargetAtTime(pan(pans[i]), now, 0.036)
+      })
+      this.levels = gains
+      this.positions = pans
+      if (gains[0] > 0) this.canyon(s, m, time)
+      else this.nextEcho = null
+      if (gains[1] > 0) this.portraits(m, 1, playGallery)
+      if (gains[4] > 0) this.portraits(m, 4, playGallery)
+      if (gains[2] > 0) this.dust(s, m, time)
+      else this.nextGrain = null
+      if (gains[3] > 0) this.choir(s, m)
+      for (const [key, v] of this.tones) {
+        if (v.used) v.used = false
+        else if (v.release == null) {
+          v.env.gain.setTargetAtTime(0, now, 0.027)
+          v.release = now
+        } else if (now - v.release > 0.93) {
+          v.osc.stop()
+          v.osc.disconnect()
+          v.env.disconnect()
+          v.stereo.disconnect()
+          this.tones.delete(key)
+        }
+      }
+    }
+  }
+  let active
+  function leave() {
+    if (active) active.close()
+    active = null
+  }
+  function perform(s, m, ctx, bus, playGallery) {
+    if (
+      !active ||
+      active.ctx !== ctx ||
+      active.reset !== s.journey.reset ||
+      active.room !== s.room
+    ) {
+      leave()
+      active = new Instrument(ctx, bus, s, m)
+    }
+    active.play(s, m, playGallery)
+  }
+  window.JourneyScore = { describe, perform, leave }
+})()
+
+;
+// Four encounters with a sound in motion. The journey owns the clock and
+// all controls. These renderers derive each frame directly from that state.
+const Phenomena = (() => {
+  const { min, max, floor, PI } = Math
+  const gold = '255,174,77',
+    rose = '255,78,129',
+    sky = '58,197,255',
+    ice = '110,247,255',
+    mint = '59,255,189',
+    blue = '68,100,255',
+    purple = '166,87,255',
+    white = '255,246,215'
+  const ink = (rgb, a) => 'rgba(' + rgb + ',' + a + ')'
+  function trace(c, col, a, width = 1) {
+    c.strokeStyle = ink(col, a)
+    c.lineWidth = width
+    c.stroke()
+  }
+  function ring(c, x, y, rx, ry, a, col, alpha, width = 1) {
+    c.beginPath()
+    c.ellipse(x, y, rx, ry, a, 0, TAU)
+    trace(c, col, alpha, width)
+  }
+  function flare(c, x, y, r, col, power = 1) {
+    glow(c, x, y, r * 6, r * 6, col, 0.42 * power)
+    glow(c, x, y, r * 11, r * 0.37, col, 0.79 * power)
+    glow(c, x, y, r * 2, r * 2, col, 0.95 * power)
+    disc(c, x, y, r * 0.59, ink(white, 0.96 * power))
+  }
+  function tile(w, h) {
+    const el = document.createElement('canvas')
+    el.width = Math.ceil(w)
+    el.height = Math.ceil(h)
+    return el.getContext('2d')
+  }
+  function shape(c, pts, paint) {
+    c.beginPath()
+    for (const [x, y] of pts) c.lineTo(x, y)
+    c.closePath()
+    c.fillStyle = paint
+    c.fill()
+  }
+
+  // Echo Canyon. Keep the far peaks fixed while glacial pillars in the
+  // foreground slide apart. Fine rock strata are drawn just once.
+  let valley
+  function landscape(w, h) {
+    const W = min(1880, Math.ceil(w * 1.22)),
+      H = min(1270, Math.ceil(h * 1.22))
+    const skybox = tile(W, H),
+      rand = randomSeed(713)
+    skybox.scale(W / w, H / h)
+    const b = skybox,
+      horizon = 0.649 * h
+    b.fillStyle = gradient(b, 0, 0.18 * h, 0, horizon, [
+      '#34237500',
+      '#5329883d',
+      '#ba578b85',
+      '#fa896ce8',
+      '#ffdb90',
+    ])
+    b.fillRect(0, 0.18 * h, w, horizon - 0.18 * h)
+    b.globalCompositeOperation = 'lighter'
+    glow(b, w * 0.5, h * 0.555, w * 0.42, h * 0.155, '255,107,46', 0.42)
+    glow(b, w * 0.5, h * 0.456, w * 0.2, h * 0.287, '255,113,32', 0.23)
+    // Distant haze over fractured ridge lines.
+    for (let i = 0; i < 260; i++) {
+      const x = w * rand(),
+        y = h * (0.31 + rand() * 0.28)
+      glow(
+        b,
+        x,
+        y,
+        w * (0.011 + rand() * 0.09),
+        h * (0.0007 + 0.007 * rand()),
+        i % 3 ? rose : gold,
+        rand() * 0.15,
+      )
+    }
+    b.globalCompositeOperation = 'source-over'
+    for (let k = 0; k < 5; k++) {
+      const pts = [[0, horizon]]
+      const N = 512,
+        ys = [rand(), rand()]
+      for (let l = 2; l <= N; l *= 2) {
+        for (let i = l - 1; i > 0; i -= 2)
+          ys.splice(
+            (i + 1) / 2,
+            0,
+            (ys[(i - 1) / 2] + ys[(i + 1) / 2]) * 0.5 + ((rand() - 0.5) * 1.36) / l ** 0.67,
+          )
+      }
+      for (let i = 0; i <= N; i++) {
+        const u = i / N
+        const py = h * (0.568 + k * 0.018 - (ys[i] - 0.4) * 0.123 - abs(u - 0.5) * 0.35)
+        pts.push([u * w, min(horizon, py)])
+      }
+      pts.push([w, horizon])
+      shape(
+        b,
+        pts,
+        gradient(b, 0, 0.42 * h, 0, horizon, [
+          ['#934478', '#773374', '#532762', '#38224e', '#121435'][k],
+          ['#ffac7f', '#ff947e', '#ce6685', '#a44b7e', '#703670'][k],
+        ]),
+      )
+    }
+    b.fillStyle = gradient(b, 0, horizon, 0, 0.852 * h, [
+      '#ad477c',
+      '#45265d',
+      '#151435',
+      '#0b0c2000',
+    ])
+    b.fillRect(0, horizon, w, h * 0.21)
+    b.globalCompositeOperation = 'lighter'
+    glow(b, w * 0.5, horizon, w * 0.27, h * 0.086, gold, 0.55)
+    for (let i = 0; i < 1450; i++) {
+      const d = rand(),
+        x = w * (0.5 + (rand() - 0.5) * (0.085 + 0.72 * d))
+      b.fillStyle = ink(i % 3 ? gold : rose, rand() * 0.41 * (1 - d))
+      b.fillRect(x, horizon + h * 0.154 * d, rand() * (2 + w * d * 0.023), 0.34 + rand() * 0.84)
+    }
+    const sides = [-1, 1].map((sign) => {
+      const g = tile(W * 0.46, H)
+      g.scale(W / w, H / h)
+      g.translate(w * 0.42, 0)
+      // Splintered columns of amethyst form the two opposing walls.
+      for (let row = 0; row < 4; row++) {
+        let x = w * (0.009 - 0.032 * row)
+        for (let i = 0; x > -0.46 * w; i++) {
+          const thick = w * (0.009 + rand() * 0.032) * (1 + row * 0.13)
+          const peak =
+            h *
+            (0.346 +
+              0.064 * row +
+              rand() * 0.114 -
+              0.38 * abs(x / w) +
+              0.029 * cos((x / w) * 48 + sign))
+          const base = h * (0.697 + 0.026 * row + rand() * 0.037)
+          const width = thick * (1.13 + rand() * 0.54)
+          const lift = h * rand() * 0.044
+          const a = x - width * 0.59,
+            end = x - w * (0.01 + 0.03 * rand())
+          const corners = [
+            [x - width, peak + lift],
+            [a, peak],
+            [x, peak + lift * 0.38],
+            [end, base],
+            [end - width * 1.48, base + h * 0.022],
+          ]
+          const stratum =
+            row === 0 ? '#532955' : row === 1 ? '#261d43' : row === 2 ? '#191633' : '#0b1027'
+          shape(g, corners, gradient(g, x, peak, x, base, [stratum, '#120f29', '#080c1d']))
+          const lit = row === 0 ? gold : row === 1 ? rose : purple
+          const intensity = (0.28 + 0.48 * rand()) * (1 - row * 0.17)
+          shape(
+            g,
+            [corners[1], corners[2], corners[3], [end - width * 0.75, base]],
+            gradient(g, x, peak, x, base, [ink(lit, intensity), ink(lit, 0.085), '#100e2300']),
+          )
+          shape(
+            g,
+            [corners[0], corners[1], corners[2], [a, peak + lift * 1.94]],
+            ink(lit, intensity * 0.76),
+          )
+          shape(
+            g,
+            [
+              [a, peak + lift],
+              [end - width * 0.23, base],
+              [end - width, base],
+            ],
+            '#07091a69',
+          )
+          stroke(g, x, peak + lift * 0.38, end, base, ink(lit, intensity), 0.86)
+          stroke(g, a, peak, x, peak + lift * 0.38, ink(white, intensity), 0.94)
+          for (let n = 0; n < 8; n++) {
+            const u = rand() * 0.8,
+              v = rand() * 0.75
+            const X = x + (end - x) * u - width * v,
+              Y = peak + (base - peak) * u
+            stroke(
+              g,
+              X,
+              Y,
+              X + (end - x) * 0.18,
+              Y + (base - peak) * 0.18,
+              ink(lit, rand() * 0.25),
+              0.67,
+            )
+          }
+          x -= thick
+        }
+      }
+      g.globalCompositeOperation = 'destination-in'
+      g.fillStyle = gradient(g, 0, h * 0.19, 0, h * 0.846, [
+        '#0000',
+        '#000',
+        '#000',
+        '#000',
+        '#000',
+        '#0000',
+      ])
+      g.fillRect(-w * 0.42, 0, w * 0.46, h)
+      return g.canvas
+    })
+    return { skybox: skybox.canvas, sides, w, h }
+  }
+
+  function canyon(c, w, h, j, t, eco) {
+    if (!valley || valley.w !== w || valley.h !== h) valley = landscape(w, h)
+    const f = min(w, h),
+      cx = w * 0.5,
+      cy = h * 0.519
+    const d = w * (0.13 + (0.28 * (j.gap - 40)) / 200),
+      r = min(f * 0.075, d * 0.34)
+    const moon = f * 0.042,
+      my = h * 0.367
+    c.drawImage(valley.skybox, 0, 0, w, h)
+    c.globalCompositeOperation = 'lighter'
+    glow(c, cx, my, moon * 4, moon * 4, gold, 0.43)
+    glow(c, cx, my, moon * 1.8, moon * 1.8, rose, 0.67)
+    c.globalCompositeOperation = 'source-over'
+    disc(c, cx, my, moon, gradient(c, 0, my - moon, 0, my + moon, ['#391750', '#c05262']))
+    c.globalCompositeOperation = 'lighter'
+    disc(c, cx, my, moon, ink(gold, 0.97), 1.6)
+    for (let k = 1; k <= 3; k++) disc(c, cx, my, moon * (1.1 + k * 0.26), ink(gold, 0.26 / k), 0.82)
+    flare(c, cx + moon * cos(0.37 * t), my + moon * sin(0.37 * t), moon * 0.113, white)
+    // A glint on the water travels beneath the pulse.
+    for (let i = 0; i < (eco ? 82 : 205); i++) {
+      const [u, v, a, b] = dust[1600 + i],
+        y = h * (0.651 + 0.132 * u)
+      const x = cx + (v - 0.5) * (0.39 * u + 0.04) * w + sin(t * 2 + u * 47) * 4
+      c.fillStyle = ink(white, (0.34 + 0.31 * sin(t * 1.9 + i)) * (1 - u) * a)
+      c.fillRect(x, y, 2 + b * w * 0.009, 0.74 + a)
+    }
+    c.globalCompositeOperation = 'source-over'
+    for (const side of [-1, 1]) {
+      c.save()
+      c.translate(cx + side * d, 0)
+      c.scale(-side, 1)
+      c.drawImage(valley.sides[side < 0 ? 0 : 1], -0.42 * w, 0, 0.46 * w, h)
+      c.restore()
+    }
+    c.globalCompositeOperation = 'lighter'
+    const ends = [cx - d, cx + d],
+      colors = [ice, gold]
+    const sparks = [0, 0]
+    const wave = gradient(c, cx - d, 0, cx + d, 0, [
+      ink(ice, 0.97),
+      ink(white, 0.73),
+      ink(gold, 0.96),
+    ])
+    for (let k = 0; k < 12; k++) {
+      c.beginPath()
+      for (let i = 0; i <= 72; i++) {
+        const a = i / 72
+        const amp = sin(a * PI) * r * (0.065 + 0.086 * sin(11 * a + k * 0.22 + t))
+        c.lineTo(cx - d + d * 2 * a, cy + amp * sin(21 * a + k * 0.54 - t * 2.1))
+      }
+      c.strokeStyle = wave
+      c.globalAlpha = 0.14
+      c.lineWidth = 0.78
+      c.stroke()
+    }
+    c.globalAlpha = 1
+    for (const p of j.pulses) {
+      const leg = p.gap / 343,
+        travel = p.age / leg
+      sparks[0] = max(sparks[0], exp(-p.age * 9), travel >= 2 ? exp(-(p.age - 2 * leg) * 6) : 0)
+      if (travel >= 1) sparks[1] = max(sparks[1], exp(-(p.age - leg) * 7))
+      for (let k = 0; k < 2; k++) {
+        const phase = travel - k
+        if (phase < 0 || phase > 1.38) continue
+        const dir = k === 0 ? 1 : -1
+        for (let n = 0; n < 10; n++) {
+          const q = phase - n * 0.034
+          if (q <= 0 || q > 1) continue
+          const x = ends[k] + dir * 2 * d * q
+          const a = (1 - n * 0.095) * min(1, q * 14, (1 - q) * 14)
+          const height = (0.39 + 1.64 * sin(PI * q) ** 0.64) * r * (1 - n * 0.042)
+          ring(c, x, cy, height * 0.22, height, 0, colors[k], a * 0.88, 1.4)
+          if (n < 4) glow(c, x, cy, height * 0.36, height * 1.4, colors[k], a * 0.46)
+          if (!n) flare(c, x, cy, r * 0.14, colors[k])
+        }
+      }
+    }
+    for (let i = 0; i < 2; i++) {
+      const col = colors[i],
+        x = ends[i],
+        bright = sparks[i]
+      glow(c, x, cy, r * 1.52, r * 3.75, col, 0.42 + bright * 0.37)
+      for (let n = 0; n < (eco ? 90 : 235); n++) {
+        const [a, b, e, l] = dust[729 + n + 240 * i]
+        const u = (a + t * (0.085 + 0.074 * l)) % 1,
+          y = cy + r * (2 - 4 * u)
+        const X = x + r * (b - 0.45) * 2.2 + sin(t + e * 43) * r * 0.11
+        c.fillStyle = ink(col, sin(PI * u) * (0.18 + 0.72 * e))
+        c.fillRect(X, y, 0.73 + l, 1 + e * 2)
+      }
+      if (bright > 0.018) {
+        for (let k = 0; k < 3; k++) {
+          const rr = r * (1 + (1 - bright) * (k * 0.57 + 1.88))
+          disc(c, x, cy, rr, ink(col, bright * 0.94), 1.4)
+        }
+      }
+      c.globalCompositeOperation = 'source-over'
+      disc(c, x, cy, r * 1.025, '#060a20d1')
+      WorldArt.draw(c, j.pair[i], x, cy, r * 0.88, t, eco, 0.62 + 0.38 * bright)
+      c.globalCompositeOperation = 'lighter'
+      disc(c, x, cy, r * 1.025, ink(col, 0.76), 1.25)
+      disc(c, x, cy, r * 1.118, ink(col, 0.46), 0.72)
+      flare(c, x + (i ? -1 : 1) * r * 1.025, cy, max(2.8, r * 0.077), col)
+    }
+  }
+
+  // The Veil. A row of pleated silk filaments hangs from above. The tips
+  // follow the control directly while the taller folds drift independently.
+  const silk = new Map()
+  function strand(col) {
+    if (!silk.has(col)) {
+      const g = tile(8, 256)
+      g.fillStyle = gradient(g, 0, 0, 0, 256, [
+        ink(col, 0),
+        ink(col, 0.05),
+        ink(col, 0.11),
+        ink(col, 0.21),
+        ink(col, 0.39),
+        ink(ice, 0.68),
+      ])
+      g.fillRect(0, 0, 8, 256)
+      g.fillStyle = gradient(g, 0, 0, 0, 256, [
+        ink(col, 0),
+        ink(col, 0.11),
+        ink(col, 0.35),
+        ink(col, 0.8),
+        ink(ice, 0.94),
+      ])
+      g.fillRect(2, 0, 2, 256)
+      silk.set(col, g.canvas)
+    }
+    return silk.get(col)
+  }
+  function veil(c, w, h, j, t, eco) {
+    const f = min(w, h),
+      cy = 0.52 * h,
+      r = min(w * 0.158, h * 0.153)
+    // Match Journey.pointer. Leave the heading legible with the veil up.
+    const hem = h * (0.35 + 0.36 * j.veil),
+      cx = w * 0.258,
+      beat = exp(-3 * (j.beat % 1))
+    const left = WorldArt.hues[j.pair[0]],
+      right = WorldArt.hues[j.pair[1]]
+    c.globalCompositeOperation = 'lighter'
+    const pairs = [cx, w - cx]
+    const q = clamp((hem - cy + r) / (2 * r))
+    for (let i = 0; i < 2; i++) {
+      const x = pairs[i],
+        col = i ? right : left
+      glow(c, x, cy, 2.4 * r, 2 * r, i ? rose : sky, 0.2)
+      glow(c, x, cy, 1.65 * r, 1.75 * r, col, 0.21)
+      const gain = 0.44 + 0.56 * (i ? j.blend : 1 - j.blend)
+      const opacity = i ? 1 : 1 - 0.76 * q
+      for (let n = 0; n < 5; n++) {
+        const a = ((n + t * 0.75) / 5) % 1
+        const radius = r * (1.04 + a * 0.71)
+        ring(c, x, cy, radius, radius, 0, col, 0.23 * (1 - a) * opacity, 1.25)
+      }
+      for (let k = 0; k < 4; k++) {
+        const angle = t * 0.14 + k * 1.571
+        c.beginPath()
+        c.arc(x, cy, r * 1.154, angle, angle + 1.34)
+        trace(c, col, opacity * 0.62, 1.38)
+        flare(c, x + 1.154 * r * cos(angle), cy + 1.154 * r * sin(angle), r * 0.026, col, opacity)
+      }
+      for (let k = 0; k < 240; k++) {
+        const [a, b, d, e] = dust[3 + k]
+        const phi = a * TAU + t * 0.16,
+          R = r * (1.08 + 0.14 * b + 0.31 * d ** 5)
+        const x1 = x + R * cos(phi),
+          y1 = cy + R * sin(phi)
+        c.fillStyle = ink(k % 3 ? col : white, (0.46 + 0.41 * sin(t * 1.7 + k)) * opacity)
+        c.fillRect(x1, y1, 0.48 + e * 1.23, 0.48 + e * 1.23)
+      }
+      WorldArt.draw(c, j.pair[i], x, cy, r * (0.96 + 0.035 * beat), t, eco, gain)
+      disc(c, x, cy, r * 1.04, ink(col, 0.75), 1.03)
+      // Suspended above a polarized reflection.
+      for (let n = 0; n < 14; n++) {
+        const a = n / 13
+        ring(
+          c,
+          x,
+          cy + r * 1.34,
+          r * (0.21 + 1.17 * a),
+          r * a * 0.18,
+          0,
+          col,
+          opacity * 0.31 * (1 - a),
+          0.89,
+        )
+      }
+      glow(c, x, cy + 1.34 * r, r * 1.16, r * 0.081, col, 0.38 * opacity)
+    }
+    // Two halves of the bridge reveal the changing harmonic content.
+    for (let i = 0; i < 2; i++) {
+      const sign = i ? 1 : -1,
+        gain = i ? 1 : 1 - 0.86 * j.veil
+      const col = i ? right : left
+      for (let n = 0; n < 17; n++) {
+        c.beginPath()
+        for (let k = 0; k <= 80; k++) {
+          const a = k / 80
+          const y =
+            r *
+            (0.13 + 0.04 * beat) *
+            sin(a * PI) *
+            gain *
+            (sin(18 * a - t * 4 + n * 0.12) + 0.59 * gain * sin(41 * a + n * 0.55 + t * 2))
+          c.lineTo(w * 0.5 + sign * a * (w * 0.5 - cx - r * 1.04), cy + y)
+        }
+        trace(c, col, 0.23, 0.83)
+      }
+    }
+    flare(c, w * 0.5, cy, f * 0.006, white)
+
+    const thread = (a) =>
+      hem +
+      (1 - exp(-360 * (a - 0.5) ** 2)) *
+        r *
+        (0.045 * sin(15 * a + t * 1.1) +
+          0.085 * cos(7 * a - t * 0.68) +
+          0.014 * cos(43 * a + t * 1.6))
+    const x0 = 0.023 * w,
+      x1 = 0.488 * w,
+      span = x1 - x0
+    c.globalCompositeOperation = 'source-over'
+    c.beginPath()
+    c.moveTo(x0, 0)
+    for (let i = 0; i <= 120; i++) c.lineTo(x0 + (span * i) / 120, thread(i / 120))
+    c.lineTo(x1, 0)
+    c.fillStyle = gradient(c, 0, h * 0.146, 0, hem, [
+      '#06091c00',
+      '#0c132994',
+      '#0c172ec2',
+      '#075057db',
+    ])
+    c.fill()
+    c.globalCompositeOperation = 'lighter'
+    const N = eco ? 105 : 205
+    for (let i = 0; i <= N; i++) {
+      const a = i / N,
+        drift =
+          sin(14 * a - t * 0.91) + 0.67 * sin(31 * a + t * 0.82) + 0.41 * cos(61 * a - t * 0.55)
+      const x = x0 + span * a,
+        y = thread(a)
+      const edge = sin(PI * a) ** 0.48
+      const strength = (0.32 + 0.68 * (0.5 + 0.5 * sin(a * 42 + 2.7 * drift + t)) ** 2) * edge
+      const col = drift < -0.19 ? purple : drift > 0.49 ? mint : sky
+      const X = x + r * 0.097 * drift
+      const y0 = max(0.271 * h, y - (0.17 + 0.21 * dust[i][0] + 0.2 * edge) * h)
+      const length = max(1, y - y0)
+      const width = (span / N) * 1.72
+      c.globalAlpha = strength * 0.83
+      c.drawImage(strand(col), x - width * 0.5, y0, width, length)
+      c.globalAlpha = strength
+      if (i % 3 === 0) {
+        const v = (dust[i][2] + t * 0.13) % 1
+        c.fillStyle = ink(white, 0.88)
+        c.fillRect(x + (X - x) * v, y - v * (y - y0) * 0.84, 1.16, 1.16 + v * 4)
+      }
+      if (i % 5 === 0) {
+        glow(c, x, y, r * 0.25, r * 0.31, col, 0.41 * strength)
+        disc(c, x, y, 1 + dust[i][1], ink(white, 0.86))
+      }
+      if (i % 11 === 0) {
+        const length = r * (0.039 + 0.093 * dust[i][3])
+        stroke(c, x, y, x, y + length, ink(gold, 0.8), 1)
+        flare(c, x, y + length, 1.9, gold)
+      }
+    }
+    c.globalAlpha = 1
+    for (let n = 0; n < 5; n++) {
+      c.beginPath()
+      for (let k = 0; k <= 168; k++) {
+        const a = k / 168
+        c.lineTo(x0 + span * a, thread(a) - n * 1.83)
+      }
+      trace(c, n === 0 ? white : mint, 0.96 - n * 0.18, n === 0 ? 1.45 : 0.68)
+    }
+    const Y = thread(0.5),
+      X = x0 + 0.5 * span
+    glow(c, X, Y, r * 0.83, r * 0.165, gold, 0.73)
+    c.globalCompositeOperation = 'source-over'
+    disc(c, X, Y, 13, '#061729ee')
+    disc(c, X, Y, 13, ink(white, 0.88), 1.25)
+    for (const d of [-1, 1]) {
+      c.beginPath()
+      c.moveTo(X - 4, Y + 3 * d)
+      c.lineTo(X, Y + 7 * d)
+      c.lineTo(X + 4, Y + 3 * d)
+      trace(c, white, 0.99, 1.5)
+    }
+  }
+
+  // Flyby. The crest of an emitted wave moves independently of the source.
+  // At velocity v a front of radius R originated v/343 * R behind the comet.
+  function flyby(c, w, h, j, t, eco, m) {
+    const f = min(w, h),
+      cx = 0.5 * w,
+      cy = 0.5 * h
+    const a = j.fly,
+      dx = a.dir,
+      x = w * (0.5 + 0.4 * a.x),
+      y = h * (0.5 - 0.4 * a.y)
+    const r = f * (0.069 + 0.016 * (1 - min(1, abs(a.x))))
+    const front = dx > 0 ? ice : rose,
+      back = dx > 0 ? rose : ice
+    const mach = j.speed / 343,
+      beat = exp(-(j.beat % 1) * 4)
+    const active = a.moving || a.dragging
+    const field = gradient(c, x - dx * w * 0.18, 0, x + dx * w * 0.18, 0, [
+      ink(rose, 0.86),
+      ink(gold, 0.73),
+      ink(ice, 0.91),
+    ])
+    const hue = a.ratio > 1.004 ? sky : a.ratio < 0.996 ? rose : gold
+    c.globalCompositeOperation = 'lighter'
+    glow(c, cx, cy, w * 0.74, h * 0.35, blue, 0.23)
+    glow(c, x, y, f * 0.56, f * 0.26, hue, 0.26)
+    // A parabolic floor bends up around the listening point.
+    const horizon = cy + f * 0.067
+    const count = eco ? 27 : 47
+    for (let n = 0; n < count; n++) {
+      const d = n / count,
+        v = horizon + f * d ** 2 * 0.36
+      const amplitude = f * (0.058 + 0.015 * beat) * exp(-d * 4)
+      c.beginPath()
+      for (let i = 0; i <= 115; i++) {
+        const p = (w * i) / 115
+        const b = (p - x) / f,
+          u = (p - cx) / f
+        const source = sin(28 * b - 5 * t * dx + 13 * d) / (1 + b * b * 36)
+        const resonance = cos(27 * sqrt(u * u + d * d * 0.5) - 4 * t) / (1 + u * u * 16)
+        c.lineTo(
+          p,
+          v + amplitude * (source * 0.74 + resonance * 0.66) - f * u * u * (0.076 + d * 0.06),
+        )
+      }
+      c.strokeStyle = field
+      c.globalAlpha = (1 - d) ** 2 * (eco ? 0.41 : 0.28)
+      c.lineWidth = 0.9
+      c.stroke()
+    }
+    c.globalAlpha = 1
+    // Highlight the path through the detector without moving its position.
+    stroke(c, 0, y, w, y, gradient(c, 0, 0, w, 0, ['#ff8f9550', '#fffcbeaa', '#80edff60']), 0.84)
+    for (let k = 0; k < 51; k++) {
+      const u = k / 50
+      const len = k % 5 === 0 ? 4.6 : 1.52
+      stroke(c, w * u, y - len, w * u, y + len, ink(white, k % 5 ? 0.29 : 0.57), 0.9)
+    }
+    const period = f * (0.055 + 0.019 * clamp(330 / (m.baseHz || m.hz / a.ratio || 330), 0, 2))
+    const velocity = a.moving ? mach : 0
+    const delay = (t * (active ? 2.46 : 1.19)) % 1
+    for (let k = 0; k < 23; k++) {
+      const radius = period * (k + delay)
+      const X = x - dx * radius * velocity
+      const q = (k + delay) / 23
+      const opacity = (0.24 + 0.57 * exp(-q * 3)) * (1 - q) ** 2 * clamp(q * 27)
+      if (!opacity) continue
+      c.beginPath()
+      c.arc(X, y, radius, 0, TAU)
+      c.strokeStyle = field
+      c.globalAlpha = opacity
+      c.lineWidth = k % 4 === 0 ? 1.34 : 0.83
+      c.stroke()
+      if (!eco) {
+        c.globalAlpha = opacity * 0.109
+        c.lineWidth = 7.5
+        c.stroke()
+      }
+      c.globalAlpha = 1
+      const head = X + radius * dx
+      if (head > 0 && head < w) glow(c, head, y, 3, 6, ice, opacity)
+    }
+    if (a.dragging) {
+      const end = a.aim * w
+      const tether = gradient(c, x, y, end, y, [ink(ice, 0.25), ink(ice, 0.75), ink(gold, 1)])
+      stroke(c, x, y, end, y, tether, 1.3)
+      for (let i = 0; i < 18; i++) {
+        const u = (i / 18 + t * 0.74) % 1
+        disc(c, x + (end - x) * u, y, 1.65, ink(white, sin(u * PI) * 0.85))
+      }
+      glow(c, end, y, 22, 22, gold, 0.7)
+      disc(c, end, y, 5, '#fff2dd', 1.35)
+    }
+    // Flight path chevrons remain on screen when the world is drawn back.
+    if (!a.moving) {
+      for (let k = 0; k < 4; k++) {
+        const u = x + dx * (r * 1.61 + k * 13 + 4 * sin(t * 2))
+        c.beginPath()
+        c.moveTo(u - dx * 6, y - 7)
+        c.lineTo(u, y)
+        c.lineTo(u - dx * 6, y + 7)
+        trace(c, ice, 0.94 - 0.19 * k, 1.68)
+      }
+    }
+    // Amber wakes split into filaments, blue when moving toward the ear.
+    const tail = active ? min(w * 0.6, f * 0.99) : r * 3.8
+    const plume = gradient(c, x, 0, x - dx * tail, 0, [
+      ink(white, 0.77),
+      ink(gold, 0.82),
+      ink(rose, 0.52),
+      ink(purple, 0.29),
+      ink(blue, 0),
+    ])
+    const filaments = eco ? 23 : 45
+    for (let n = 0; n < filaments; n++) {
+      const [a0, b, d, e] = dust[n + 340]
+      c.beginPath()
+      for (let k = 0; k <= 46; k++) {
+        const u = k / 46
+        const bend = r * u * (sin(u * 9 + t * 1.73 + d * 1.94) + 0.7 * sin(u * 12 - t + e * 2.1))
+        const v = (b - 0.5) * r * (0.58 + u * 3.86) + bend
+        c.lineTo(x - dx * u * tail, y + v)
+      }
+      c.strokeStyle = plume
+      c.globalAlpha = 0.15 + 0.24 * a0
+      c.lineWidth = 0.61 + 1.24 * e * e
+      c.stroke()
+    }
+    c.globalAlpha = 1
+    for (let k = 0; k < (eco ? 300 : 720); k++) {
+      const [u, b, d, e] = dust[1270 + k]
+      const a1 = (u + t * (0.171 + 0.17 * d)) % 1
+      const X = x - dx * tail * a1,
+        Y =
+          y + r * (b - 0.5) * (0.63 + 4.7 * a1) + r * a1 * 0.76 * cos(d * 4.3 + t * 1.87 + a1 * 11)
+      c.fillStyle = ink(k % 3 ? gold : ice, (1 - a1) * (0.28 + 0.66 * e))
+      c.fillRect(X, Y, 0.8 + d * d * 7, 1 + e)
+    }
+    glow(c, x, y, r * 2.48, r * 2.48, hue, 0.6)
+    glow(c, x, y, r * 3.7, r * 0.33, white, 0.72)
+    c.globalCompositeOperation = 'source-over'
+    disc(c, x, y, r * 1.03, '#050c2094')
+    WorldArt.draw(c, j.pair[0], x, y, r, t, eco, 0.97)
+    c.globalCompositeOperation = 'lighter'
+    disc(c, x, y, r * 1.045, ink(white, 0.92), 1.36)
+    c.beginPath()
+    c.arc(x, y, r * 1.143, dx > 0 ? -1.26 : PI - 1.26, dx > 0 ? 1.26 : PI + 1.26)
+    trace(c, ice, 0.93, 1.71)
+    flare(c, x + dx * r * 1.13, y, r * 0.097, ice)
+    // A fixed listener, with a second timbre as the reference pitch.
+    const ear = f * 0.037
+    glow(c, cx, cy, ear * 3, ear * 3, hue, 0.45)
+    glow(c, cx, cy, ear * 0.21, ear * 4, hue, 0.76)
+    c.globalCompositeOperation = 'source-over'
+    disc(c, cx, cy, ear, '#030918')
+    WorldArt.draw(c, j.pair[1], cx, cy, ear * 0.94, t, eco, 0.64)
+    c.globalCompositeOperation = 'lighter'
+    disc(c, cx, cy, ear, ink(white, 0.92), 1.39)
+    for (const side of [-1, 1]) {
+      for (let k = 0; k < 3; k++) {
+        const az = side < 0 ? PI : 0
+        c.beginPath()
+        c.arc(cx, cy, ear * (1.19 + 0.28 * k + 0.086 * beat), az - 0.68, az + 0.68)
+        trace(c, side < 0 ? back : front, 0.72 - 0.18 * k, 1.33)
+      }
+    }
+  }
+
+  // Stardust. Each grain has a stable identity. All positions are sampled
+  // from the same folded shell, so moving inward reassembles the same note.
+  function stardust(c, w, h, j, t, eco, m) {
+    const k = j.scatter,
+      f = min(w, h),
+      beat = exp(-(j.beat % 1) * 3.7)
+    const cx = 0.5 * w,
+      cy = 0.506 * h
+    const dx = (j.focus.x - 0.5) * w,
+      dy = (j.focus.y - 0.5) * h
+    const phi = Math.atan2(dy, dx)
+    const zoom = clamp(Math.log2((m.hz || 330) / 220), -1, 2)
+    const rx = f * (0.168 + beat * 0.004) + k * (w * 0.396 - f * 0.104)
+    const ry = f * (0.168 + beat * 0.004) + k * (h * 0.242 - f * 0.094)
+    const power = 0.83 + 0.17 * j.light
+    const twist = t * 0.19 + 0.83 * k + sin(phi) * k * 0.76
+    c.globalCompositeOperation = 'lighter'
+    glow(c, cx, cy, rx * 1.57, ry * 1.52, purple, 0.25)
+    glow(c, cx, cy, rx * 1.35, ry * 0.86, sky, 0.29)
+    const arms = 7
+    // Fine threads dissolve along with the note. The broad outer curls are
+    // made of points rather than an unchanging background texture.
+    const palette = [
+      ice,
+      gold,
+      mint,
+      rose,
+      WorldArt.hues[j.pair[1]],
+      WorldArt.hues[j.pair[0]],
+      purple,
+    ]
+    const grainCount = eco ? 510 : 950
+    for (let arm = 0; arm < arms; arm++) {
+      const col = palette[arm]
+      const offset = (arm * TAU) / arms,
+        theta = offset + twist
+      const isFront = arm % 3 === 0,
+        grainInk = 'rgb(' + col + ')'
+      for (let n = 0; n < (eco ? 4 : 7); n++) {
+        const fraction = n / (eco ? 4 : 7)
+        c.beginPath()
+        for (let i = 0; i <= 80; i++) {
+          const u = i / 80,
+            a = theta + u * (2.86 + zoom * 0.061) - k * u * u * 1.91
+          const d = sin(PI * u)
+          const R =
+            0.123 +
+            0.85 * d ** 0.73 * (0.91 + 0.075 * sin(6 * u + offset + t * 0.8)) +
+            0.11 * (fraction - 0.5) * sin(17 * u - t)
+          const X = cx + rx * R * cos(a) + k * u * dx * 0.23
+          const Y = cy + ry * R * sin(a) + k * u * dy * 0.23
+          c.lineTo(X, Y)
+        }
+        trace(c, col, (0.21 - 0.089 * k) * power, 0.89)
+      }
+      for (let i = 0; i < grainCount; i++) {
+        const [q, b, d, e] = dust[(i + arm * 643) % dust.length]
+        const u = (q + t * (0.024 + 0.012 * d)) % 1
+        const gate = sin(PI * u)
+        const a = theta + u * (2.86 + zoom * 0.061) - k * u * u * 1.91
+        const spiral = gate ** 0.73 * (0.91 + 0.075 * sin(6 * u + offset + t * 0.8))
+        const R = 0.123 + 0.85 * spiral + 0.11 * (b - 0.5) * sin(17 * u - t)
+        const spread = (0.022 + 0.081 * d + 0.58 * k * e ** 4) * gate
+        const flick = 17 * u + e * 12.35 + t * (0.24 + d * 0.39)
+        const X = cx + rx * (R * cos(a) + spread * cos(flick)) + k * u * dx * 0.23
+        const Y = cy + ry * (R * sin(a) + spread * sin(flick)) + k * u * dy * 0.23
+        const lum =
+          power * (0.42 + 0.24 * e + 0.32 * cos(t * 1.3 + b * 7 + d * 11)) * min(1, gate * 4)
+        const size =
+          (0.68 + 0.82 * b + 1.32 * e ** 5) *
+          (isFront ? 1.13 : 0.98) *
+          (0.95 + k * 0.43) *
+          min(1.12, 0.29 + f * 0.0011)
+        c.globalAlpha = lum * clamp(1.53 - 4.1 * abs(Y / h - 0.51), 0.14, 1)
+        c.fillStyle = i % 6 ? grainInk : '#fff7d2'
+        c.fillRect(X - size * 0.5, Y - size * 0.5, size, size)
+        if (i % 32 === 0) glow(c, X, Y, size * 5, size * 5, col, 0.67)
+        if (i % 41 === 0) glow(c, X, Y, f * 0.039, f * 0.039, col, 0.19 * k)
+        if (i % 147 === 0) flare(c, X, Y, size * 1.61, col, 0.86)
+      }
+      c.globalAlpha = 1
+    }
+    const seed = f * (0.106 - 0.071 * k + 0.005 * beat)
+    glow(c, cx, cy, seed * 3.5, seed * 3.5, gold, 0.44)
+    glow(c, cx, cy, rx * 1.34, 0.034 * f, gold, 0.39)
+    for (let n = 0; n < 14; n++) {
+      const a = (n * PI) / 14 + t * 0.32
+      ring(
+        c,
+        cx,
+        cy,
+        seed * (1.071 + 0.14 * sin(t + n)),
+        seed * 0.51,
+        a,
+        n % 2 ? gold : white,
+        0.32,
+        0.77,
+      )
+    }
+    flare(c, cx, cy, seed * 0.33, gold)
+    if (k > 0.014) {
+      const X = cx + dx,
+        Y = cy + dy
+      const gradientFill = gradient(c, cx, cy, X, Y, [
+        ink(gold, 0),
+        ink(gold, 0.3),
+        ink(white, 0.81),
+      ])
+      for (let n = 0; n < 7; n++) {
+        c.beginPath()
+        c.moveTo(cx, cy)
+        const a = 0.02 * n * sin(t * 1.6 + n * 0.41)
+        c.quadraticCurveTo(cx + 0.76 * dx + dy * a, cy + 0.76 * dy - dx * a, X, Y)
+        c.strokeStyle = gradientFill
+        c.lineWidth = 0.79
+        c.stroke()
+      }
+      flare(c, X, Y, max(4, f * 0.008), gold)
+      disc(c, X, Y, max(11, f * 0.018), ink(white, 0.84), 1)
+    }
+  }
+
+  const scenes = [canyon, veil, flyby, stardust]
+  function draw(c, w, h, s, m, t, dt, eco) {
+    c.save()
+    scenes[s.room - 13](c, w, h, s.journey, t, eco, m)
+    c.restore()
+  }
+  return { draw }
+})()
+
+;
+// The traveling score belongs to this page. A room reset only reinitializes its
+// own instrument. Transient pointer state and scheduled notes never cross doors.
+const Journey = (() => {
+  let hand = null
+  const restFlight = (dir = 1, y = 0.19) => ({
+    x: -0.91 * dir,
+    dir,
+    y,
+    ratio: 1,
+    moving: false,
+    dragging: false,
+  })
+  const emptyHome = () => ({ age: -1, holding: false, charge: 0, played: false })
+  const defaultPath = () =>
+    Array.from({ length: 129 }, (_, i) => {
+      const a = (TAU * i) / 128
+      return { x: 0.5 + 0.364 * sin(a), y: 0.547 - 0.084 * sin(a * 2) - 0.049 * cos(a) }
+    })
+  function reset(j, room) {
+    switch (room) {
+      case 13:
+        j.gap = 130
+        j.pulses = []
+        break
+      case 14:
+        j.veil = 0.29
+        break
+      case 15:
+        j.lastDirection = 1
+        j.speed = 72
+        j.fly = restFlight()
+        break
+      case 16:
+        j.scatter = 0
+        j.focus = { x: 0.5, y: 0.5 }
+        break
+      case 17:
+        j.path = defaultPath()
+        j.lag = 3
+        j.rate = 2
+        break
+      case 18:
+        j.shadow = 0.41
+        j.width = 0.146
+        break
+      case 19:
+        j.city = City.create()
+        break
+      case 20:
+        j.home = emptyHome()
+        break
+    }
+  }
+  function create() {
+    const j = {
+      pair: [2, 8],
+      merge: 0,
+      blend: 0.5,
+      light: 0.5,
+      transpose: 1,
+      beat: 0,
+      reset: 0,
+      singers: Array.from({ length: 4 }, () => ({ x: 0.5, y: 0.5, level: 1 })),
+    }
+    for (let n = 13; n <= 20; n++) reset(j, n)
+    return j
+  }
+  function capture(s) {
+    const j = s.journey
+    j.pair = s.pair.slice()
+    j.blend = s.x
+    j.transpose = 2 ** (s.x - 0.5)
+    j.light = 1 - s.y
+    j.merge = s.fusion.mix
+    j.chord = { joined: s.fusion.joined, mix: j.merge, x: s.x, y: s.y }
+  }
+  function restore(s) {
+    const a = s.journey.chord
+    if (!a) return
+    s.x = a.x
+    s.y = a.y
+    s.fusion.joined = a.joined
+    s.fusion.mix = a.mix
+    if (a.joined) for (const b of s.fusion.bodies) b.u = 0.5
+    Confluence.tick(s, 0)
+  }
+  function enter(s) {
+    const j = s.journey
+    hand = null
+    j.reset++
+    j.pulses = []
+    j.fly = restFlight(j.fly.dir, j.fly.y)
+    j.home.holding = false
+    j.home.age = -1
+    j.home.charge = 0
+    if (s.room === 19 || !j.city.layers?.length) City.tick(s, 0, 0, 0, 0)
+    place(s)
+  }
+  function pulse(j) {
+    // Each call owns its original distance, even if the cliff moves again.
+    if (j.pulses.length < 6 && !(j.pulses.at(-1)?.age < 0.14)) j.pulses.push({ age: 0, gap: j.gap })
+  }
+  function sling(j, dir) {
+    const f = j.fly
+    f.x = -dir * clamp(Math.abs(f.x), 0.83, 1.065)
+    j.lastDirection = dir
+    f.dir = dir
+    f.moving = true
+    f.dragging = false
+  }
+  function launch(j) {
+    if (j.home.age >= 0) return
+    j.home.holding = false
+    j.home.age = 0
+    j.home.charge = Math.max(0.25, j.home.charge)
+    j.home.played = true
+    j.reset++
+  }
+  function action(s) {
+    const j = s.journey
+    switch (s.room) {
+      case 13:
+        pulse(j)
+        break
+      case 14:
+        j.veil = j.veil >= 0.5 ? 0 : 1
+        break
+      case 15:
+        sling(j, j.fly.x <= 0 ? 1 : -1)
+        break
+      case 16:
+        j.scatter = j.scatter >= 0.5 ? 0 : 1
+        j.focus = { x: 0.5 + 0.33 * j.scatter, y: 0.5 }
+        break
+      case 17:
+        j.lag = (j.lag % 4) + 1
+        break
+      case 18:
+        j.shadow = j.shadow === 0 ? 0.5 : 0
+        j.width = Math.min(j.width, 0.15)
+        break
+      case 19:
+        reset(j, 19)
+        City.tick(s, 0, 0, 0, 0)
+        break
+      case 20:
+        if (j.home.age < 0) launch(j)
+        else {
+          j.home.age = -1
+          j.home.charge = 0
+          j.reset++
+        }
+        break
+    }
+  }
+
+  // Arc-length resampling keeps the singers spaced even on hurried strokes.
+  function fit(points) {
+    const a = [...points],
+      lengths = [0]
+    for (let i = 1; i < a.length; i++)
+      lengths.push(lengths.at(-1) + Math.hypot(a[i].x - a[i - 1].x, a[i].y - a[i - 1].y))
+    if (lengths.at(-1) < 0.04) return null
+    const closed = Math.hypot(a.at(-1).x - a[0].x, a.at(-1).y - a[0].y) < 0.07
+    let k = 1
+    const p = Array.from({ length: 129 }, (_, i) => {
+      const d = (lengths.at(-1) * i) / 128
+      while (k < a.length - 1 && lengths[k] < d) k++
+      const f = (d - lengths[k - 1]) / (lengths[k] - lengths[k - 1] || 1)
+      return { x: a[k - 1].x * (1 - f) + a[k].x * f, y: a[k - 1].y * (1 - f) + a[k].y * f }
+    })
+    if (closed) p[128] = { ...p[0] }
+    return closed ? p : p.concat(p.slice(0, -1).reverse())
+  }
+  function point(path, u) {
+    const k = (u - Math.floor(u)) * (path.length - 1),
+      i = Math.floor(k),
+      f = k - i
+    const a = path[i],
+      b = path[i + 1] || a
+    return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }
+  }
+  function place(s) {
+    const j = s.journey
+    for (let i = 0; i < 4; i++) {
+      const beat = s.room === 20 && j.home.age >= 0 ? j.home.age * 2 - 24 : j.beat
+      const u = (beat - i * j.lag) / 16
+      const p = point(j.path, u)
+      const x = 0.2 + i * 0.2
+      const cover = clamp((abs(j.shadow - x) - j.width + 0.035) / 0.07)
+      const singing = s.room === 17
+      j.singers[i] = {
+        x: singing ? p.x : s.room === 18 ? x : x * 0.47 + p.x * 0.53,
+        y: singing
+          ? p.y
+          : s.room === 18
+            ? 0.552 + 0.058 * sin(i * 1.64 + 1.1) + 0.18 * (p.y - 0.5)
+            : p.y,
+        level: singing ? 1 : cover,
+        u,
+      }
+    }
+  }
+  function pen(s, on) {
+    if (s.room !== 17) return
+    if (on && !hand) {
+      const { x, y } = s.journey.singers[0]
+      pointer(s, 'down', { u: x, v: y, id: -1 })
+      hand.pen = { u: x, v: y, id: -1 }
+    } else if (!on && hand?.pen) pointer(s, 'up', hand.pen)
+  }
+  function hold(s, on) {
+    const j = s.journey
+    if (s.room !== 20 || j.home.age >= 0) return
+    if (on) j.home.holding = true
+    else if (j.home.holding) launch(j)
+  }
+  function cancel(s) {
+    hand = null
+    if (s.room === 20 && s.journey.home.holding) {
+      s.journey.home.holding = false
+      s.journey.home.charge = 0
+    }
+    if (s.room === 15 && s.journey.fly.dragging)
+      s.journey.fly = restFlight(s.journey.fly.dir, s.journey.fly.y)
+  }
+  function pointer(s, type, p) {
+    const j = s.journey,
+      start = type === 'down',
+      end = type === 'up'
+    if (type === 'cancel') return cancel(s)
+    if (start)
+      hand = { ...p, gap: j.gap, path: [], walk: 0, turn: 0, last: p.u, side: p.u < 0.5 ? -1 : 1 }
+    if (!hand) return
+    const dx = p.u - hand.u,
+      dy = p.v - hand.v
+    switch (s.room) {
+      case 13: {
+        j.gap = clamp(hand.gap + (dx * hand.side * 200) / 0.28, 40, 240)
+        if (end) pulse(j)
+        break
+      }
+      case 14:
+        j.veil = clamp((p.v - 0.35) / 0.36)
+        break
+      case 15: {
+        const f = j.fly
+        f.dragging = true
+        f.moving = false
+        f.ratio = 1
+        const dir = abs(dx) > 0.04 ? Math.sign(dx) : -hand.side
+        f.dir = dir
+        // The gesture aims the trail. The comet pulls back on its launcher
+        // instead of teleporting across the sky at release.
+        f.x = -dir * (0.86 + 0.185 * clamp(abs(dx) * 1.8))
+        f.aim = clamp(p.u)
+        if (Math.hypot(dx, dy) > 0.02) {
+          j.speed = 20 + 75 * clamp(abs(dx) * 1.8)
+          f.y = clamp(abs(p.v - 0.5) * 1.55, 0.1, 0.38)
+        }
+        if (end) sling(j, dir)
+        break
+      }
+      case 16: {
+        j.focus = { x: clamp(p.u), y: clamp(p.v) }
+        j.scatter = clamp(Math.hypot(p.u - 0.5, p.v - 0.5) * 3)
+        break
+      }
+      case 17: {
+        const last = hand.path.at(-1)
+        if (!last || Math.hypot(last.x - p.u, last.y - p.v) > 0.004) {
+          hand.path.push({ x: clamp(p.u, 0.045, 0.955), y: clamp(p.v, 0.32, 0.64) })
+          if (hand.path.length > 512) hand.path = hand.path.filter((_, i) => !(i % 2))
+          j.path = fit(hand.path) || j.path
+        }
+        break
+      }
+      case 18:
+        j.shadow = clamp(p.u)
+        j.width = Math.min(0.28, 0.095 + 0.19 * clamp((p.v - 0.28) / 0.44))
+        break
+      case 19:
+        hand.turn += (p.u - hand.last) * 3.95
+        hand.last = p.u
+        hand.walk = clamp(-dy / 0.19, -1, 1)
+        break
+      case 20:
+        if (start) hold(s, true)
+        if (end) hold(s, false)
+        break
+    }
+    if (end) {
+      if (s.room === 19) City.tick(s, 0, hand.turn, 0, 0)
+      hand = null
+    }
+  }
+  function tick(s, dt, dx, dy, side = 0) {
+    const j = s.journey
+    j.beat += dt * j.rate
+    switch (s.room) {
+      case 13:
+        j.gap = clamp(j.gap + (dx - dy) * dt * 105, 40, 240)
+        for (const p of j.pulses) {
+          if (p.audioAt !== undefined && Music.ctx)
+            p.age = Math.max(0, Music.ctx.currentTime - p.audioAt)
+          else if (p.started) p.age += dt
+          p.started = true
+        }
+        j.pulses = j.pulses.filter((p) => p.age < (p.gap * 2) / 343 + 0.7)
+        break
+      case 14:
+        j.veil = clamp(j.veil + (dx + dy) * dt * 0.75)
+        break
+      case 15: {
+        const f = j.fly
+        j.speed = clamp(j.speed - dy * dt * 49, 20, 95)
+        if (!f.moving && dx) sling(j, dx)
+        if (f.moving) {
+          // One horizontal unit represents 80 m. Positive radial velocity
+          // means recession from the listener, lowering the observed pitch.
+          f.x += (dt * f.dir * j.speed) / 80
+          const radial = (j.speed * f.dir * f.x) / Math.hypot(f.x, f.y)
+          f.ratio = 343 / (343 + radial)
+          if (abs(f.x) > 1.35) j.fly = restFlight(-f.dir, f.y)
+        }
+        break
+      }
+      case 16:
+        if (dx || dy) {
+          j.scatter = clamp(j.scatter + (dx - dy) * dt * 0.78)
+          j.focus = { x: 0.5 + 0.333 * j.scatter, y: 0.5 }
+        }
+        break
+      case 17:
+        if (hand?.pen) {
+          hand.pen.u = clamp(hand.pen.u + dx * dt * 0.38, 0.045, 0.955)
+          hand.pen.v = clamp(hand.pen.v + dy * dt * 0.29, 0.32, 0.64)
+          pointer(s, 'move', hand.pen)
+        } else j.rate = clamp(j.rate + (dx - dy) * dt * 1.2, 1.2, 3.5)
+        break
+      case 18:
+        j.shadow = clamp(j.shadow + dx * dt * 0.5)
+        j.width = clamp(j.width + dy * dt * 0.18, 0.095, 0.285)
+        break
+      case 19:
+        City.tick(
+          s,
+          dt,
+          dx * dt * 1.74 + (hand?.turn || 0),
+          clamp((hand?.walk || 0) - dy, -1, 1),
+          side,
+        )
+        if (hand) hand.turn = 0
+        break
+      case 20: {
+        const a = j.home
+        if (a.holding) a.charge = clamp(a.charge + dt * 0.8)
+        if (a.age >= 0) {
+          a.age += dt
+          if (a.age >= 32) {
+            a.age = -1
+            a.charge = 0
+          }
+        }
+        break
+      }
+    }
+    place(s)
+  }
+  return { create, enter, reset, capture, restore, action, hold, pen, pointer, cancel, tick, point }
+})()
+
+;
+// The procession and the eclipse. All positions are shared with the stereo
+// voices. A wake of light follows the same path at an earlier beat.
+const Chorus = (() => {
+  const { PI, min, max } = Math
+  const gold = '255,174,74',
+    frost = '87,219,255',
+    orchid = '177,113,255',
+    coral = '255,95,112'
+  const colors = [gold, frost, coral, orchid]
+  const ink = (rgb, a) => 'rgba(' + rgb + ',' + a + ')'
+  const water = document.createElement('canvas')
+  let shore
+  function terrain(c, w, h, eclipse) {
+    const skyline = 0.724 * h
+    if (!shore || shore.width !== w || shore.height !== h || shore.eclipse !== eclipse) {
+      shore = document.createElement('canvas')
+      shore.width = w
+      shore.height = h
+      shore.eclipse = eclipse
+      const b = shore.getContext('2d')
+      const r = randomSeed(4839)
+      for (let layer = 0; layer < 4; layer++) {
+        const ridge = []
+        b.fillStyle = (
+          eclipse
+            ? ['#812b52', '#49163b', '#260f2d', '#0d0a21']
+            : ['#314982', '#212e65', '#121a44', '#080d27']
+        )[layer]
+        b.beginPath()
+        for (let x = 0; x <= w + 3; x += 3) {
+          const u = x / w
+          const noise =
+            sin(u * 21 + layer * 7) * 0.28 +
+            sin(u * 65 + layer) * 0.13 +
+            cos(u * 104) * 0.05 +
+            sin(u * 184 + layer) * 0.03
+          const y =
+            skyline -
+            h *
+              (0.066 - layer * 0.018 + (0.18 - layer * 0.022) * pow(abs(u - 0.5) * 2, 3)) *
+              max(0.14, 0.88 + noise + 0.04 * r())
+          ridge.push([x, y])
+          b.lineTo(x, y)
+        }
+        b.lineTo(w, skyline + 1)
+        b.lineTo(0, skyline + 1)
+        b.fill()
+        for (const [x, y] of ridge) {
+          if (r() < 0.098) {
+            const v = y + r() * (skyline - y),
+              d = 2 + r() * 4
+            glow(b, x, v, d, d, eclipse ? coral : frost, 0.44)
+            b.fillStyle = '#ffe0b7b0'
+            b.fillRect(x, v, 1, 1)
+          }
+        }
+      }
+    }
+    c.drawImage(shore, 0, 0)
+  }
+  function lake(c, w, h, t, eco) {
+    const y = h * 0.724,
+      scale = c.getTransform().a
+    const W = Math.ceil(w * 0.72),
+      H = Math.ceil(h * 0.265)
+    if (water.width !== W || water.height !== H) {
+      water.width = W
+      water.height = H
+    }
+    const b = water.getContext('2d')
+    b.drawImage(c.canvas, 0, (y - H) * scale, w * scale, H * scale, 0, 0, W, H)
+    c.save()
+    c.fillStyle = '#03051a'
+    c.fillRect(0, y, w, h - y)
+    for (let i = 0; i < h - y; i += eco ? 3 : 2) {
+      const p = i / (h - y)
+      c.globalAlpha = 0.6 * (1 - p) ** 1.7 * (0.75 + 0.25 * sin(i * 14 + t))
+      const dx = (1.5 + 19 * p) * (sin(i * 0.67 + t * 1.3) + 0.47 * sin(i * 11.1 + t * 2.1))
+      const row = clamp(H - i * 0.805 + dx * 0.68 - 3, 0, H - 3)
+      c.drawImage(water, 0, row, W, 3, dx - 2, y + i, w + 4, eco ? 3 : 2)
+    }
+    c.restore()
+  }
+  function sky(c, w, h, j, t, eco) {
+    c.save()
+    c.globalCompositeOperation = 'lighter'
+    glow(c, w * 0.56, h * 0.625, w * 0.66, h * 0.45, '66,86,225', 0.74)
+    glow(c, w * 0.35, h * 0.57, w * 0.6, h * 0.23, '7,190,187', 0.51)
+    const strands = eco ? 56 : 109
+    for (let i = 0; i < strands; i++) {
+      const f = i / strands,
+        height = h * 0.41 * f ** 1.28
+      const color =
+        i < strands * 0.34 ? '68,247,205' : i < strands * 0.66 ? '31,161,255' : '136,73,251'
+      c.beginPath()
+      for (let k = -2; k <= 116; k++) {
+        const u = k / 110,
+          a = 8 * u + t * 0.23
+        const fold = 0.087 * sin(a) + 0.045 * sin(1.8 * a + 0.46 * t) + 0.012 * sin(a * 5.3 + f)
+        const x = w * (u + f * 0.039 * cos(a))
+        const y =
+          h * (0.443 + fold + 0.032 * sin(u * 13 - f * 5 + t * 0.43)) -
+          height * (0.58 + 0.42 * sin(6 * u - t * 0.21))
+        c.lineTo(x, y)
+      }
+      c.strokeStyle = ink(color, 0.027 + 0.045 * (1 - f))
+      c.lineWidth = 1.4 + f * 5
+      c.stroke()
+    }
+    for (let i = 0; i < 16; i++) {
+      const x = (w * (i + 0.5)) / 16,
+        a = (8 * (i + 0.5)) / 16 + t * 0.23
+      const y = h * (0.49 + 0.045 * cos(a * 2) + 0.055 * sin(a))
+      const len = (0.12 + 0.19 * j.path[(i * 7) % j.path.length].x) * h
+      glow(
+        c,
+        x,
+        y - len * 0.5,
+        w * 0.032,
+        len,
+        colors[i % 4],
+        i === Math.floor(j.beat) % 16 ? 0.19 : 0.045,
+      )
+    }
+    c.restore()
+  }
+  function eclipse(c, w, h, j, t, eco) {
+    const x = w * j.shadow,
+      y = h * 0.462,
+      r = w * j.width
+    // A broad, tilted shadow below a circular corona. The shadow's
+    // horizontal cross-section is also the choir's mute control.
+    const radius = min(r, h * 0.292)
+    const flame = 1 - 0.3 * j.width
+    c.save()
+    c.globalCompositeOperation = 'lighter'
+    glow(c, w * 0.48, h * 0.58, w * 0.91, h * 0.38, '177,39,83', 0.69)
+    glow(c, x, y, radius * 3.95, radius * 3.5, '255,54,27', 0.67)
+    glow(c, x, y, radius * 2.33, radius * 2.3, '255,110,41', 0.98)
+    glow(c, x, y, radius * 1.61, radius * 1.59, '255,210,120', 0.98)
+    glow(c, x, y, w * 1.2, h * 0.02, gold, 0.46)
+    c.translate(x, y)
+    const count = eco ? 440 : 930
+    for (let k = 0; k < count; k++) {
+      const a = (k / count) * TAU
+      const l =
+        (0.09 + 0.18 * (1 + sin(a * 9 + t * 0.44) * cos(a * 4 + t * 0.63))) *
+        (0.2 + dust[k][1] ** 3 * 2)
+      const d = a + t * 0.034
+      const z = radius * (1 + l)
+      c.beginPath()
+      c.moveTo(radius * 0.993 * cos(d), radius * 0.993 * sin(d))
+      c.quadraticCurveTo(
+        (radius + z) * 0.51 * cos(d),
+        (radius + z) * 0.51 * sin(d),
+        z * cos(d + l * 0.15),
+        z * sin(d + l * 0.15),
+      )
+      c.strokeStyle = ink(k % 5 ? gold : coral, 0.08 + 0.24 * dust[k][0])
+      c.lineWidth = dust[k][2] + 0.23
+      c.stroke()
+    }
+    for (let i = 0; i < 14; i++) {
+      c.beginPath()
+      for (let k = 0; k <= 260; k++) {
+        const a = (TAU * k) / 260
+        const v =
+          radius *
+          (1.004 +
+            i * 0.004 +
+            sin(8 * a + t + i * 0.16) * 0.024 * cos(13 * a + i * 0.47 - t * 0.72))
+        c.lineTo(v * cos(a), v * sin(a))
+      }
+      c.strokeStyle = ink(gold, 0.28)
+      c.lineWidth = 0.77
+      c.stroke()
+    }
+    c.globalCompositeOperation = 'source-over'
+    disc(c, 0, 0, radius, '#07051a')
+    glow(c, radius * 0.34, radius * 0.22, radius * 0.58, radius * 0.63, '62,17,60', 0.27)
+    disc(c, 0, 0, radius, '#fff5d5', 1.5)
+    const a = t * 0.19 - 1
+    glow(c, radius * cos(a), radius * sin(a), radius * 0.54, radius * 0.34, gold, flame)
+    glow(c, radius * cos(a), radius * sin(a), radius * 0.25, radius * 0.15, '255,249,205', 1)
+    c.restore()
+    c.fillStyle = gradient(c, x - r, 0, x + r, 0, [
+      '#03021200',
+      '#06041db9',
+      '#09051794',
+      '#06041db9',
+      '#03021200',
+    ])
+    c.fillRect(x - r, y, 2 * r, h * 0.69 - y)
+  }
+  function singer(c, x, y, size, col, level, t, accent, pitch, eco) {
+    const pulse = 0.58 + 0.32 * accent + 0.15 * sin(t * 3)
+    c.save()
+    c.translate(x, y)
+    c.scale(size, size)
+    c.lineWidth = 0.008
+    c.globalAlpha = 0.16 + 0.84 * level
+    c.globalCompositeOperation = 'lighter'
+    glow(c, 0, 0, 0.96, 1.62, col, 0.39 * pulse)
+    glow(c, 0, -0.39, 0.6, 0.73, col, 0.61 * pulse)
+    // Elliptic halos swell with the current note.
+    for (let i = 0; i < 4; i++) {
+      const phase = (i / 4 + t * 0.22) % 1
+      const r = 0.218 + phase * 0.54 * pulse
+      disc(c, 0, -0.41, r, ink(col, (1 - phase) * 0.7), 0.008)
+    }
+    const ring = 0.243 + 0.034 * pitch
+    disc(c, 0, -0.41, ring, '#ffe5caae', 0.011)
+    for (let i = 0; i < 18; i++) {
+      const a = (TAU * i) / 18 + t * 0.35
+      disc(c, ring * cos(a), -0.41 + ring * sin(a), 0.009, ink(col, 0.95))
+    }
+    // A fan of illuminated pleats tied at the neck. Wind rolls through
+    // the hem while each sung vowel lifts the shoulders.
+    const n = eco ? 29 : 49
+    for (let i = 0; i < n; i++) {
+      const q = (2 * i) / (n - 1) - 1
+      c.beginPath()
+      for (let k = 0; k <= 24; k++) {
+        const p = k / 24
+        const width = 0.045 + 0.15 * sin(PI * p ** 0.5) * exp(-p * 2.7) + 0.315 * p ** 1.5
+        const wave = 0.083 * sin(5 * p + t * 1.42 + 0.54 * q) * p
+        const z = 0.04 * sin(7 * q + t * 2 + p * 3) * p
+        c.lineTo(width * q + wave + z, -0.283 + p * (0.95 - 0.12 * abs(q) + 0.041 * sin(q * 6 + t)))
+      }
+      c.lineWidth = i % 6 ? 0.006 : 0.012
+      c.strokeStyle = ink(
+        i % 6 ? col : '255,237,210',
+        0.24 + (0.45 + 0.25 * accent) * sin(q * 7 + t) ** 2,
+      )
+      c.stroke()
+    }
+    for (const sign of [-1, 1]) {
+      for (let i = 0; i < 9; i++) {
+        const f = i / 9
+        c.beginPath()
+        c.moveTo(0.06 * sign, -0.19)
+        c.bezierCurveTo(
+          0.27 * sign,
+          -0.18,
+          0.24 * sign,
+          0.12 + f * 0.13,
+          0.44 * sign,
+          0.045 + f * 0.18 - accent * 0.17 + 0.03 * sin(t),
+        )
+        c.strokeStyle = ink(col, 0.5)
+        c.lineWidth = 0.007
+        c.stroke()
+      }
+    }
+    glow(c, 0, -0.408, 0.266, 0.277, col, 0.95)
+    disc(c, 0, -0.41, 0.092, '#fff5dc')
+    glow(c, 0, -0.41, 0.49, 0.025, col, 0.99)
+    glow(c, 0, 0.12, 0.23, 0.88, col, 0.57 * pulse)
+    glow(c, 0, 0.62, 0.5, 0.055, col, 0.76)
+    c.restore()
+  }
+  function draw(c, w, h, s, m, t, dt, eco) {
+    const j = s.journey,
+      dark = s.room === 18
+    if (dark) eclipse(c, w, h, j, t, eco)
+    else sky(c, w, h, j, t, eco)
+    terrain(c, w, h, dark)
+    c.globalCompositeOperation = 'lighter'
+    if (!dark) {
+      const path = j.path
+      c.strokeStyle = gradient(c, 0, 0, w, 0, [
+        '#7570e0',
+        '#94fcff',
+        '#ffe391',
+        '#ff6797',
+        '#c7adff',
+      ])
+      const strands = eco ? 11 : 20
+      for (let n = 0; n < strands; n++) {
+        c.beginPath()
+        for (let k = 0; k < path.length; k++) {
+          const p = path[k],
+            a = (k / path.length) * TAU
+          c.lineTo(
+            p.x * w,
+            p.y * h +
+              ((min(h, w) * 0.036 * n) / strands) * sin(4 * a + n * 0.34 + t) * cos(a * 2 - t),
+          )
+        }
+        c.lineWidth = 0.7
+        c.globalAlpha = n ? 0.18 : 0.97
+        c.stroke()
+      }
+      c.globalAlpha = 1
+      for (let i = 0; i < 16; i++) {
+        const p = Journey.point(path, i / 16),
+          r = i === m.step ? 4 : 1.7
+        glow(c, p.x * w, p.y * h, r * 6, r * 6, colors[i % 4], 0.72)
+        disc(c, p.x * w, p.y * h, r, '#fff4d3')
+      }
+    }
+    const size = min(w * 0.122, h * 0.175)
+    for (let i = 0; i < 4; i++) {
+      const a = j.singers[i],
+        v = m.singers[i],
+        col = colors[i],
+        note = s.memories[v.step]
+      const accent = exp(-m.phase * 3) * (0.9 - 0.46 * note.y)
+      const x = a.x * w,
+        y = a.y * h
+      if (!dark)
+        for (let n = 0; n < 68; n++) {
+          const p = Journey.point(j.path, a.u - n * 0.00198)
+          disc(c, p.x * w, p.y * h, 2.5 * (1 - n / 68) + 0.1, ink(col, 0.94 * (1 - n / 68)))
+        }
+      for (let k = 0; k < 24; k++) {
+        const q = dust[i * 55 + k],
+          f = (q[0] + t * 0.27) % 1
+        const xx = x + size * (q[1] - 0.5) * 1.26
+        const yy = y + size * (0.68 - f * 1.67)
+        disc(c, xx, yy, q[2] * 1.46, ink(col, sin(f * PI) * a.level))
+      }
+      singer(c, x, y, size * (0.84 + 0.24 * note.x), col, a.level, t + i, accent, note.x, eco)
+    }
+    c.globalCompositeOperation = 'source-over'
+    lake(c, w, h, t, eco)
+    c.globalCompositeOperation = 'lighter'
+    for (let i = 0; i < (eco ? 380 : 840); i++) {
+      const [u, v, f, a] = dust[i],
+        x = u * w,
+        y = h * (0.726 + 0.258 * v * v)
+      const k = (sin(t * (0.7 + f) + u * 74 + v * 94) + 1) * 0.37
+      stroke(
+        c,
+        x,
+        y,
+        x + (3 + v * 10) * f,
+        y,
+        ink(dark ? gold : colors[i % 4], k * (1 - v)),
+        0.38 + a * 0.53,
+      )
+    }
+    if (!dark && s.active) {
+      const end = Journey.point(j.path, 0.5)
+      glow(c, end.x * w, end.y * h, 16, 16, gold, 0.84)
+      disc(c, end.x * w, end.y * h, 3, '#fff9d2')
+    }
+    for (let i = 0; i < 93; i++) {
+      const [u, v, f, a] = dust[i + 35],
+        x = w * u + sin(i + t * 0.23) * 26,
+        y = h * (0.724 - ((v + t * 0.027) % 1) * 0.56)
+      const d = 0.48 + f ** 3 * 1.45
+      glow(c, x, y, d * 6, d * 6, gold, 0.24 + 0.25 * sin(i + t) ** 2)
+      disc(c, x, y, d, ink(gold, a * 0.7 + 0.25))
+    }
+  }
+  return { draw }
+})()
+
+;
+// Home. A single point opens into a moving, sixteen-petalled map of the
+// score. Every outer vertex is one Genesis memory. Each pair has its own
+// colours, rotational symmetry, orbit, and final pitch.
+const HomeArt = (() => {
+  const gold = '255,178,75',
+    teal = '66,226,239',
+    rose = '255,90,139',
+    violet = '147,97,255'
+  const colors = [
+    '',
+    gold,
+    teal,
+    '65,141,255',
+    '64,251,164',
+    violet,
+    rose,
+    '135,156,255',
+    '255,123,45',
+    '203,126,255',
+    '255,206,138',
+  ]
+  const ink = (col, a) => 'rgba(' + col + ',' + a + ')'
+  const ease = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x))
+  const fade = (t, start, end, ramp = 1) => ease((t - start) / ramp) * ease((end - t) / ramp)
+  // Revisit the actual street corner the listener left. A small independent
+  // buffer keeps the city crossfade isolated from the luminous line work.
+  let street, lastFrame
+  function reprise(c, w, h, s, m, t, dt, gain) {
+    if (gain <= 0) return
+    const k = Math.min(1, Math.sqrt(438000 / (w * h)))
+    if (!street || street.width !== Math.ceil(w * k) || street.height !== Math.ceil(h * k)) {
+      street = document.createElement('canvas')
+      street.width = Math.ceil(w * k)
+      street.height = Math.ceil(h * k)
+      lastFrame = null
+    }
+    if (!lastFrame || t - lastFrame > 0.065) {
+      const b = street.getContext('2d', { alpha: false })
+      b.setTransform(street.width / w, 0, 0, street.height / h, 0, 0)
+      b.save()
+      City.draw(b, w, h, s, m, t, dt, true)
+      b.restore()
+      lastFrame = t
+    }
+    c.save()
+    c.globalAlpha = gain * 0.84
+    c.drawImage(street, 0, 0, w, h)
+    c.restore()
+  }
+  function draw(c, w, h, s, m, t, dt, eco) {
+    const j = s.journey,
+      a = j.home,
+      age = a.age,
+      b = a.holding ? a.charge : 0
+    const open = fade(age, 0, 32, 1.9),
+      round = fade(age, 10, 29, 2),
+      eclipse = fade(age, 19.5, 25, 1.4)
+    const left = colors[j.pair[0]],
+      right = colors[j.pair[1]]
+    const short = Math.min(w, h),
+      r = Math.min(w * 0.367, h * 0.29)
+    const x = w * 0.5,
+      y = h * 0.523
+    const pulse = age < 0 ? 0.3 + 0.25 * sin(t * 1.9) : exp(-m.phase * 4)
+    const city = fade(age, 23.25, 29.7, 1.6)
+    reprise(c, w, h, s, m, t, dt, city)
+    c.translate(x, y)
+    c.globalCompositeOperation = 'lighter'
+    glow(c, 0, 0, w * 0.51, r * (1.1 + open), violet, 0.1 + 0.11 * open)
+    glow(c, 0, 0, r * 1.26, r * 1.18, gold, 0.08 + 0.19 * b + 0.15 * open)
+    // The thread of the Line survives the whole arrangement.
+    for (const sign of [-1, 1]) {
+      const rgb = sign < 0 ? left : right
+      const width = w * 0.56
+      const g = gradient(c, 0, 0, width * sign, 0, [
+        '#fff9dc',
+        ink(gold, 0.8),
+        ink(rgb, 0.72),
+        ink(rgb, 0.18),
+        ink(rgb, 0),
+      ])
+      c.strokeStyle = g
+      const n = eco ? 21 : 38
+      for (let i = 0; i < n; i++) {
+        const f = i / n,
+          ph = t * 0.83 + sign * f * 3
+        c.beginPath()
+        for (let k = 0; k <= 120; k++) {
+          const u = k / 120
+          const vibration =
+            sin(u * (21 + m.homeHz * 0.025) - ph + sin(u * 4 - t) * 1.3) *
+            cos(f * 3 + u * 4 + t * 0.32)
+          const env = sin(u * Math.PI) ** 0.82 * exp(-u * 0.86)
+          const amp = 0.2 + 0.05 * sin(ph) + b * 0.41 + open * 0.59
+          c.lineTo(width * sign * u, r * env * amp * (vibration + 0.47 * sin(9 * u - ph * 2)))
+        }
+        c.globalAlpha = (eco ? 0.28 : 0.17) * (1 - 0.42 * open)
+        c.lineWidth = 0.86
+        c.stroke()
+      }
+      c.globalAlpha = 1
+      glow(c, width * sign * 0.52, 0, width * 0.63, r * 0.27, rgb, 0.13 + 0.1 * open)
+    }
+    if (b || open) {
+      for (let i = 0; i < (eco ? 360 : 875); i++) {
+        const [u, v, q, z] = dust[i]
+        const phase = (v + (a.holding ? t : -age) * (0.083 + q * 0.29)) % 1
+        const l = phase < 0 ? phase + 1 : phase
+        const d = r * (0.06 + 1.57 * (1 - l)),
+          angle = TAU * u + t * 0.084 + 0.56 * l
+        const col = z < j.blend ? right : left
+        const dx = d * cos(angle),
+          dy = d * sin(angle)
+        const intensity = sin(l * Math.PI) * (b + open)
+        const sz = 0.32 + q * q * 1.72
+        c.fillStyle = ink(col, intensity * 0.93)
+        c.fillRect(dx, dy, sz, sz)
+        if (i % 13 === 0) glow(c, dx, dy, sz * 6, sz * 6, col, intensity * 0.44)
+      }
+    }
+    if (open) {
+      c.save()
+      const sizeFactor = 1 - 0.45 * city
+      c.scale(r * open * sizeFactor, r * open * sizeFactor)
+      c.globalAlpha = open
+      const motion = age * 0.178,
+        scatter = fade(age, 7, 14, 2) * (0.44 + 0.56 * j.scatter)
+      const notes = s.memories,
+        facets = 3 + (j.pair[0] % 6)
+      glow(c, 0, 0, 2, 1.6, left, 0.11)
+      glow(c, 0, 0, 1.5, 2, right, 0.13)
+      for (let n = 0; n < 6; n++) {
+        const p = ((age * 0.5 + n) / 6) % 1
+        const radius = 0.045 + 1.24 * p
+        disc(c, 0, 0, radius, ink(n % 2 ? right : left, 0.6 * (1 - p)), 0.0031)
+      }
+      // In the opening bars the halo follows the actual canyon delay.
+      const ping = fade(age, 0, 6)
+      if (ping) {
+        const f = (age % 2) / m.delay
+        if (f < 1) disc(c, 0, 0, 0.03 + 1.04 * (1 - abs(1 - 2 * f)), ink(gold, 0.6 * ping), 0.008)
+      }
+      const count = eco ? 21 : 36,
+        samples = eco ? 234 : 386
+      for (let i = 0; i < count; i++) {
+        const f = i / count,
+          col = i % 3 === 0 ? gold : i % 3 === 1 ? left : right
+        c.beginPath()
+        for (let k = 0; k <= samples; k++) {
+          const v = (TAU * k) / samples
+          const a = v + motion + f * 0.46
+          const petal = sin(v * facets + f * 3.2 + age * 0.45)
+          const fold = cos(v * (j.pair[1] + 3) - f * 4.5 - age * 0.6)
+          const rad =
+            0.46 +
+            0.25 * f +
+            (0.22 + 0.1 * round) * petal +
+            0.14 * fold +
+            0.055 * pulse +
+            0.13 * scatter * sin(v * 39 + f * 11)
+          c.lineTo(rad * cos(a), rad * sin(a))
+        }
+        c.strokeStyle = ink(col, (eco ? 0.31 : 0.202) * (1 - eclipse * 0.63))
+        c.lineWidth = 0.0037
+        c.stroke()
+      }
+      c.rotate(-motion * 0.47)
+      const nodes = notes.map((p, i) => {
+        const angle = (i * TAU) / 16 - Math.PI * 0.5
+        const radius = 0.78 + 0.35 * p.x + 0.052 * cos(i + t)
+        return { x: radius * cos(angle), y: radius * sin(angle), col: i % 2 ? right : left }
+      })
+      for (const [i, p] of nodes.entries()) {
+        const q = nodes[(i + 1 + j.lag) % 16],
+          hot = i === m.step
+        const bright = (hot ? 1 : 0.41) * (1 - notes[i].y * 0.44)
+        c.beginPath()
+        c.moveTo(p.x, p.y)
+        c.quadraticCurveTo(q.x * 0.27, q.y * 0.27, q.x, q.y)
+        c.lineWidth = hot ? 0.006 : 0.0029
+        c.strokeStyle = ink(p.col, bright)
+        c.stroke()
+        glow(c, p.x, p.y, hot ? 0.24 : 0.124, hot ? 0.24 : 0.124, p.col, bright)
+        disc(c, p.x, p.y, hot ? 0.025 : 0.01, '#fff5d3')
+        disc(c, p.x, p.y, 0.041, ink(p.col, bright), 0.0037)
+      }
+      if (round)
+        for (const [k, v] of m.singers.entries()) {
+          const a = nodes[v.step],
+            z = nodes[(v.step + 1) % 16]
+          const x = a.x + (z.x - a.x) * m.phase,
+            y = a.y + (z.y - a.y) * m.phase
+          const gain = v.level * round
+          glow(c, x, y, 0.22, 0.22, k % 2 ? rose : teal, gain)
+          disc(c, x, y, 0.048, ink(gold, gain), 0.007)
+        }
+      c.rotate(motion * 0.47)
+      // The same stroke the singers followed returns across the score.
+      const trace = fade(age, 11, 22.5, 1.7)
+      if (trace) {
+        c.save()
+        c.globalAlpha = trace
+        for (let i = 0; i < 6; i++) {
+          c.beginPath()
+          for (const p of j.path) c.lineTo((p.x - 0.5) * 2.44, (p.y - 0.49) * 2.57 + 0.018 * i)
+          c.strokeStyle = ink(i % 2 ? left : right, 0.49)
+          c.lineWidth = 0.006
+          c.stroke()
+        }
+        for (let k = 0; k < 4; k++) {
+          const p = Journey.point(j.path, (m.beat - j.lag * k) / 16)
+          glow(
+            c,
+            (p.x - 0.5) * 2.44,
+            (p.y - 0.49) * 2.57,
+            0.157,
+            0.157,
+            k % 2 ? teal : gold,
+            m.singers[k].level,
+          )
+        }
+        c.restore()
+      }
+      for (let k = 0; k < 2; k++) {
+        const a = age * 0.63 + k * Math.PI
+        const flight = fade(age, 4, 8, 0.7)
+        const u = 0.54 * cos(a),
+          v = 0.34 * sin(a)
+        const xx = k ? u : u + (m.fly.x - u) * flight
+        const yy = k ? v : v + (-m.fly.y - v) * flight
+        const scale = r * open,
+          radius = (0.18 + 0.095 * cos(a + age * 0.42) + 0.08 * (1 - round)) * scale
+        c.save()
+        c.scale(1 / scale, 1 / scale)
+        c.globalAlpha = open * (1 - round * 0.49)
+        WorldArt.draw(c, j.pair[k], xx * scale, yy * scale, radius, t, eco)
+        c.restore()
+      }
+      if (eclipse) {
+        const d = (j.shadow - 0.5) * 1.52
+        glow(c, d, 0, 0.85, 0.85, rose, 0.88 * eclipse)
+        c.globalCompositeOperation = 'source-over'
+        disc(c, d, 0, (j.width + 0.27) * eclipse, '#09091ae6')
+        disc(c, d, 0, (j.width + 0.27) * eclipse, ink(gold, eclipse), 0.008)
+      }
+      c.restore()
+    }
+    const size = clamp(short * 0.015, 6, 16) * (1 + 0.07 * sin(t * 1.74) + b * 0.71 + open * 0.22)
+    glow(c, 0, 0, short * 0.28, size * 0.98, gold, 0.56)
+    glow(c, 0, 0, size * 0.68, size * 9, gold, 0.52)
+    beacon(c, 0, 0, size, t, a.holding)
+    if (a.holding) {
+      c.beginPath()
+      c.arc(0, 0, size * 2.55, -Math.PI * 0.5, TAU * b - Math.PI * 0.5)
+      c.strokeStyle = '#fff6df'
+      c.lineWidth = 2
+      c.stroke()
+    }
+  }
+  return { draw }
+})()
+
+;
+// Gallery text, navigation glyphs, and instruments for the second half.
+const Galleries = (() => {
+  const icons = [
+    'M2 4h3l2 6-1 5 3 5H2zM22 4h-3l-2 6 1 5-3 5h7zM9 12h6m-2-2 2 2-2 2',
+    'M2 7q4-4 10 0t10 0M3 7v11m4-13v10m5-8v13m5-11v7m4-8v11',
+    'M2 18q7-1 13-12M4 20q8-3 13-11M11 18l5-4M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+    'M12 5q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7ZM4 5v2M3 6h2m13 13h3m-1.5-1.5v3M18 4h.5M5 19h.5',
+    'M9 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0M7 20l3-8h4l3 8zM5 8a2 2 0 1 0 .01 0M6 14H4l-2 5h3M19 8a2 2 0 1 0 .01 0M18 14h2l2 5h-3',
+    'M19 12a7 7 0 1 0-14 0 7 7 0 1 0 14 0M12 5q-9 7 0 14M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+    'M2 20h20M3 20V9l5-2v13M8 12h3V5l4-3v18m0-11 5 2v9M5 11v2m8-6v3m4 3v2',
+    'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M1 12h9m4 0h9M14 12a2 2 0 1 0-4 0 2 2 0 1 0 4 0',
+  ]
+  const rooms = [
+    {
+      title: 'Echo Canyon',
+      label: 'Echo time',
+      desc: 'Widen the gap to hear the echo return later.',
+      hint: 'Drag a cliff · Release to send',
+      keys: '← → · E',
+      lesson:
+        'Pull either cliff outward. Tap or release to send a note across the canyon. The return travels twice the gap, modeled at 343 meters per second. Use the arrows to set the gap and E to send another pulse.',
+      draw: Phenomena.draw,
+    },
+    {
+      title: 'The Veil',
+      label: 'Filter cutoff',
+      desc: 'Pull light down to soften the first world.',
+      hint: 'Draw the curtain up or down',
+      keys: '↑ ↓ · E',
+      lesson:
+        'The curtain is a low-pass filter. As you lower it, higher frequencies fade and the pulse underneath comes forward. Listen to the second world for comparison. E closes or opens the curtain.',
+      draw: Phenomena.draw,
+    },
+    {
+      title: 'Flyby',
+      label: 'Passing pitch',
+      desc: 'Listen for the rise on approach and the fall as it leaves.',
+      hint: 'Sling across the center',
+      keys: '↑ ↓ Speed · E',
+      lesson:
+        'Sweep sideways and release. A longer throw is faster. Aim close to the center to hear a sharper turn in pitch. This is a musical model of the Doppler effect. Up and down change speed. E sends the world back.',
+      draw: Phenomena.draw,
+    },
+    {
+      title: 'Stardust',
+      label: 'Scatter',
+      desc: 'Pull the note apart into tiny fragments of sound.',
+      hint: 'Drag out to scatter · In to gather',
+      keys: '← → · E',
+      lesson:
+        'Each point of light is part of a cloud. Move outward to break a steady tone into short sounds called grains. Bring them back to the center to restore the tone. E switches between the extremes.',
+      draw: Phenomena.draw,
+    },
+    {
+      title: 'The Choir',
+      label: 'Entry delay',
+      desc: 'Four voices follow your path, each singing your melody later.',
+      hint: 'Draw a trail for the singers',
+      keys: '↑ ↓ Tempo · E',
+      lesson:
+        'Draw anywhere in the water. Four figures trace your stroke in turn, carrying the sixteen notes from Genesis. Left and right move each voice in stereo. The spacing sets how many notes later each singer enters. E changes the spacing. Arrows change tempo. Hold Space and use the arrows to draw.',
+      draw: Chorus.draw,
+    },
+    {
+      title: 'Eclipse',
+      label: 'Voices lit',
+      desc: 'Cover a singer to hear the rhythms left behind.',
+      hint: 'Sweep the shadow · Pull down to widen',
+      keys: 'Arrows · E',
+      lesson:
+        'The four singers keep their place even while they fall silent. Sweep the moon sideways and down to cover more voices, or lift it to uncover them. E clears or centers the shadow. Your mix travels with you.',
+      draw: Chorus.draw,
+    },
+    {
+      title: 'The City',
+      label: 'Nearest district',
+      desc: 'Walk the streets of your melody. Listen at each crossing.',
+      hint: 'Drag to turn · Hold upward to walk',
+      keys: 'WASD + ← →',
+      lesson:
+        'Sixteen blocks grow from your Genesis notes. Walk past Echo and head straight to Choir, turn left for Veil or right for Stardust at the central crossing. Distance changes the mix. Drag sideways to turn and up or down to walk, or use the arrows. A and D sidestep. E brings you back to the start.',
+      draw: City.draw,
+    },
+    {
+      title: 'Home',
+      label: 'Home tone',
+      desc: 'Your whole journey is waiting inside one point.',
+      hint: 'Hold the light, then release',
+      keys: 'Hold Space',
+      lesson:
+        'Hold the point or Space, then let go. A 32-second piece unfolds from your chosen worlds, your melody, your gestures and where you stood in the city. It settles into a single tone. Press E to play or stop. Back to 1D keeps your work in this tab. Refreshing starts a new session.',
+      draw: HomeArt.draw,
+    },
+  ]
+  function display(s, m) {
+    const j = s.journey
+    const pair = j.pair.map((n) => WorldArt.names[n]).join(' + ')
+    const hz = m.hz.toFixed(1)
+    switch (s.room) {
+      case 13:
+        return {
+          value: Math.round((j.gap * 2000) / 343).toString(),
+          unit: 'ms',
+          detail: Math.round(j.gap) + ' m · ' + hz + ' Hz',
+          action: 'Send pulse',
+          desc: pair + ' · Widen the gap for a longer echo.',
+        }
+      case 14:
+        return {
+          value: Math.round(m.cutoff).toString(),
+          unit: 'Hz',
+          detail: WorldArt.names[j.pair[0]] + ' · ' + Math.round(j.veil * 100) + '% veiled',
+          action: j.veil >= 0.5 ? 'Lift veil' : 'Lower veil',
+        }
+      case 15:
+        return {
+          value: hz,
+          unit: 'Hz',
+          detail:
+            Math.round(j.speed) +
+            ' m/s · ' +
+            (j.fly.moving
+              ? j.fly.ratio > 1
+                ? 'Approaching'
+                : 'Receding'
+              : WorldArt.names[j.pair[0]]),
+          action: 'Sling',
+          clue: j.fly.dragging ? 'Release to launch' : null,
+        }
+      case 16:
+        return {
+          value: Math.round(j.scatter * 100).toString(),
+          unit: '%',
+          detail: hz + ' Hz · Source',
+          action: j.scatter >= 0.5 ? 'Gather' : 'Scatter',
+        }
+      case 17:
+        return {
+          value: String(j.lag),
+          unit: j.lag === 1 ? 'step' : 'steps',
+          detail: Math.round(j.rate * 60) + ' notes/min',
+          action: 'Spacing',
+        }
+      case 18:
+        return {
+          value: String(j.singers.filter((o) => o.level > 0.5).length),
+          unit: '/ 4',
+          detail: 'Note ' + (m.step + 1) + ' of 16',
+          action: j.shadow === 0 ? 'Eclipse' : 'Clear',
+        }
+      case 19: {
+        const layer = j.city.layers[j.city.zone]
+        return {
+          value: layer.name,
+          unit: '',
+          detail: Math.round(layer.gain * 100) + '% gain · ' + hz + ' Hz',
+          action: 'Entrance',
+        }
+      }
+      case 20: {
+        const a = j.home
+        if (a.age >= 0)
+          return {
+            label: 'Your piece',
+            value: a.age.toFixed(1),
+            unit: '/ 32 s',
+            detail: pair,
+            clue: m.section === 'City' ? j.city.layers[j.city.zone].name + ' district' : m.section,
+            action: 'Stop',
+            desc: 'Listen as the music you made finds its way home.',
+          }
+        return {
+          value: hz,
+          unit: 'Hz',
+          detail: pair,
+          action: a.played ? 'Replay' : 'Play',
+          clue: a.holding ? 'Release to unfold' : null,
+          desc: a.played ? 'One tone remains. Your melody is still here.' : null,
+        }
+      }
+    }
+  }
+  return { icons, rooms, display }
+})()
+
+;
 const $ = (id) => document.getElementById(id)
 const canvas = $('world'),
   c = canvas.getContext('2d', { alpha: false })
@@ -8039,6 +11725,7 @@ const icons = [
     '<circle cx="12" cy="12" r="3.6"/><circle cx="5" cy="5" r="1.2"/><circle cx="19" cy="19" r="1.2"/>',
   ),
   '<svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="9" cy="12" rx="6" ry="9" transform="rotate(-27 9 12)"/><ellipse cx="15" cy="12" rx="6" ry="9" transform="rotate(27 15 12)"/></svg>',
+  ...Galleries.icons.map((path) => svg(path)),
 ]
 const arrow = svg('M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5')
 const move = svg('M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4')
@@ -8048,7 +11735,9 @@ function sineIcon(hz) {
     (_, i) => i + ' ' + (10 - 7 * sin((((i * TAU) / 64) * hz) / 110)).toFixed(2),
   )
   return (
-    '<svg viewBox="0 0 64 20" aria-hidden="true"><polyline points="' + points.join(' ') + '"/></svg>'
+    '<svg viewBox="0 0 64 20" aria-hidden="true"><polyline points="' +
+    points.join(' ') +
+    '"/></svg>'
   )
 }
 const rooms = [
@@ -8172,6 +11861,7 @@ const rooms = [
       'Choose two different worlds. Pull either toward the other, use two fingers, or press Merge. Their pitches settle into a chord. Steer sideways to transpose it and shift the balance. Move up to reveal higher harmonics and travel faster. Change either world as you fly. E merges or separates the pair.',
     draw: Confluence.draw,
   },
+  ...Galleries.rooms,
 ]
 let w, h, dpr
 // Rooms 1, 2, 4 and 5 use normalized axes. In the chamber, x and z are
@@ -8186,6 +11876,7 @@ function newScore() {
   return opening.map((x, i) => ({ x, y: 0.52 + 0.32 * sin(i * 1.56) }))
 }
 s.memories = newScore()
+s.journey = Journey.create()
 let cursor = 0,
   lastGesture = null,
   stamp = 0
@@ -8242,7 +11933,8 @@ let pointer = null,
   before = 0,
   elapsed = 0
 // The new rooms share their own controls. Keep 5D's branch selection independent.
-const connected = () => (s.room === 11 ? Observatory : s.room === 12 ? Confluence : null)
+const connected = () =>
+  s.room === 11 ? Observatory : s.room === 12 ? Confluence : s.room >= 13 ? Journey : null
 const touches = new Map()
 let savedPair = [2, 8],
   transition = null
@@ -8278,15 +11970,24 @@ const paths = [0, 1, 2].map((branch) => {
   $('paths').append(btn)
   return btn
 })
+const picker = $('roomPicker')
+picker.onchange = () => {
+  picker.blur()
+  enter(Number(picker.value))
+}
 const choices = rooms.map((r, i) => {
   const btn = document.createElement('button')
   btn.title = i + 1 + 'D · ' + r.title
+  picker.add(new Option(btn.title, String(i + 1)))
   btn.setAttribute('aria-label', btn.title)
   btn.innerHTML = '<i>' + icons[i] + '</i>' + (i + 1) + 'D'
   if (i) nav.append(document.createElement('b'))
   nav.append(btn)
   const entry = document.createElement('button')
   entry.innerHTML = '<strong>' + (i + 1) + 'D</strong><span>' + r.lesson + '</span>'
+  const name = document.createElement('b')
+  name.textContent = r.title
+  entry.lastChild.prepend(name)
   $('lessons').append(entry)
   btn.onclick = entry.onclick = () => {
     if ($('guide').open) $('guide').close()
@@ -8294,6 +11995,18 @@ const choices = rooms.map((r, i) => {
   }
   return btn
 })
+// The entire strip fits on wide screens. On narrow ones, the active
+// room stays within reach, with a native picker for longer jumps.
+function revealRoom() {
+  const el = choices[s.room - 1]
+  if (el) nav.scrollLeft = el.offsetLeft + (el.offsetWidth - nav.clientWidth) / 2
+}
+nav.onwheel = (e) => {
+  if (nav.scrollWidth > nav.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    e.preventDefault()
+    nav.scrollLeft += e.deltaY
+  }
+}
 $('logo').innerHTML = Array.from(
   { length: 8 },
   (_, i) =>
@@ -8307,7 +12020,8 @@ $('nextIcon').innerHTML = svg('M1 12h21m-6-6 6 6-6 6')
 $('close').innerHTML = svg('M5 5l14 14M19 5 5 19')
 $('reset').onclick = () => {
   if (s.room === 10) s.memories = entryScore.map((p) => ({ ...p }))
-  enter(s.room)
+  if (s.room >= 13) Journey.reset(s.journey, s.room)
+  enter(s.room, true)
 }
 let entryScore = []
 const eye = svg('M2 12Q12 -3 22 12Q12 27 2 12Z', '<circle cx="12" cy="12" r="3.3"/>')
@@ -8320,6 +12034,21 @@ $('immerse').onclick = () => {
   $('immerse').innerHTML = hidden ? svg('M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6') : eye
 }
 $('next').onclick = () => enter((s.room % rooms.length) + 1)
+// Chromium can suppress its compatibility click immediately after a fast
+// canvas swipe. Complete a deliberate touch on the same button at lift-off.
+// Cancel the compatibility click so a single tap never advances twice.
+for (const btn of [$('next'), $('reset'), $('special')]) {
+  btn.addEventListener(
+    'touchend',
+    (event) => {
+      if (!event.cancelable || event.touches.length || event.changedTouches.length !== 1) return
+      const touch = event.changedTouches[0]
+      event.preventDefault()
+      if (btn.contains(document.elementFromPoint(touch.clientX, touch.clientY))) btn.click()
+    },
+    { passive: false },
+  )
+}
 $('help').onclick = () => {
   tuner.toggle(false, false)
   stop()
@@ -8349,7 +12078,7 @@ $('clock').onclick = () => {
   s.running = !s.running
   showClock()
 }
-function enter(room) {
+function enter(room, resetting = false) {
   tuner.toggle(false, false)
   const from = s.room
   const crossing =
@@ -8364,8 +12093,10 @@ function enter(room) {
     frame.getContext('2d').drawImage(canvas, 0, 0)
     transition = { frame, age: 0 }
   } else transition = null
+  if (from === 12) Journey.capture(s)
+  const newPair = from === 11 && s.sky.pin && room === 12
   if (room === 12) {
-    if (from === 11 && s.sky.pin) savedPair = s.pair.slice()
+    if (newPair) savedPair = s.pair.slice()
     s.pair = savedPair.slice()
     syncPair()
   }
@@ -8385,14 +12116,25 @@ function enter(room) {
   })
   Depth.enter(s)
   connected()?.enter(s)
+  if (room === 12 && !resetting && !newPair) Journey.restore(s)
+  if (room >= 13) s.pair = s.journey.pair.slice()
   measured = sampleTime = 0
   if (eco !== lightRooms.has(room)) {
     eco = lightRooms.has(room)
     resize()
   }
   const r = rooms[room - 1]
-  canvas.style.cursor = room === 3 ? 'grab' : room === 1 ? 'ew-resize' : 'move'
-  $('dimension').textContent = room >= 4 ? room + 'D · Artistic interpretation' : 'Dimension 0' + room
+  canvas.style.cursor = [3, 15, 19, 20].includes(room)
+    ? 'grab'
+    : [1, 13].includes(room)
+      ? 'ew-resize'
+      : room === 14
+        ? 'ns-resize'
+        : room === 17
+          ? 'crosshair'
+          : 'move'
+  $('dimension').textContent =
+    room >= 4 ? room + 'D · Artistic interpretation' : 'Dimension 0' + room
   $('title').textContent = r.title
   $('hint').innerHTML =
     (room === 1 || room === 4 ? arrow : move) +
@@ -8403,7 +12145,7 @@ function enter(room) {
     r.keys +
     '</span>'
   $('clock').hidden = room !== 4
-  $('special').hidden = ![4, 5, 8, 10, 11, 12].includes(room)
+  $('special').hidden = room < 13 && ![4, 5, 8, 10, 11, 12].includes(room)
   for (const el of pairSelectors) el.hidden = room !== 12
   $('paths').hidden = room !== 5
   showClock()
@@ -8412,6 +12154,9 @@ function enter(room) {
     i + 1 === room ? el.setAttribute('aria-current', 'step') : el.removeAttribute('aria-current'),
   )
   document.body.dataset.room = room
+  document.body.classList.toggle('journey', room >= 13)
+  picker.value = String(room)
+  revealRoom()
   display(Music.describe(s))
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     if (!crossing) canvas.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 410 })
@@ -8544,6 +12289,7 @@ function release() {
   pointer = null
 }
 function stop() {
+  if (s.room >= 13) Journey.cancel(s)
   for (const p of touches.values()) connected()?.pointer(s, 'cancel', p)
   touches.clear()
   if (pointer) Depth.pointer(s, 'cancel', { id: pointer.id, x: s.x, y: s.y })
@@ -8582,6 +12328,26 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.target.type === 'range' && k.startsWith('arrow')) return
   if ($('tuner').contains(e.target) && k === ' ') return
+  if (e.shiftKey && /^Digit[1-8]$/.test(e.code)) {
+    if (!e.repeat) enter(12 + Number(e.code.slice(-1)))
+    return
+  }
+  if (k === ' ' && s.room === 17) {
+    e.preventDefault()
+    if (!e.repeat) {
+      listen()
+      Journey.pen(s, true)
+    }
+    return
+  }
+  if (k === ' ' && s.room === 20) {
+    e.preventDefault()
+    if (!e.repeat) {
+      listen()
+      Journey.hold(s, true)
+    }
+    return
+  }
   if (k === 'e' && !e.repeat) {
     listen()
     if (connected()) connected().action(s)
@@ -8629,7 +12395,11 @@ window.addEventListener('keydown', (e) => {
     $('clock').click()
   }
 })
-window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()))
+window.addEventListener('keyup', (e) => {
+  keys.delete(e.key.toLowerCase())
+  if (e.key === ' ' && s.room === 17) Journey.pen(s, false)
+  if (e.key === ' ' && s.room === 20) Journey.hold(s, false)
+})
 function advance(dt) {
   const pressed = (...names) => +names.some((n) => keys.has(n) || taps.has(n))
   const dx = pressed('arrowright', 'd') - pressed('arrowleft', 'a')
@@ -8638,7 +12408,15 @@ function advance(dt) {
   if (connected()) {
     s.travel += dt
     s.time = (s.travel / 8) % 1
-    connected().tick(s, dt, dx, dy)
+    if (s.room === 19)
+      Journey.tick(
+        s,
+        dt,
+        pressed('arrowright') - pressed('arrowleft'),
+        dy,
+        pressed('d') - pressed('a'),
+      )
+    else connected().tick(s, dt, dx, dy)
     return
   }
   if (s.room === 3) {
@@ -8678,9 +12456,11 @@ function display(m) {
   if (s.room === 9) value = m.detune.toFixed(1)
   if (s.room === 10) value = m.note.toFixed(1)
   if (s.room === 10 && s.dive >= 0) value = m.phrase[s.dive].toFixed(1)
-  const unit = units[s.room] || 'Hz'
+  const gallery = s.room >= 13 ? Galleries.display(s, m) : null
+  if (gallery) value = gallery.value
+  const unit = gallery ? gallery.unit : units[s.room] || 'Hz'
   const readout = pure ? tuner.fmt(s.tuner.hz) : value
-  const label = pure ? 'Pure tone' : rooms[s.room - 1].label
+  const label = pure ? 'Pure tone' : gallery?.label || rooms[s.room - 1].label
   const suffix = pure ? 'Hz' : unit
   if ($('num').textContent !== readout) $('num').textContent = readout
   if ($('property').textContent !== label) $('property').textContent = label
@@ -8711,7 +12491,8 @@ function display(m) {
   let clue = rooms[s.room - 1].hint,
     action = ''
   if (s.room === 2 && s.drops.length)
-    clue = 'Find quiet pockets · ' + s.drops.length + (s.drops.length === 1 ? ' ripple' : ' ripples')
+    clue =
+      'Find quiet pockets · ' + s.drops.length + (s.drops.length === 1 ? ' ripple' : ' ripples')
   if (s.room === 3 && s.passage.name) {
     clue = 'Turn to mix harmonics · Walk out to return'
     d = s.passage.name + ' · Harmonic ' + s.passage.harmonic
@@ -8721,7 +12502,11 @@ function display(m) {
     if (s.echo) {
       clue = 'Drag to stretch time'
       d =
-        m.hz.toFixed(1) + ' Hz · ' + (s.echo.rate < 0 ? '−' : '+') + abs(s.echo.rate).toFixed(1) + '×'
+        m.hz.toFixed(1) +
+        ' Hz · ' +
+        (s.echo.rate < 0 ? '−' : '+') +
+        abs(s.echo.rate).toFixed(1) +
+        '×'
     }
   }
   if (s.room === 5) {
@@ -8781,9 +12566,24 @@ function display(m) {
   }
   if ((s.room === 6 || s.room === 9) && s.refraction.latched)
     clue = 'Arrow keys to explore · E to exit'
+  if (gallery) {
+    d = gallery.detail
+    action = gallery.action
+    if (gallery.clue) clue = gallery.clue
+    if (gallery.desc) desc = gallery.desc
+    if (s.room === 20) {
+      const shortcut = $('hint').querySelector('.shortcut')
+      const key = s.journey.home.age < 0 ? 'Hold Space' : 'E to stop'
+      if (shortcut.textContent !== key) shortcut.textContent = key
+    }
+  }
   if (pure) {
     desc = 'Move the light. The pitch stays locked.'
-    d = s.muted ? 'Muted' : unit === 'Hz' ? 'Sine wave · Locked' : rooms[s.room - 1].label + ' · ' + value + ' ' + unit
+    d = s.muted
+      ? 'Muted'
+      : unit === 'Hz'
+        ? 'Sine wave · Locked'
+        : rooms[s.room - 1].label + ' · ' + value + ' ' + unit
   }
   if ($('description').textContent !== desc) $('description').textContent = desc
   if ($('special').textContent !== action) $('special').textContent = action
@@ -8801,6 +12601,7 @@ function resize() {
   canvas.width = Math.round(w * dpr)
   canvas.height = Math.round(h * dpr)
   c.setTransform(dpr, 0, 0, dpr, 0, 0)
+  revealRoom()
 }
 // Lower the cost of filaments and supersampling only on slower renderers.
 // Choose once per room so quality does not oscillate during play.
@@ -8828,7 +12629,7 @@ function frame(ms) {
     const m = Music.describe(s)
     Music.update(s, m)
     display(m)
-    background(c, w, h, elapsed)
+    if (s.room !== 19) background(c, w, h, elapsed)
     c.save()
     const visual = s.room === 1 && s.tuner.mode === 'pure' ? { hz: s.tuner.hz } : m
     rooms[s.room - 1].draw(c, w, h, s, visual, elapsed, dt, eco)
@@ -8848,7 +12649,8 @@ function frame(ms) {
 window.addEventListener('resize', resize)
 const tuner = createTuner(s, listen, stop)
 resize()
-enter(1)
+const landing = Number(new URLSearchParams(location.search).get('room'))
+enter(Number.isInteger(landing) && landing >= 1 && landing <= rooms.length ? landing : 1)
 audioUI()
 if (tuner.cue !== null) tuner.toggle(true)
 requestAnimationFrame(frame)

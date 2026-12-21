@@ -124,7 +124,7 @@ async function run(browser) {
   async function room(n) {
     await close()
     if (mobile) await press('nav button:nth-of-type(' + n + ')')
-    else await key(n < 10 ? String(n) : ['0', '-', '='][n - 10])
+    else await key(n > 12 ? 'Shift+Digit' + (n - 12) : n < 10 ? String(n) : ['0', '-', '='][n - 10])
     await page.waitForFunction((n) => s.room === n, n)
   }
   async function move() {
@@ -218,7 +218,7 @@ async function run(browser) {
   await move()
   const moved = await pure('Line after drag')
   assert.ok(Math.abs(initial.natural - moved.natural) > 40, 'Room pitch did not move')
-  for (const n of [2, 3, 4, 5, 6, 7, 9, 10, 11, 12]) {
+  for (const n of [2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
     await room(n)
     await pure('Locked in ' + n + 'D')
     assert.equal(await page.locator('#num').textContent(), '963')

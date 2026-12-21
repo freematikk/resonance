@@ -94,7 +94,7 @@ const file = 'file://' + path.resolve(__dirname, '../../Resonance.html')
     await tap('#help')
     await shot('guide')
     await tap('#close')
-    for (const room of [11, 12, 1]) {
+    for (const room of [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 1]) {
       await tap('#next')
       assert.equal((await state()).room, room)
     }

@@ -1,0 +1,290 @@
+/* Keep the room picker in the header, clear of the Flight throttle. */
+#brand {
+  position: relative;
+  pointer-events: auto;
+}
+#brand:focus-within {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+#jumpArrow {
+  width: 11px;
+  height: 10px;
+  color: var(--gold);
+}
+@media (max-width: 430px) {
+  #jumpArrow {
+    width: 8px;
+  }
+}
+#roomPicker {
+  position: absolute;
+  inset: -4px 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  color-scheme: dark;
+  font:
+    15px Text,
+    sans-serif;
+}
+#lessons button b {
+  display: block;
+  font-weight: normal;
+  color: var(--gold);
+  margin: 0 0 2px;
+}
+#lessons strong {
+  min-width: 32px;
+}
+#close {
+  position: sticky;
+  float: right;
+  top: 0;
+  right: 0;
+  border: 1px solid #fff2;
+  border-radius: 50%;
+  background: #0b0f1e;
+}
+nav {
+  --slot: clamp(39px, calc(4.54vw - 16px), 76px);
+  --coin: clamp(31px, 2.67vw, 50px);
+  display: flex;
+  width: min(calc(var(--slot) * 20), calc(100% - 320px));
+  bottom: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  pointer-events: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 10px 0 2px;
+  touch-action: pan-x;
+}
+nav::-webkit-scrollbar {
+  display: none;
+}
+nav button {
+  flex: 0 0 5%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  font-size: clamp(10px, 0.8vw, 13px);
+  letter-spacing: 0.04em;
+  position: relative;
+}
+nav button:focus-visible {
+  outline-offset: -2px;
+  border-radius: 11px;
+}
+nav b {
+  display: none;
+}
+nav button:not(:first-of-type)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--coin) / 2);
+  right: calc(50% + var(--coin) / 2 + 2px);
+  width: calc(100% - var(--coin) - 4px);
+  background: #cbd3e036;
+  height: 1px;
+}
+nav i,
+nav button[aria-current] i {
+  height: var(--coin);
+  width: var(--coin);
+  border: 1px solid #a8bfee40;
+  background: #0c1122b3;
+}
+nav button[aria-current] i,
+nav button:hover i {
+  border-color: #edc88c;
+  background: #352836;
+  box-shadow:
+    0 0 16px #ffa64230,
+    inset 0 0 9px #ffc7880f;
+}
+nav svg {
+  width: calc(var(--coin) * 0.53);
+  height: auto;
+}
+nav button,
+footer > button {
+  text-shadow:
+    0 1px 3px #030512,
+    0 0 6px #030512;
+}
+@media (max-width: 1230px) {
+  #reset span + span,
+  #nextName {
+    display: none;
+  }
+  nav {
+    width: calc(100% - 112px);
+    --coin: clamp(30px, 3.2vw, 40px);
+  }
+}
+@media (max-width: 940px) {
+  nav {
+    --coin: 33px;
+    scroll-snap-type: x proximity;
+    width: calc(100% - 88px);
+  }
+  nav button {
+    flex: 0 0 45px;
+    scroll-snap-align: center;
+  }
+}
+@media (max-width: 620px) {
+  footer {
+    height: 58px;
+    bottom: max(2.5vh, env(safe-area-inset-bottom));
+  }
+  nav {
+    width: calc(100% - 80px);
+    --coin: 34px;
+  }
+  nav button {
+    flex-basis: clamp(39px, 11.55vw, 49px);
+    font-size: 10px;
+  }
+  #dimension {
+    font-size: clamp(7px, 2vw, 9px);
+  }
+}
+@media (max-height: 510px) {
+  nav {
+    --coin: 24px;
+    bottom: -2px;
+  }
+  nav button {
+    font-size: 9px;
+    gap: 2px;
+    min-height: 34px;
+  }
+  footer {
+    height: 40px;
+    bottom: max(2vh, env(safe-area-inset-bottom));
+  }
+}
+.journey :is(main, header, footer, #hint) {
+  text-shadow:
+    0 1px 4px #030413,
+    0 0 14px #030413,
+    0 1px 7px #030413;
+}
+.journey main {
+  top: 13%;
+}
+.journey h1 {
+  font-size: clamp(37px, min(4.7vw, 7.8vh), 92px);
+}
+.journey #description {
+  color: #e5e7f2;
+  max-width: min(43vw, 490px);
+}
+.journey #detail {
+  color: #e5e7f2;
+}
+.journey #hint {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at center, #050619a6, transparent 77%);
+}
+.journey #action {
+  gap: 5px;
+}
+.journey #special {
+  min-width: 92px;
+}
+.journey :is(main, header, footer, #action) {
+  transition: opacity 0.3s;
+}
+.journey:not(.immersive)::after {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(#0305115e, transparent 37%, transparent 71%, #03041999);
+}
+@media (max-width: 620px) {
+  .journey main {
+    top: 13%;
+  }
+  .journey h1 {
+    font-size: clamp(23px, 7.95vw, 43px);
+  }
+  .journey #description {
+    max-width: 55vw;
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  .journey #detail {
+    max-width: 33vw;
+    text-wrap: balance;
+  }
+  .journey #property {
+    letter-spacing: 0.085em;
+  }
+  .journey #hint {
+    padding: 3px;
+  }
+  .journey #action {
+    top: 80%;
+  }
+  .journey #special {
+    min-width: 76px;
+    min-height: 38px;
+  }
+}
+@media (max-height: 630px) {
+  .journey main {
+    top: 15%;
+  }
+  .journey h1 {
+    font-size: clamp(23px, 6vh, 34px);
+  }
+  .journey #action {
+    top: 76%;
+  }
+  .journey #special {
+    min-height: 32px;
+    font-size: 11px;
+  }
+}
+@media (max-height: 490px) {
+  .journey #description {
+    display: none;
+  }
+  .journey #value {
+    font-size: 22px;
+  }
+  .journey #detail {
+    font-size: 10px;
+  }
+  .journey #action {
+    top: 75%;
+  }
+}
+@media (max-width: 365px) {
+  body[data-room='13'] h1 {
+    font-size: 7vw;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 620px) {
+  #reset,
+  #next {
+    min-width: 42px;
+  }
+  nav {
+    width: calc(100% - 88px);
+  }
+}
+@media (max-width: 405px) {
+  #audioText {
+    font-size: 0;
+  }
+  #audioText::after {
+    content: 'Sound';
+    font-size: 11px;
+  }
+}

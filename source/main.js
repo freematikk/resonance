@@ -30,6 +30,7 @@ const icons = [
     '<circle cx="12" cy="12" r="3.6"/><circle cx="5" cy="5" r="1.2"/><circle cx="19" cy="19" r="1.2"/>',
   ),
   '<svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="9" cy="12" rx="6" ry="9" transform="rotate(-27 9 12)"/><ellipse cx="15" cy="12" rx="6" ry="9" transform="rotate(27 15 12)"/></svg>',
+  ...Galleries.icons.map((path) => svg(path)),
 ]
 const arrow = svg('M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5')
 const move = svg('M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4')
@@ -39,7 +40,9 @@ function sineIcon(hz) {
     (_, i) => i + ' ' + (10 - 7 * sin((((i * TAU) / 64) * hz) / 110)).toFixed(2),
   )
   return (
-    '<svg viewBox="0 0 64 20" aria-hidden="true"><polyline points="' + points.join(' ') + '"/></svg>'
+    '<svg viewBox="0 0 64 20" aria-hidden="true"><polyline points="' +
+    points.join(' ') +
+    '"/></svg>'
   )
 }
 const rooms = [
@@ -163,6 +166,7 @@ const rooms = [
       'Choose two different worlds. Pull either toward the other, use two fingers, or press Merge. Their pitches settle into a chord. Steer sideways to transpose it and shift the balance. Move up to reveal higher harmonics and travel faster. Change either world as you fly. E merges or separates the pair.',
     draw: Confluence.draw,
   },
+  ...Galleries.rooms,
 ]
 let w, h, dpr
 // Rooms 1, 2, 4 and 5 use normalized axes. In the chamber, x and z are
@@ -177,6 +181,7 @@ function newScore() {
   return opening.map((x, i) => ({ x, y: 0.52 + 0.32 * sin(i * 1.56) }))
 }
 s.memories = newScore()
+s.journey = Journey.create()
 let cursor = 0,
   lastGesture = null,
   stamp = 0
@@ -233,7 +238,8 @@ let pointer = null,
   before = 0,
   elapsed = 0
 // The new rooms share their own controls. Keep 5D's branch selection independent.
-const connected = () => (s.room === 11 ? Observatory : s.room === 12 ? Confluence : null)
+const connected = () =>
+  s.room === 11 ? Observatory : s.room === 12 ? Confluence : s.room >= 13 ? Journey : null
 const touches = new Map()
 let savedPair = [2, 8],
   transition = null
@@ -269,15 +275,24 @@ const paths = [0, 1, 2].map((branch) => {
   $('paths').append(btn)
   return btn
 })
+const picker = $('roomPicker')
+picker.onchange = () => {
+  picker.blur()
+  enter(Number(picker.value))
+}
 const choices = rooms.map((r, i) => {
   const btn = document.createElement('button')
   btn.title = i + 1 + 'D · ' + r.title
+  picker.add(new Option(btn.title, String(i + 1)))
   btn.setAttribute('aria-label', btn.title)
   btn.innerHTML = '<i>' + icons[i] + '</i>' + (i + 1) + 'D'
   if (i) nav.append(document.createElement('b'))
   nav.append(btn)
   const entry = document.createElement('button')
   entry.innerHTML = '<strong>' + (i + 1) + 'D</strong><span>' + r.lesson + '</span>'
+  const name = document.createElement('b')
+  name.textContent = r.title
+  entry.lastChild.prepend(name)
   $('lessons').append(entry)
   btn.onclick = entry.onclick = () => {
     if ($('guide').open) $('guide').close()
@@ -285,6 +300,18 @@ const choices = rooms.map((r, i) => {
   }
   return btn
 })
+// The entire strip fits on wide screens. On narrow ones, the active
+// room stays within reach, with a native picker for longer jumps.
+function revealRoom() {
+  const el = choices[s.room - 1]
+  if (el) nav.scrollLeft = el.offsetLeft + (el.offsetWidth - nav.clientWidth) / 2
+}
+nav.onwheel = (e) => {
+  if (nav.scrollWidth > nav.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    e.preventDefault()
+    nav.scrollLeft += e.deltaY
+  }
+}
 $('logo').innerHTML = Array.from(
   { length: 8 },
   (_, i) =>
@@ -298,7 +325,8 @@ $('nextIcon').innerHTML = svg('M1 12h21m-6-6 6 6-6 6')
 $('close').innerHTML = svg('M5 5l14 14M19 5 5 19')
 $('reset').onclick = () => {
   if (s.room === 10) s.memories = entryScore.map((p) => ({ ...p }))
-  enter(s.room)
+  if (s.room >= 13) Journey.reset(s.journey, s.room)
+  enter(s.room, true)
 }
 let entryScore = []
 const eye = svg('M2 12Q12 -3 22 12Q12 27 2 12Z', '<circle cx="12" cy="12" r="3.3"/>')
@@ -311,6 +339,21 @@ $('immerse').onclick = () => {
   $('immerse').innerHTML = hidden ? svg('M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6') : eye
 }
 $('next').onclick = () => enter((s.room % rooms.length) + 1)
+// Chromium can suppress its compatibility click immediately after a fast
+// canvas swipe. Complete a deliberate touch on the same button at lift-off.
+// Cancel the compatibility click so a single tap never advances twice.
+for (const btn of [$('next'), $('reset'), $('special')]) {
+  btn.addEventListener(
+    'touchend',
+    (event) => {
+      if (!event.cancelable || event.touches.length || event.changedTouches.length !== 1) return
+      const touch = event.changedTouches[0]
+      event.preventDefault()
+      if (btn.contains(document.elementFromPoint(touch.clientX, touch.clientY))) btn.click()
+    },
+    { passive: false },
+  )
+}
 $('help').onclick = () => {
   tuner.toggle(false, false)
   stop()
@@ -340,7 +383,7 @@ $('clock').onclick = () => {
   s.running = !s.running
   showClock()
 }
-function enter(room) {
+function enter(room, resetting = false) {
   tuner.toggle(false, false)
   const from = s.room
   const crossing =
@@ -355,8 +398,10 @@ function enter(room) {
     frame.getContext('2d').drawImage(canvas, 0, 0)
     transition = { frame, age: 0 }
   } else transition = null
+  if (from === 12) Journey.capture(s)
+  const newPair = from === 11 && s.sky.pin && room === 12
   if (room === 12) {
-    if (from === 11 && s.sky.pin) savedPair = s.pair.slice()
+    if (newPair) savedPair = s.pair.slice()
     s.pair = savedPair.slice()
     syncPair()
   }
@@ -376,14 +421,25 @@ function enter(room) {
   })
   Depth.enter(s)
   connected()?.enter(s)
+  if (room === 12 && !resetting && !newPair) Journey.restore(s)
+  if (room >= 13) s.pair = s.journey.pair.slice()
   measured = sampleTime = 0
   if (eco !== lightRooms.has(room)) {
     eco = lightRooms.has(room)
     resize()
   }
   const r = rooms[room - 1]
-  canvas.style.cursor = room === 3 ? 'grab' : room === 1 ? 'ew-resize' : 'move'
-  $('dimension').textContent = room >= 4 ? room + 'D · Artistic interpretation' : 'Dimension 0' + room
+  canvas.style.cursor = [3, 15, 19, 20].includes(room)
+    ? 'grab'
+    : [1, 13].includes(room)
+      ? 'ew-resize'
+      : room === 14
+        ? 'ns-resize'
+        : room === 17
+          ? 'crosshair'
+          : 'move'
+  $('dimension').textContent =
+    room >= 4 ? room + 'D · Artistic interpretation' : 'Dimension 0' + room
   $('title').textContent = r.title
   $('hint').innerHTML =
     (room === 1 || room === 4 ? arrow : move) +
@@ -394,7 +450,7 @@ function enter(room) {
     r.keys +
     '</span>'
   $('clock').hidden = room !== 4
-  $('special').hidden = ![4, 5, 8, 10, 11, 12].includes(room)
+  $('special').hidden = room < 13 && ![4, 5, 8, 10, 11, 12].includes(room)
   for (const el of pairSelectors) el.hidden = room !== 12
   $('paths').hidden = room !== 5
   showClock()
@@ -403,6 +459,9 @@ function enter(room) {
     i + 1 === room ? el.setAttribute('aria-current', 'step') : el.removeAttribute('aria-current'),
   )
   document.body.dataset.room = room
+  document.body.classList.toggle('journey', room >= 13)
+  picker.value = String(room)
+  revealRoom()
   display(Music.describe(s))
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     if (!crossing) canvas.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 410 })
@@ -535,6 +594,7 @@ function release() {
   pointer = null
 }
 function stop() {
+  if (s.room >= 13) Journey.cancel(s)
   for (const p of touches.values()) connected()?.pointer(s, 'cancel', p)
   touches.clear()
   if (pointer) Depth.pointer(s, 'cancel', { id: pointer.id, x: s.x, y: s.y })
@@ -573,6 +633,26 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.target.type === 'range' && k.startsWith('arrow')) return
   if ($('tuner').contains(e.target) && k === ' ') return
+  if (e.shiftKey && /^Digit[1-8]$/.test(e.code)) {
+    if (!e.repeat) enter(12 + Number(e.code.slice(-1)))
+    return
+  }
+  if (k === ' ' && s.room === 17) {
+    e.preventDefault()
+    if (!e.repeat) {
+      listen()
+      Journey.pen(s, true)
+    }
+    return
+  }
+  if (k === ' ' && s.room === 20) {
+    e.preventDefault()
+    if (!e.repeat) {
+      listen()
+      Journey.hold(s, true)
+    }
+    return
+  }
   if (k === 'e' && !e.repeat) {
     listen()
     if (connected()) connected().action(s)
@@ -620,7 +700,11 @@ window.addEventListener('keydown', (e) => {
     $('clock').click()
   }
 })
-window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()))
+window.addEventListener('keyup', (e) => {
+  keys.delete(e.key.toLowerCase())
+  if (e.key === ' ' && s.room === 17) Journey.pen(s, false)
+  if (e.key === ' ' && s.room === 20) Journey.hold(s, false)
+})
 function advance(dt) {
   const pressed = (...names) => +names.some((n) => keys.has(n) || taps.has(n))
   const dx = pressed('arrowright', 'd') - pressed('arrowleft', 'a')
@@ -629,7 +713,15 @@ function advance(dt) {
   if (connected()) {
     s.travel += dt
     s.time = (s.travel / 8) % 1
-    connected().tick(s, dt, dx, dy)
+    if (s.room === 19)
+      Journey.tick(
+        s,
+        dt,
+        pressed('arrowright') - pressed('arrowleft'),
+        dy,
+        pressed('d') - pressed('a'),
+      )
+    else connected().tick(s, dt, dx, dy)
     return
   }
   if (s.room === 3) {
@@ -669,9 +761,11 @@ function display(m) {
   if (s.room === 9) value = m.detune.toFixed(1)
   if (s.room === 10) value = m.note.toFixed(1)
   if (s.room === 10 && s.dive >= 0) value = m.phrase[s.dive].toFixed(1)
-  const unit = units[s.room] || 'Hz'
+  const gallery = s.room >= 13 ? Galleries.display(s, m) : null
+  if (gallery) value = gallery.value
+  const unit = gallery ? gallery.unit : units[s.room] || 'Hz'
   const readout = pure ? tuner.fmt(s.tuner.hz) : value
-  const label = pure ? 'Pure tone' : rooms[s.room - 1].label
+  const label = pure ? 'Pure tone' : gallery?.label || rooms[s.room - 1].label
   const suffix = pure ? 'Hz' : unit
   if ($('num').textContent !== readout) $('num').textContent = readout
   if ($('property').textContent !== label) $('property').textContent = label
@@ -702,7 +796,8 @@ function display(m) {
   let clue = rooms[s.room - 1].hint,
     action = ''
   if (s.room === 2 && s.drops.length)
-    clue = 'Find quiet pockets · ' + s.drops.length + (s.drops.length === 1 ? ' ripple' : ' ripples')
+    clue =
+      'Find quiet pockets · ' + s.drops.length + (s.drops.length === 1 ? ' ripple' : ' ripples')
   if (s.room === 3 && s.passage.name) {
     clue = 'Turn to mix harmonics · Walk out to return'
     d = s.passage.name + ' · Harmonic ' + s.passage.harmonic
@@ -712,7 +807,11 @@ function display(m) {
     if (s.echo) {
       clue = 'Drag to stretch time'
       d =
-        m.hz.toFixed(1) + ' Hz · ' + (s.echo.rate < 0 ? '−' : '+') + abs(s.echo.rate).toFixed(1) + '×'
+        m.hz.toFixed(1) +
+        ' Hz · ' +
+        (s.echo.rate < 0 ? '−' : '+') +
+        abs(s.echo.rate).toFixed(1) +
+        '×'
     }
   }
   if (s.room === 5) {
@@ -772,9 +871,24 @@ function display(m) {
   }
   if ((s.room === 6 || s.room === 9) && s.refraction.latched)
     clue = 'Arrow keys to explore · E to exit'
+  if (gallery) {
+    d = gallery.detail
+    action = gallery.action
+    if (gallery.clue) clue = gallery.clue
+    if (gallery.desc) desc = gallery.desc
+    if (s.room === 20) {
+      const shortcut = $('hint').querySelector('.shortcut')
+      const key = s.journey.home.age < 0 ? 'Hold Space' : 'E to stop'
+      if (shortcut.textContent !== key) shortcut.textContent = key
+    }
+  }
   if (pure) {
     desc = 'Move the light. The pitch stays locked.'
-    d = s.muted ? 'Muted' : unit === 'Hz' ? 'Sine wave · Locked' : rooms[s.room - 1].label + ' · ' + value + ' ' + unit
+    d = s.muted
+      ? 'Muted'
+      : unit === 'Hz'
+        ? 'Sine wave · Locked'
+        : rooms[s.room - 1].label + ' · ' + value + ' ' + unit
   }
   if ($('description').textContent !== desc) $('description').textContent = desc
   if ($('special').textContent !== action) $('special').textContent = action
@@ -792,6 +906,7 @@ function resize() {
   canvas.width = Math.round(w * dpr)
   canvas.height = Math.round(h * dpr)
   c.setTransform(dpr, 0, 0, dpr, 0, 0)
+  revealRoom()
 }
 // Lower the cost of filaments and supersampling only on slower renderers.
 // Choose once per room so quality does not oscillate during play.
@@ -819,7 +934,7 @@ function frame(ms) {
     const m = Music.describe(s)
     Music.update(s, m)
     display(m)
-    background(c, w, h, elapsed)
+    if (s.room !== 19) background(c, w, h, elapsed)
     c.save()
     const visual = s.room === 1 && s.tuner.mode === 'pure' ? { hz: s.tuner.hz } : m
     rooms[s.room - 1].draw(c, w, h, s, visual, elapsed, dt, eco)
@@ -839,7 +954,8 @@ function frame(ms) {
 window.addEventListener('resize', resize)
 const tuner = createTuner(s, listen, stop)
 resize()
-enter(1)
+const landing = Number(new URLSearchParams(location.search).get('room'))
+enter(Number.isInteger(landing) && landing >= 1 && landing <= rooms.length ? landing : 1)
 audioUI()
 if (tuner.cue !== null) tuner.toggle(true)
 requestAnimationFrame(frame)
